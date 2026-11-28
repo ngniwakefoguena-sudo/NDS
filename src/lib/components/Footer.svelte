@@ -47,6 +47,7 @@
 	const moreEn = [
 		['/en/about', 'About us'],
 		['/en/services', 'All services'],
+		['/en/projects', 'Our work'],
 		['/en/blog', 'Blog'],
 		['/en/contact', 'Contact'],
 		['/', 'Version française']

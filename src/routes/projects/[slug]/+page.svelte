@@ -19,15 +19,31 @@
 	title={`${data.project.title} – ${data.project.tagline_fr ?? "réalisation"}`}
 	description={(data.project.description_fr ?? data.project.tagline_fr ?? '').slice(0, 158)}
 	image={data.project.cover || undefined}
-	jsonLd={{
-		'@context': 'https://schema.org',
-		'@type': 'BreadcrumbList',
-		itemListElement: [
-			{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site.url}/` },
-			{ '@type': 'ListItem', position: 2, name: 'Réalisations', item: `${site.url}/projects` },
-			{ '@type': 'ListItem', position: 3, name: data.project.title, item: `${site.url}/projects/${data.project.slug}` }
-		]
-	}}
+	jsonLd={[
+		{
+			'@context': 'https://schema.org',
+			'@type': 'CreativeWork',
+			name: data.project.title,
+			headline: `${data.project.title} – ${data.project.tagline_fr ?? ''}`,
+			description: data.project.description_fr ?? data.project.tagline_fr,
+			url: `${site.url}/projects/${data.project.slug}`,
+			...(data.project.cover ? { image: `${site.url}${data.project.cover}` } : {}),
+			...(data.project.year ? { dateCreated: String(data.project.year) } : {}),
+			keywords: [...(data.project.tags ?? []), ...(data.project.stack ?? [])].join(', '),
+			inLanguage: 'fr',
+			creator: { '@id': `${site.url}/#organisation` },
+			...(data.service ? { about: { '@type': 'Service', name: data.service.name, url: `${site.url}/services/${data.service.slug}` } } : {})
+		},
+		{
+			'@context': 'https://schema.org',
+			'@type': 'BreadcrumbList',
+			itemListElement: [
+				{ '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site.url}/` },
+				{ '@type': 'ListItem', position: 2, name: 'Réalisations', item: `${site.url}/projects` },
+				{ '@type': 'ListItem', position: 3, name: data.project.title, item: `${site.url}/projects/${data.project.slug}` }
+			]
+		}
+	]}
 />
 
 <!-- ───── HERO BANNER ───── -->
@@ -35,7 +51,7 @@
 	{#if data.project.cover}
 		<img
 			src={data.project.cover}
-			alt={data.project.title}
+			alt={`${data.project.title} : ${data.project.tagline_fr ?? 'réalisation Norbert Digital Service'}`}
 			loading="eager"
 			decoding="async"
 			class="hero-img"

@@ -18,7 +18,12 @@ export const serviceSlugEn: Record<string, string> = {
 	'backend-api': 'backend-api-development'
 };
 
+/** Réalisations : même slug en FR et en EN (/projects/x ↔ /en/projects/x). */
+const projectSlugs = Object.keys(import.meta.glob('/content/projects/*.json')).map((f) => f.split('/').pop()!.replace(/\.json$/, ''));
+
 const pages: [string, string][] = [
+	['/projects', '/en/projects'],
+	...projectSlugs.map((s) => [`/projects/${s}`, `/en/projects/${s}`] as [string, string]),
 	['/', '/en'],
 	['/services', '/en/services'],
 	['/vendia', '/en/vendia'],

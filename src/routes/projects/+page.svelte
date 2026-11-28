@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
+	import { site } from '$lib/data/site';
 	import { ArrowUpRight } from 'lucide-svelte';
 	import type { PageData } from './$types';
 
@@ -27,8 +28,19 @@
 </script>
 
 <Seo
-	title="Réalisations : sites web, applications et projets IA"
-	description="Portfolio de Norbert Digital Service : sites internet, applications mobiles, automatisations, web scraping et solutions d'intelligence artificielle réalisés pour des entreprises."
+	title="Réalisations : exemples de sites web, applications mobiles et projets IA"
+	description="Portfolio de Norbert Digital Service : exemples de sites internet, applications mobiles Flutter, plateformes web, web scraping et projets d'IA, avec les technologies utilisées."
+	jsonLd={{
+		'@context': 'https://schema.org',
+		'@type': 'ItemList',
+		name: 'Réalisations de Norbert Digital Service',
+		itemListElement: data.projects.map((p, i) => ({
+			'@type': 'ListItem',
+			position: i + 1,
+			name: `${p.title} – ${p.tagline_fr}`,
+			url: `${site.url}/projects/${p.slug}`
+		}))
+	}}
 />
 
 <div class="relative min-h-screen pt-32 pb-24 overflow-hidden">
@@ -47,6 +59,13 @@
 			</h1>
 			<p class="text-base text-muted max-w-xl mx-auto leading-relaxed">
 				Des projets concrets, livrés pour de vraies entreprises, de la startup au grand compte.
+			</p>
+			<p class="text-sm text-muted max-w-2xl mx-auto leading-relaxed mt-4">
+				Sites vitrines et plateformes web, applications mobiles iOS et Android, assistants IA, automatisations et collecte de données :
+				chaque réalisation présente le besoin, les technologies utilisées et notre rôle. Découvrez aussi nos offres de
+				<a href="/services/creation-site-web" class="underline text-ink">création de site internet</a>,
+				<a href="/services/application-mobile" class="underline text-ink">développement d'application mobile</a> et
+				<a href="/services/intelligence-artificielle" class="underline text-ink">intelligence artificielle</a>.
 			</p>
 		</div>
 
@@ -73,7 +92,7 @@
 							{#if project.cover}
 								<img
 									src={project.cover}
-									alt={project.title}
+									alt={`${project.title} : ${project.tagline_fr}`}
 									loading="lazy"
 									decoding="async"
 									width="600"

@@ -33,6 +33,7 @@
 			? [
 					{ href: '/en', label: 'Home' },
 					{ href: '/en/services', label: 'Services' },
+					{ href: '/en/projects', label: 'Work' },
 					{ href: '/en/vendia', label: 'Vendia' },
 					{ href: '/en/velume', label: 'Vélume' },
 					{ href: '/en/blog', label: 'Blog' },

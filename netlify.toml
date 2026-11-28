@@ -59,6 +59,13 @@
   force = true
 
 # Liens courts pour les réseaux sociaux (posts Facebook, Instagram, LinkedIn)
+# Lien à envoyer aux clients pour laisser un avis sur la fiche Google Business
+[[redirects]]
+  from = "/go/avis"
+  to = "https://g.page/r/CXnNj9dtOkujEBM/review"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/go/google"
   to = "/agence-web?utm_source=reseaux&utm_medium=social&utm_campaign=google"

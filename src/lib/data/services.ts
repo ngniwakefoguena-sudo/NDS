@@ -18,6 +18,10 @@ export interface ServicePage {
 	includes: { title: string; text: string }[];
 	forWho: string[];
 	faq: ServiceFaq[];
+	/** Exemples concrets de projets réalisables. */
+	examples?: { title: string; text: string }[];
+	/** Prix de départ (« 3 000 € ») et explications sur le budget et les délais. */
+	pricing?: { from?: string; text: string[] };
 	/** Articles du blog liés à ce service (slugs). */
 	articles: string[];
 }
@@ -50,7 +54,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, rgb(152,200,22), rgb(112,160,8))',
 		page: {
 			slug: 'creation-site-web',
-			metaTitle: 'Création site internet professionnel, site vitrine et e-commerce : prix et devis',
+			metaTitle: 'Création de site internet professionnel dès 3 000 € – devis en 24 h',
 			metaDescription: 'Création de site internet pour les entreprises en France, en Afrique et dans le monde entier : sites vitrines et e-commerce rapides, bien référencés sur Google et pensés pour vous apporter des clients. Devis gratuit.',
 			h1: 'Création de site internet professionnel',
 			intro: [
@@ -80,6 +84,13 @@ export const services: Service[] = [
 				{ q: 'Quel est le meilleur site pour créer son site : Wix, WordPress ou Shopify ?', a: 'Wix et Canva conviennent pour un site très simple, WordPress pour un site de contenu, Shopify pour une boutique en ligne. Pour un site rapide, bien référencé et sans abonnement coûteux, un site sur mesure reste souvent le meilleur choix. Nous vous conseillons la solution la plus adaptée à votre projet.' },
 				{ q: 'Agence web ou développeur web freelance : que choisir ?', a: 'Un développeur web freelance est souvent moins cher mais couvre rarement le design, le SEO et le marketing. Norbert Digital Service combine la souplesse et les tarifs d’un freelance avec les compétences d’une agence : site, référencement, publicité et IA avec un seul interlocuteur.' },
 			],
+			examples: [
+				{ title: 'Site vitrine premium', text: 'Un site de présentation pour un groupe immobilier, avec pages services, réalisations et formulaire de contact, comme le site Groupe Helios France.' },
+				{ title: 'Plateforme web métier', text: 'Un outil de gestion en ligne avec tableau de bord, comptes utilisateurs et statistiques, comme la plateforme GestLoto.' },
+				{ title: 'Boutique en ligne', text: 'Un catalogue de produits avec panier, paiement par carte ou Mobile Money et suivi des commandes.' },
+				{ title: 'Refonte d\'un site existant', text: 'Un site modernisé et plus rapide, avec redirections de toutes les anciennes adresses pour garder le référencement acquis.' },
+			],
+			pricing: { from: '3 000 €', text: ['Un site vitrine professionnel démarre à 3 000 €. Ce prix comprend la conception des maquettes, le développement adapté au mobile, les bases du référencement Google (vitesse, balises, sitemap), un formulaire de contact et un espace pour modifier vos textes vous-même.', 'Le budget augmente avec le nombre de pages, les fonctionnalités (réservation, espace client, paiement en ligne, Mobile Money), le multilingue ou la boutique en ligne. Le planning est fixé dès le cadrage : vous savez avant de commencer quand le site sera en ligne.', 'Après un premier échange, vous recevez sous 24 h un devis détaillé, ligne par ligne, sans engagement.'] },
 			articles: [
 				'creer-un-site-internet-professionnel-les-10-etapes-du-nom-de-domaine-a-la-mise-en-ligne',
 				'creation-de-site-internet-dans-les-yvelines-et-lessonne-le-guide-pour-les-tpe-et-pme',
@@ -101,7 +112,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
 		page: {
 			slug: 'application-mobile',
-			metaTitle: 'Création application mobile Android et iOS : prix et devis',
+			metaTitle: 'Création d\'application mobile iOS et Android dès 3 000 € – devis 24 h',
 			metaDescription: 'Création d’application mobile iOS et Android pour les entreprises en France, en Afrique et à l’international, avec Flutter et React Native : MVP, maquette, développement et publication sur l’App Store et Google Play. Devis gratuit.',
 			h1: 'Développement d’application mobile iOS et Android',
 			intro: [
@@ -127,6 +138,13 @@ export const services: Service[] = [
 				{ q: 'Quel est le prix d’une application mobile ?', a: 'Le prix d’une création d’application mobile varie selon le nombre d’écrans et de fonctionnalités : une application simple ou un MVP coûte beaucoup moins qu’une application avec paiement, comptes clients et back-office. Vous recevez un devis gratuit et détaillé sous 24h.' },
 				{ q: 'Peut-on créer une application gratuitement ou avec l’IA ?', a: 'Des outils no code et d’IA permettent de créer une application gratuite très basique. Pour une application Android et iOS publiée sur les stores, fiable et évolutive, un développement d’application mobile sur mesure reste nécessaire.' },
 			],
+			examples: [
+				{ title: 'Application avec assistant IA', text: 'Une application Flutter reliée à un serveur FastAPI et à un assistant qui répond à partir de documents, comme l\'application Tepe AI.' },
+				{ title: 'Application de fidélité', text: 'Carte de fidélité digitale, points, offres et notifications pour faire revenir les clients d\'un commerce.' },
+				{ title: 'Application terrain', text: 'Un outil mobile pour vos équipes : missions du jour, photos, signatures et synchronisation avec le bureau.' },
+				{ title: 'Application de réservation', text: 'Prise de rendez-vous, paiement à l\'avance et rappels automatiques pour un salon, une clinique ou un service à domicile.' },
+			],
+			pricing: { from: '3 000 €', text: ['Une première version d\'application (MVP) démarre à 3 000 €. Elle contient les écrans essentiels, fonctionne sur iOS et Android grâce à Flutter et peut être publiée sur l\'App Store et Google Play.', 'Le prix évolue selon le nombre d\'écrans, les comptes utilisateurs, le paiement, la géolocalisation, les notifications et le back-office d\'administration. Commencer par un MVP permet de tester votre idée auprès de vrais utilisateurs avant d\'investir davantage.', 'Le planning est défini au cadrage, étape par étape (maquettes, développement, tests, publication). Vous recevez un devis gratuit et détaillé sous 24 h.'] },
 			articles: [
 				'combien-coute-vraiment-une-application-mobile-en-2026-le-vrai-prix-selon-votre-besoin',
 				'application-mobile-ou-site-web-responsive-pwa-comment-choisir-le-bon-format-pour-votre-projet',
@@ -143,7 +161,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #a855f7, #ec4899)',
 		page: {
 			slug: 'intelligence-artificielle',
-			metaTitle: 'Chatbot IA et agent IA pour entreprise : site web et WhatsApp',
+			metaTitle: 'Chatbot IA et agent IA pour entreprise (site, WhatsApp) dès 5 000 €',
 			metaDescription: 'Chatbot IA pour site web et WhatsApp, assistants RAG connectés à vos documents, agents IA : intégrez l’intelligence artificielle dans votre PME de façon concrète, sécurisée et conforme RGPD.',
 			h1: 'Chatbot IA, agents IA et intelligence artificielle pour les entreprises',
 			intro: [
@@ -169,6 +187,13 @@ export const services: Service[] = [
 				{ q: 'Comment créer un chatbot WhatsApp Business ?', a: 'Un chatbot WhatsApp Business se branche sur l’API officielle de WhatsApp. Nous le configurons avec vos informations (produits, prix, horaires, FAQ) et une IA qui répond à vos clients 24h/24, prend les commandes et transmet les demandes complexes à un humain. Découvrez aussi Vendia, notre agent commercial WhatsApp.' },
 				{ q: 'Quels sont des exemples d’intelligence artificielle en entreprise ?', a: 'Chatbot sur le site ou sur WhatsApp, tri automatique des e-mails, rédaction de devis et de comptes rendus, recherche dans les documents internes, analyse des ventes ou qualification des prospects : l’IA en entreprise sert d’abord à gagner du temps sur les tâches répétitives.' },
 			],
+			examples: [
+				{ title: 'Agent commercial sur WhatsApp', text: 'Un assistant qui accueille le client, présente l\'offre, calcule un tarif à partir de vos barèmes et encaisse le paiement, comme notre solution Vendia.' },
+				{ title: 'Chatbot sur votre site', text: 'Un assistant qui répond aux questions des visiteurs à partir de vos pages et documents, et transmet les demandes de devis à votre équipe.' },
+				{ title: 'Assistant interne', text: 'Une IA qui retrouve une information dans vos procédures, contrats ou fiches produits et cite sa source.' },
+				{ title: 'Tri automatique des demandes', text: 'Les e-mails et messages entrants sont lus, classés par priorité et accompagnés d\'un brouillon de réponse.' },
+			],
+			pricing: { from: '5 000 €', text: ['Un projet de chatbot IA ou d\'agent IA démarre à 5 000 €. Ce budget couvre l\'analyse de vos besoins, la préparation de vos contenus (offres, tarifs, procédures), la configuration de l\'assistant, son intégration sur votre site ou WhatsApp et une phase de tests avec vos vraies questions clients.', 'Le prix dépend du nombre de canaux, des connexions à vos outils (CRM, agenda, paiement), du volume de conversations et du niveau de contrôle souhaité. Les coûts d\'utilisation des modèles d\'IA sont estimés avec vous avant le lancement.', 'Vous recevez un devis gratuit et détaillé sous 24 h, avec le planning de mise en place.'] },
 			articles: [
 				'agent-ia-definition-exemples-et-comment-creer-un-agent-ia-pour-votre-entreprise',
 				'chatbot-ia-sur-votre-site-web-comment-transformer-vos-visiteurs-en-clients-24h-sur-24',
@@ -187,7 +212,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #f59e0b, #ef4444)',
 		page: {
 			slug: 'automatisation-n8n',
-			metaTitle: 'Automatisation n8n et IA pour entreprise : workflows sur mesure',
+			metaTitle: 'Automatisation n8n et IA pour entreprise dès 5 000 € – audit gratuit',
 			metaDescription: 'Expert n8n, à distance partout dans le monde : automatisation de vos tâches répétitives avec n8n, Make, Python et l’IA (relances, facturation, CRM, e-mails, rapports). Gagnez des heures chaque semaine.',
 			h1: 'Automatisation des processus avec n8n',
 			intro: [
@@ -212,6 +237,13 @@ export const services: Service[] = [
 				{ q: 'Pouvez-vous automatiser ma facturation et mes relances ?', a: 'Oui : génération des factures et devis, relances automatiques des impayés, rappels de rendez-vous et suivi des paiements font partie des automatisations les plus demandées par nos clients.' },
 				{ q: 'Avez-vous des exemples d’automatisation n8n avec l’IA ?', a: 'Oui : réponse automatique aux demandes de devis, création de factures et relances, synchronisation du CRM, résumé des e-mails par l’IA, publication sur les réseaux sociaux ou alertes WhatsApp à chaque nouveau client. Chaque workflow n8n est construit sur mesure à partir de vos outils.' },
 			],
+			examples: [
+				{ title: 'Demande de devis automatisée', text: 'Un formulaire rempli sur le site crée le contact dans le CRM, envoie un devis personnalisé et prévient le commercial sur WhatsApp.' },
+				{ title: 'Facturation et relances', text: 'Les factures partent dès la livraison, les paiements sont suivis et les retards relancés automatiquement.' },
+				{ title: 'Rapport hebdomadaire', text: 'Chaque lundi, un tableau des ventes, des prospects et des campagnes arrive par e-mail sans aucune consolidation à la main.' },
+				{ title: 'Publication sur les réseaux', text: 'Un nouvel article de blog est résumé et publié automatiquement sur LinkedIn, Facebook et Instagram.' },
+			],
+			pricing: { from: '5 000 €', text: ['Un projet d\'automatisation démarre à 5 000 €. Il comprend l\'audit de vos tâches répétitives, la conception des workflows n8n, leur mise en place sur vos outils, les tests et une documentation pour que votre équipe sache ce qui tourne.', 'Le budget dépend du nombre de processus automatisés, des logiciels à connecter et de l\'hébergement choisi (n8n Cloud ou serveur dédié). On commence souvent par une ou deux automatisations à fort impact, comme la relance des prospects ou la facturation, puis on élargit.', 'L\'audit de départ chiffre le temps gagné avant de lancer le projet. Vous recevez un devis gratuit et détaillé sous 24 h.'] },
 			articles: [
 				'n8n-cest-quoi-et-comment-creer-votre-premier-workflow-tutoriel-debutant',
 				'automatisation-n8n-2026-comment-les-pme-francaises-gagnent-15h-par-semaine',
@@ -228,7 +260,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #3b82f6, #6366f1)',
 		page: {
 			slug: 'marketing-digital-seo',
-			metaTitle: 'Agence SEO, référencement Google et marketing digital',
+			metaTitle: 'Agence SEO et marketing digital dès 5 000 € – audit et devis 24 h',
 			metaDescription: 'Référencement naturel, SEO local et fiche Google Business, GEO (ChatGPT, Gemini), Google Ads, Meta Ads et réseaux sociaux : une stratégie marketing multicanale pour attirer des clients en France, en Afrique et à l’international.',
 			h1: 'Agence SEO et marketing digital',
 			intro: [
@@ -257,6 +289,13 @@ export const services: Service[] = [
 				{ q: 'Proposez-vous un community manager ?', a: 'Oui : création de contenus, planification et animation de vos pages Facebook, Instagram, TikTok et LinkedIn, avec un suivi des résultats chaque mois.' },
 				{ q: 'Travaillez-vous avec des entreprises à l’étranger ?', a: 'Oui. Nous accompagnons des entreprises du monde entier, à distance : référencement SEO international, Google Ads, publicité Facebook et Instagram, community management et création de site internet, en français ou en anglais.' },
 			],
+			examples: [
+				{ title: 'Audit SEO et plan d\'action', text: 'Analyse des pages indexées ou non, des requêtes qui génèrent des impressions et des corrections à faire en premier.' },
+				{ title: 'Stratégie de contenu', text: 'Un calendrier d\'articles qui répondent aux questions de vos clients, reliés aux pages de vos services.' },
+				{ title: 'Campagnes publicitaires', text: 'Annonces Google Ads et Meta Ads testées et pilotées selon le coût par demande de devis.' },
+				{ title: 'Visibilité dans les IA', text: 'Optimisation de votre site pour être cité dans les réponses de ChatGPT, Gemini et des moteurs IA (GEO).' },
+			],
+			pricing: { from: '5 000 €', text: ['Un accompagnement SEO et marketing digital démarre à 5 000 €. Il comprend un audit complet (technique, contenus, concurrence), le choix des mots-clés que vos clients tapent vraiment, les corrections sur le site, la rédaction de contenus et le suivi des résultats dans Google Search Console et Analytics.', 'Le budget dépend du nombre de pages, des marchés visés (France, Afrique, international, plusieurs langues) et des canaux ajoutés : publicité Google Ads et Meta Ads, réseaux sociaux, fiche Google Business. Le référencement naturel produit des résultats durables, généralement visibles après quelques mois de travail régulier.', 'Vous recevez un devis gratuit et détaillé sous 24 h, avec les priorités de départ.'] },
 			articles: [
 				'referencement-google-12-actions-pour-apparaitre-en-premiere-page-en-2026',
 				'fiche-google-business-profile-12-optimisations-pour-apparaitre-dans-le-pack-local-en-2026',
@@ -275,7 +314,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #ec4899, #f97316)',
 		page: {
 			slug: 'generation-de-leads',
-			metaTitle: 'Génération de leads et landing page qui convertit (B2B et B2C)',
+			metaTitle: 'Génération de leads B2B et B2C, landing page qui convertit – devis 24 h',
 			metaDescription: 'Création de landing page qui convertit, campagnes e-mail et LinkedIn, tunnels de conversion et CRM automatisé : un système de génération de leads qui vous apporte des prospects qualifiés.',
 			h1: 'Génération de leads B2B et B2C',
 			intro: [
@@ -299,6 +338,13 @@ export const services: Service[] = [
 				{ q: 'Comment faire de la prospection B2B efficace ?', a: 'En ciblant précisément les bonnes entreprises et les bons interlocuteurs, avec des messages personnalisés et un suivi régulier. Nous construisons les listes de prospects, rédigeons les séquences et automatisons les relances.' },
 				{ q: 'Qu’est-ce qu’une landing page et en ai-je besoin ?', a: 'Une landing page est une page conçue pour un seul objectif, comme obtenir une demande de devis. Elle convertit bien mieux qu’une page d’accueil pour vos campagnes publicitaires et vos offres spécifiques.' },
 			],
+			examples: [
+				{ title: 'Landing page pour une offre', text: 'Une page dédiée à un service, avec preuve, réponses aux objections et formulaire court, connectée à vos campagnes.' },
+				{ title: 'Prospection LinkedIn et e-mail', text: 'Liste d\'entreprises ciblées, messages personnalisés et relances automatiques, avec suivi des réponses.' },
+				{ title: 'Relance WhatsApp', text: 'Chaque demande reçoit une réponse immédiate sur WhatsApp, puis une relance si le prospect ne revient pas.' },
+				{ title: 'CRM automatisé', text: 'Chaque contact est enregistré, noté selon son intérêt et attribué au bon commercial sans saisie manuelle.' },
+			],
+			pricing: { text: ['Le budget d\'un système de génération de leads dépend des canaux utilisés (landing page, prospection e-mail et LinkedIn, publicité, WhatsApp), du nombre d\'offres à promouvoir et du CRM à mettre en place ou à connecter.', 'Une landing page seule se met en place plus vite qu\'un dispositif complet avec séquences de prospection et relances automatiques. On peut démarrer avec un canal, mesurer le coût par prospect, puis ajouter les autres.', 'Vous recevez un devis gratuit et détaillé sous 24 h, avec les objectifs chiffrés et le planning.'] },
 			articles: [
 				'comment-trouver-des-clients-sur-internet-12-methodes-efficaces-pour-les-pme-en-2026',
 				'landing-page-qui-convertit-la-methode-en-9-etapes-pour-generer-plus-de-demandes-de-devis',
@@ -317,7 +363,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #10b981, #06b6d4)',
 		page: {
 			slug: 'data-engineering',
-			metaTitle: 'Data engineering, web scraping et tableaux de bord',
+			metaTitle: 'Data engineering, web scraping et tableaux de bord sur mesure – devis 24 h',
 			metaDescription: 'Centralisez vos données, automatisez leur collecte et pilotez votre activité avec des tableaux de bord fiables : pipelines, entrepôt de données, extraction et web scraping.',
 			h1: 'Data engineering et tableaux de bord',
 			intro: [
@@ -341,6 +387,13 @@ export const services: Service[] = [
 				{ q: 'Pouvez-vous créer un tableau de bord pour suivre mon activité ?', a: 'Oui : chiffre d’affaires, ventes, prospects, stocks ou performance marketing, nous créons des tableaux de bord sur mesure (Looker Studio, Power BI ou applications web) mis à jour automatiquement.' },
 				{ q: 'Qu’est-ce que le web scraping et est-ce légal ?', a: 'Le web scraping consiste à collecter automatiquement des données publiques sur des sites web, par exemple des prix ou des annonces. Il doit respecter les conditions des sites et le RGPD : nous vous conseillons sur ce qui est autorisé.' },
 			],
+			examples: [
+				{ title: 'Extraction d\'annuaires professionnels', text: 'Collecte automatisée et structurée de fiches d\'entreprises publiques, prête à être importée dans un CRM, comme notre projet Web Scraping Annuaire Pro.' },
+				{ title: 'Tableau de bord de direction', text: 'Chiffre d\'affaires, ventes, marges et prospects réunis sur un seul écran, mis à jour chaque nuit.' },
+				{ title: 'Suivi marketing multi-plateformes', text: 'Les résultats Google Ads, Meta Ads, Analytics et réseaux sociaux regroupés au même endroit.' },
+				{ title: 'Veille des prix', text: 'Relevé régulier des prix et des disponibilités sur des sites publics, avec alerte en cas de changement.' },
+			],
+			pricing: { text: ['Le budget d\'un projet data dépend du nombre de sources à connecter (CRM, comptabilité, e-commerce, publicité, fichiers Excel), du volume de données, de la fréquence de mise à jour et du nombre de tableaux de bord à construire.', 'Un premier tableau de bord sur deux ou trois sources se met en place plus rapidement qu\'un entrepôt de données complet. On peut commencer petit, puis ajouter des sources une fois les premiers indicateurs adoptés par vos équipes.', 'Vous recevez un devis gratuit et détaillé sous 24 h.'] },
 			articles: [
 				'intelligence-artificielle-pour-les-pme-ce-qui-est-possible-en-2026',
 				'automatisation-n8n-2026-comment-les-pme-francaises-gagnent-15h-par-semaine',
@@ -357,7 +410,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #059669, #065f46)',
 		page: {
 			slug: 'formation',
-			metaTitle: 'Formation IA et ChatGPT pour entreprises, automatisation et développement',
+			metaTitle: 'Formation IA, ChatGPT et automatisation n8n pour équipes – devis 24 h',
 			metaDescription: 'Formation IA et ChatGPT pour vos équipes, automatisation n8n, développement web et mobile, Python et data : des formations pratiques sur vos cas réels, à distance partout dans le monde ou en présentiel.',
 			h1: 'Formation IA, ChatGPT, automatisation et développement',
 			intro: [
@@ -381,6 +434,13 @@ export const services: Service[] = [
 				{ q: 'Proposez-vous des formations pour les équipes en entreprise ?', a: 'Oui. Nos formations peuvent être organisées pour vos équipes, avec des cas concrets tirés de votre activité, afin que chacun reparte avec des outils utilisables dès le lendemain.' },
 				{ q: 'Peut-on apprendre à créer son propre site ou ses automatisations ?', a: 'Oui : nous formons aussi à la création et à la mise à jour de sites web, au référencement de base et à la mise en place d’automatisations avec n8n, pour gagner en autonomie.' },
 			],
+			examples: [
+				{ title: 'Atelier ChatGPT pour une équipe commerciale', text: 'Rédiger des propositions, résumer des appels et préparer des relances avec l\'IA, en toute sécurité pour les données.' },
+				{ title: 'Initiation à n8n', text: 'Créer en une journée ses premiers workflows : formulaire vers CRM, alerte e-mail, rapport automatique.' },
+				{ title: 'Parcours développeur', text: 'Apprendre à construire une API avec FastAPI et une application mobile avec Flutter, avec un projet fil rouge.' },
+				{ title: 'Présentation technique', text: 'Un support de formation sur FastAPI et les API performantes, comme notre projet FastAPI Architecture.' },
+			],
+			pricing: { text: ['Le tarif d\'une formation dépend de sa durée (d\'une demi-journée à plusieurs semaines), du nombre de participants, du format (à distance ou en présentiel) et de la préparation d\'exercices sur vos propres outils.', 'Chaque formation commence par un court échange pour fixer le niveau et les objectifs. Le programme détaillé est envoyé avant la signature.', 'Vous recevez une proposition gratuite et détaillée sous 24 h.'] },
 			articles: [
 				'formation-chatgpt-et-ia-en-entreprise-programme-prix-et-comment-former-vos-equipes',
 				'intelligence-artificielle-pour-les-pme-ce-qui-est-possible-en-2026',
@@ -398,7 +458,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #8b5cf6, #a78bfa)',
 		page: {
 			slug: 'design-ui-ux',
-			metaTitle: 'Design UI/UX : maquettes de site et d’application',
+			metaTitle: 'Design UI/UX : maquettes Figma de site et d\'application – devis 24 h',
 			metaDescription: 'Conception d’interfaces de sites web et d’applications : parcours utilisateur, maquettes Figma, prototypes et design system pensés pour convertir.',
 			h1: 'Design UI/UX de sites et d’applications',
 			intro: [
@@ -422,6 +482,13 @@ export const services: Service[] = [
 				{ q: 'Pouvez-vous refaire le design de mon site ou de mon application ?', a: 'Oui. Nous analysons ce qui freine vos utilisateurs, puis proposons une nouvelle maquette moderne, adaptée au mobile, avant de passer au développement.' },
 				{ q: 'Créez-vous aussi des logos et une identité visuelle ?', a: 'Nous concevons l’univers visuel de vos interfaces : couleurs, typographies, icônes et composants, en cohérence avec votre logo et votre marque.' },
 			],
+			examples: [
+				{ title: 'Maquettes d\'application mobile', text: 'Les écrans clés d\'une application, du premier lancement au paiement, avec un prototype cliquable.' },
+				{ title: 'Refonte d\'une page d\'accueil', text: 'Une nouvelle structure qui met l\'offre et le bouton de contact au premier plan pour augmenter les demandes.' },
+				{ title: 'Design system', text: 'Couleurs, typographies et composants réutilisables pour un site et une application cohérents.' },
+				{ title: 'Audit d\'ergonomie', text: 'Une liste priorisée des points qui freinent vos visiteurs, avec des propositions de correction.' },
+			],
+			pricing: { text: ['Le prix d\'une mission de design dépend du nombre d\'écrans, du nombre de parcours utilisateur à concevoir, de la création ou non d\'un design system et du nombre de cycles de corrections prévus.', 'Le design peut être réalisé seul, pour être remis à votre équipe technique, ou avant le développement de votre site ou de votre application par nos soins.', 'Vous recevez un devis gratuit et détaillé sous 24 h.'] },
 			articles: [
 				'pourquoi-votre-site-web-vous-fait-perdre-des-clients-en-2026-et-comment-y-remedier',
 				'application-mobile-ou-site-web-responsive-pwa-comment-choisir-le-bon-format-pour-votre-projet',
@@ -438,7 +505,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #6366f1, #06b6d4)',
 		page: {
 			slug: 'backend-api',
-			metaTitle: 'Développement backend et API sur mesure',
+			metaTitle: 'Développement backend et API sur mesure (FastAPI, Django) – devis 24 h',
 			metaDescription: 'Développement d’API REST et GraphQL, backends et bases de données sur mesure avec Node.js, Django et FastAPI : sécurisés, documentés et prêts pour la production.',
 			h1: 'Développement backend et API',
 			intro: [
@@ -462,6 +529,13 @@ export const services: Service[] = [
 				{ q: 'Pouvez-vous développer un logiciel ou un outil métier sur mesure ?', a: 'Oui : espace client, outil de gestion, plateforme de réservation ou back-office, nous développons des applications web sur mesure avec Python, Django, FastAPI et des bases de données PostgreSQL ou MongoDB.' },
 				{ q: 'Comment intégrer le paiement en ligne ou Mobile Money ?', a: 'Nous intégrons les solutions de paiement adaptées à votre marché : carte bancaire (Stripe, PayPal) et Mobile Money (Orange Money, MTN Mobile Money), avec confirmation automatique et génération des reçus.' },
 			],
+			examples: [
+				{ title: 'API pour une application mobile', text: 'Comptes utilisateurs, données, notifications et administration pour une application iOS et Android.' },
+				{ title: 'Intégration Mobile Money', text: 'Paiement Orange Money ou MTN Mobile Money avec confirmation automatique et reçu envoyé au client.' },
+				{ title: 'Connecteur entre logiciels', text: 'Synchronisation automatique entre un site, un CRM et un outil de facturation, sans double saisie.' },
+				{ title: 'Plateforme métier', text: 'Le serveur d\'un outil de gestion tout-en-un avec caisse, stocks et ventes, comme notre application Vélume.' },
+			],
+			pricing: { text: ['Le budget d\'un backend ou d\'une API dépend du nombre de fonctionnalités, des intégrations à réaliser (paiement, Mobile Money, CRM, ERP, WhatsApp), du niveau de sécurité requis et de l\'hébergement.', 'Pour reprendre un projet existant, on commence par un audit du code et de l\'architecture, puis on propose un plan de correction chiffré.', 'Vous recevez un devis gratuit et détaillé sous 24 h.'] },
 			articles: [
 				'cybersecurite-pour-pme-10-reflexes-pour-proteger-votre-site-web-et-vos-donnees-en-2026',
 				'comment-rediger-un-cahier-des-charges-pour-votre-site-web-ou-application-modele-et-checklist',

@@ -35,7 +35,8 @@
 			description: p.metaDescription,
 			url,
 			provider: { '@id': `${site.url}/#organisation` },
-			areaServed: [{ '@type': 'Place', name: 'Monde entier' }, { '@type': 'Country', name: 'France' }, { '@type': 'Place', name: 'Afrique' }]
+			areaServed: [{ '@type': 'Place', name: 'Monde entier' }, { '@type': 'Country', name: 'France' }, { '@type': 'Place', name: 'Afrique' }],
+			...(p.pricing?.from ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', minPrice: Number(p.pricing.from.replace(/\D/g, '')), priceCurrency: 'EUR' }, url: `${site.url}/contact` } } : {})
 		},
 		{
 			'@context': 'https://schema.org',
@@ -99,6 +100,39 @@
 		</div>
 	</div>
 </section>
+
+{#if p.examples?.length}
+	<section class="sec mist" aria-labelledby="examples-title">
+		<div class="wrap">
+			<h2 id="examples-title" class="h2" use:reveal>Exemples de projets</h2>
+			<div class="includes" use:reveal={{ stagger: 70 }}>
+				{#each p.examples as ex}
+					<div class="inc" data-reveal-item>
+						<h3>{ex.title}</h3>
+						<p>{ex.text}</p>
+					</div>
+				{/each}
+			</div>
+		</div>
+	</section>
+{/if}
+
+{#if p.pricing}
+	<section class="sec" aria-labelledby="pricing-title">
+		<div class="wrap price-grid">
+			<div>
+				<h2 id="pricing-title" class="h2">Prix et délais</h2>
+				{#each p.pricing.text as t}<p class="price-text">{t}</p>{/each}
+			</div>
+			<div class="price-box">
+				<span class="price-label">{p.pricing.from ? 'À partir de' : 'Tarif'}</span>
+				<strong class="price-amount">{p.pricing.from ?? 'Sur devis'}</strong>
+				<span class="price-note">Devis gratuit et détaillé sous 24 h</span>
+				<a href="/contact" class="price-cta">Demander mon devis gratuit</a>
+			</div>
+		</div>
+	</section>
+{/if}
 
 <section class="sec mist" aria-labelledby="process-title">
 	<div class="wrap">
@@ -286,6 +320,23 @@
 		.inc { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; padding: 1.15rem; }
 		.inc-check { margin: 0; grid-row: span 2; }
 	}
+
+	/* ── Prix ── */
+	.price-grid { display: grid; gap: 2rem; align-items: start; }
+	@media (min-width: 1024px) { .price-grid { grid-template-columns: 1fr 22rem; gap: 4rem; } }
+	.price-text { font-size: 1rem; color: rgb(var(--muted)); line-height: 1.7; margin: 0 0 1rem; }
+	.price-box {
+		display: grid; gap: 0.4rem; padding: 1.75rem; border-radius: 1.25rem;
+		border: 1px solid rgb(var(--accent) / 0.5); background: rgb(var(--accent) / 0.07);
+	}
+	.price-label { font-size: 0.85rem; color: rgb(var(--muted)); text-transform: uppercase; letter-spacing: 0.06em; }
+	.price-amount { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; color: rgb(var(--ink)); line-height: 1.1; }
+	.price-note { font-size: 0.9rem; color: rgb(var(--muted)); margin-bottom: 0.9rem; }
+	.price-cta {
+		display: inline-flex; justify-content: center; padding: 0.85rem 1.2rem; border-radius: 999px;
+		background: rgb(var(--accent)); color: #0b0f0a; font-weight: 700; text-decoration: none;
+	}
+	.price-cta:hover { filter: brightness(1.05); }
 
 	/* ── Méthode ── */
 	.process { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }

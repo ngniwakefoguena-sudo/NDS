@@ -226,3 +226,21 @@
   to = "https://norbertdigitalservice.fr/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/go/realisations"
+  to = "/projects?utm_source=reseaux&utm_medium=social&utm_campaign=realisations"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/go/app"
+  to = "/services/application-mobile?utm_source=reseaux&utm_medium=social&utm_campaign=app"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/go/afrique"
+  to = "/agence-web-afrique?utm_source=reseaux&utm_medium=social&utm_campaign=afrique"
+  status = 302
+  force = true

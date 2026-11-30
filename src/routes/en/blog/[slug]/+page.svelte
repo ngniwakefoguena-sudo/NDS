@@ -19,7 +19,8 @@
 
 <Seo
 	title={data.post.title}
-	description={data.post.summary}
+	seoTitle={data.post.seo_title}
+	description={data.post.description ?? data.post.summary}
 	image={data.post.cover || undefined}
 	type="article"
 	publishedTime={data.post.date}

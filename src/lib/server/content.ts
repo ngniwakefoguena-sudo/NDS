@@ -16,6 +16,8 @@ export interface BlogPost {
 	summary: string;
 	/** Description courte pour Google (≈ 155 caractères). Sinon, le résumé est utilisé. */
 	description?: string;
+	/** Titre complet pour Google (≈ 60 caractères). Sinon : « titre | Norbert Digital Service ». */
+	seo_title?: string;
 	cover: string;
 	tags: string[];
 	body: string;

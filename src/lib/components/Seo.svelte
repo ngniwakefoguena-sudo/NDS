@@ -6,6 +6,8 @@
 	interface Props {
 		/** Titre de la page (sans le nom du site, il est ajouté automatiquement). Laisser vide pour l'accueil. */
 		title?: string;
+		/** Titre complet pour Google (remplace « titre | nom du site »). Utile pour garder un titre court (≈ 60 caractères). */
+		seoTitle?: string;
 		description: string;
 		/** Image de partage (chemin relatif ou URL absolue). */
 		image?: string;
@@ -16,13 +18,13 @@
 		jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 	}
 
-	let { title, description, image, type = 'website', publishedTime, noindex = false, jsonLd }: Props = $props();
+	let { title, seoTitle, description, image, type = 'website', publishedTime, noindex = false, jsonLd }: Props = $props();
 
 	const absolute = (src: string) => (src.startsWith('http') ? src : `${site.url}${src.startsWith('/') ? '' : '/'}${src}`);
 
 	const en = $derived(isEn(page.url.pathname));
 	const alt = $derived(alternatesFor(page.url.pathname));
-	const fullTitle = $derived(title ? `${title} | ${site.name}` : en ? `${site.name} | Web, Mobile & AI Agency` : `${site.name} | Agence Web, Mobile & IA`);
+	const fullTitle = $derived(seoTitle ? seoTitle : title ? `${title} | ${site.name}` : en ? `${site.name} | Web, Mobile & AI Agency` : `${site.name} | Agence Web, Mobile & IA`);
 	// URL canonique toujours sur le domaine principal, sans paramètres ni slash final :
 	// évite que les copies *.vercel.app / *.netlify.app ou les URLs avec ?utm=… soient vues comme du contenu dupliqué.
 	const canonical = $derived(`${site.url}${page.url.pathname === '/' ? '/' : page.url.pathname.replace(/\/$/, '')}`);

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import VideoDemo from '$lib/components/VideoDemo.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
 	import { getServiceEn, servicesEn, processEn as process } from '$lib/data/services.en';
@@ -78,6 +79,10 @@
 		</aside>
 	</div>
 </section>
+
+{#if service.page.frSlug === 'creation-site-web'}
+	<VideoDemo src="/videos/creation-site-web.mp4" poster="/videos/creation-site-web.jpg" kicker="Video" title="A website built to win customers" text="Our work on desktop and mobile, and what every website includes. (Video in French.)" />
+{/if}
 
 <section class="sec" aria-labelledby="includes-title">
 	<div class="wrap">

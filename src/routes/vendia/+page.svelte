@@ -1,4 +1,5 @@
 <script lang="ts">
+	import VideoDemo from '$lib/components/VideoDemo.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
 	import { reveal } from '$lib/actions/motion';
@@ -185,6 +186,8 @@
 		<div data-reveal-item><strong>Quelques jours</strong><span>pour être en ligne</span></div>
 	</div>
 </section>
+
+<VideoDemo src="/videos/vendia-demo.mp4" poster="/videos/vendia-demo.jpg" kicker="Démo en vidéo" title="Vendia en 40 secondes" text="Du premier message WhatsApp au contrat signé : voyez comment Vendia sert vos clients, de jour comme de nuit." />
 
 <!-- ───────────── Problème ───────────── -->
 <section class="sec">

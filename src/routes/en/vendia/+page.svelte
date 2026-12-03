@@ -1,4 +1,5 @@
 <script lang="ts">
+	import VideoDemo from '$lib/components/VideoDemo.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
 	import { reveal } from '$lib/actions/motion';
@@ -187,6 +188,8 @@
 </section>
 
 <!-- ───────────── Problème ───────────── -->
+<VideoDemo src="/videos/vendia-demo.mp4" poster="/videos/vendia-demo.jpg" kicker="Video demo" title="Vendia in 40 seconds" text="From the first WhatsApp message to the signed contract: see how Vendia serves your customers, day and night. (Video in French.)" />
+
 <section class="sec">
 	<div class="wrap why" use:reveal>
 		<div>

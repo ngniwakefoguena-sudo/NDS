@@ -24,7 +24,13 @@
 
 	const en = $derived(isEn(page.url.pathname));
 	const alt = $derived(alternatesFor(page.url.pathname));
-	const fullTitle = $derived(seoTitle ? seoTitle : title ? `${title} | ${site.name}` : en ? `${site.name} | Web, Mobile & AI Agency` : `${site.name} | Agence Web, Mobile & IA`);
+	/** Google affiche ~60 caractères : on n'ajoute le nom de la marque que s'il reste de la place (Google l'affiche déjà au-dessus du titre). */
+	const withBrand = (t: string) => (t.length + site.name.length + 3 <= 65 ? `${t} | ${site.name}` : t);
+	const fullTitle = $derived(seoTitle ? seoTitle : title ? withBrand(title) : en ? `${site.name} | Web, Mobile & AI Agency` : `${site.name} | Agence Web, Mobile & IA`);
+	/** Description coupée proprement (Google n'en affiche qu'environ 155 caractères). */
+	const metaDescription = $derived(
+		description && description.length > 160 ? description.slice(0, 157).replace(/[\s,;:.!?–-]+\S*$/, '') + '…' : description
+	);
 	// URL canonique toujours sur le domaine principal, sans paramètres ni slash final :
 	// évite que les copies *.vercel.app / *.netlify.app ou les URLs avec ?utm=… soient vues comme du contenu dupliqué.
 	const canonical = $derived(`${site.url}${page.url.pathname === '/' ? '/' : page.url.pathname.replace(/\/$/, '')}`);
@@ -34,7 +40,7 @@
 
 <svelte:head>
 	<title>{fullTitle}</title>
-	<meta name="description" content={description} />
+	<meta name="description" content={metaDescription} />
 	<link rel="canonical" href={canonical} />
 	{#if alt}
 		<link rel="alternate" hreflang="fr" href={`${site.url}${alt.fr}`} />
@@ -44,7 +50,7 @@
 	{#if noindex}<meta name="robots" content="noindex, follow" />{/if}
 
 	<meta property="og:title" content={fullTitle} />
-	<meta property="og:description" content={description} />
+	<meta property="og:description" content={metaDescription} />
 	<meta property="og:type" content={type} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:image" content={ogImage} />
@@ -55,7 +61,7 @@
 
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={fullTitle} />
-	<meta name="twitter:description" content={description} />
+	<meta name="twitter:description" content={metaDescription} />
 	<meta name="twitter:image" content={ogImage} />
 
 	{#if ldJson}{@html `<script type="application/ld+json">${ldJson}</script>`}{/if}

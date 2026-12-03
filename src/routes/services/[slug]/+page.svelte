@@ -183,7 +183,7 @@
 			<div class="posts" use:reveal={{ stagger: 100 }}>
 				{#each data.articles as a (a.slug)}
 					<a href="/blog/{a.slug}" class="post" data-reveal-item>
-						<div class="post-img">{#if a.cover}<img src={a.cover} alt="" loading="lazy" decoding="async" />{/if}</div>
+						<div class="post-img">{#if a.cover}<img src={a.cover} alt={a.title} loading="lazy" decoding="async" />{/if}</div>
 						<h3>{a.title}</h3>
 					</a>
 				{/each}

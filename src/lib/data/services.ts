@@ -54,7 +54,7 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, rgb(152,200,22), rgb(112,160,8))',
 		page: {
 			slug: 'creation-site-web',
-			metaTitle: 'Création de site internet professionnel dès 3 000 € – devis en 24 h',
+			metaTitle: 'Création de site internet professionnel dès 1 500 € – devis en 24 h',
 			metaDescription: 'Création de site internet pour les entreprises en France, en Afrique et dans le monde entier : sites vitrines et e-commerce rapides, bien référencés sur Google et pensés pour vous apporter des clients. Devis gratuit.',
 			h1: 'Création de site internet professionnel',
 			intro: [

@@ -106,7 +106,7 @@
 					{#each data.related as r (r.slug)}
 						<a href="/en/blog/{r.slug}" class="related-card group block rounded-2xl overflow-hidden">
 							{#if r.cover}
-								<img src={r.cover} alt="" loading="lazy" class="w-full h-32 object-cover" />
+								<img src={r.cover} alt={r.title} loading="lazy" class="w-full h-32 object-cover" />
 							{/if}
 							<div class="p-4">
 								<h3 class="text-sm font-semibold text-ink leading-snug group-hover:underline">{r.title}</h3>

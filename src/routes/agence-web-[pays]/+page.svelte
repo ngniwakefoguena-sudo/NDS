@@ -123,6 +123,9 @@
 				</details>
 			{/each}
 		</div>
+		{#if p.guide}
+			<p style="margin-top:1.5rem"><a href={p.guide.href} class="link">{p.guide.label} →</a></p>
+		{/if}
 		<div class="region" style="margin-top:2.5rem">
 			<h3><MapPin size={18} /> Nous intervenons aussi</h3>
 			<p>

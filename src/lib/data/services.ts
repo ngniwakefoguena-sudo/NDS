@@ -92,6 +92,8 @@ export const services: Service[] = [
 			],
 			pricing: { from: '1 500 €', text: ['Un site vitrine professionnel démarre à 1 500 €. Ce prix comprend la conception des maquettes, le développement adapté au mobile, les bases du référencement Google (vitesse, balises, sitemap), un formulaire de contact et un espace pour modifier vos textes vous-même.', 'Le budget augmente avec le nombre de pages, les fonctionnalités (réservation, espace client, paiement en ligne, Mobile Money), le multilingue ou la boutique en ligne. Le planning est fixé dès le cadrage : vous savez avant de commencer quand le site sera en ligne.', 'Après un premier échange, vous recevez sous 24 h un devis détaillé, ligne par ligne, sans engagement.'] },
 			articles: [
+				'prix-site-internet-cameroun-cote-d-ivoire-2026-tarifs-en-fcfa',
+				'maintenance-site-internet-prix-et-contenu-d-un-contrat-en-2026',
 				'creer-un-site-internet-professionnel-les-10-etapes-du-nom-de-domaine-a-la-mise-en-ligne',
 				'creation-de-site-internet-dans-les-yvelines-et-lessonne-le-guide-pour-les-tpe-et-pme',
 				'combien-coute-un-site-vitrine-professionnel-en-2026-les-vrais-prix-et-ce-quils-incluent',

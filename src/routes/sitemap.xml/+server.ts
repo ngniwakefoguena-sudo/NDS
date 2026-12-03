@@ -16,6 +16,7 @@ const staticPages = [
 	{ path: '/blog',     priority: '0.8', changefreq: 'weekly' },
 	{ path: '/about',    priority: '0.7', changefreq: 'monthly' },
 	{ path: '/contact',  priority: '0.7', changefreq: 'yearly' },
+	{ path: '/estimation', priority: '0.8', changefreq: 'monthly' },
 ];
 
 export async function GET() {

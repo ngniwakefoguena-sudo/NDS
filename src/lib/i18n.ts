@@ -31,6 +31,7 @@ const pages: [string, string][] = [
 	['/about', '/en/about'],
 	['/contact', '/en/contact'],
 	['/blog', '/en/blog'],
+	['/estimation', '/en/estimate'],
 	...Object.entries(serviceSlugEn).map(([fr, en]) => [`/services/${fr}`, `/en/services/${en}`] as [string, string])
 ];
 

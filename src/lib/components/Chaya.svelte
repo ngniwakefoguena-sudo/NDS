@@ -24,6 +24,8 @@
 
 	let open = $state(false);
 	let teaser = $state(false);
+	/* Texte de la bulle d'invitation, adapté à la page visitée */
+	let teaserHtml = $state('Une question sur votre projet ? Je suis <strong>Chaya</strong>, je vous réponds tout de suite.');
 	let messages = $state<Msg[]>([greeting]);
 	let input = $state('');
 	let loading = $state(false);
@@ -40,10 +42,28 @@
 		// Petite bulle d'invitation après quelques secondes (une fois par visite)
 		let shown = false;
 		try { shown = sessionStorage.getItem('chaya-teaser') === '1'; } catch {}
-		const t = setTimeout(() => {
+		const path = location.pathname.replace(/\/$/, '');
+		const svc = servicePages.find((sp) => path === `/services/${sp.page.slug}`);
+		let delay = 6000;
+		if (svc) {
+			teaserHtml = `Un projet de <strong>${svc.title.toLowerCase()}</strong> ? Je vous donne une première estimation tout de suite.`;
+			delay = 20000;
+		} else if (path === '/vendia') {
+			teaserHtml = 'Envie de voir <strong>Vendia</strong> en action ? Je vous réserve une démo gratuite de 30 minutes.';
+			delay = 20000;
+		} else if (path === '/velume') {
+			teaserHtml = 'Vous voulez tester <strong>Vélume</strong> ? Je vous organise une démo gratuite.';
+			delay = 20000;
+		} else if (path.startsWith('/blog/')) {
+			teaserHtml = 'Une question après cet article ? Je suis <strong>Chaya</strong>, je vous réponds tout de suite.';
+			delay = 25000;
+		} else if (path === '/estimation' || path === '/contact') {
+			delay = 0;
+		}
+		const t = delay ? setTimeout(() => {
 			// sur téléphone, pas de bulle : elle masquerait le contenu
 			if (!open && !shown && window.innerWidth >= 640) teaser = true;
-		}, 6000);
+		}, delay) : 0;
 		const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open) toggle(); };
 		window.addEventListener('keydown', onKey);
 		return () => { clearTimeout(t); window.removeEventListener('keydown', onKey); };
@@ -279,7 +299,7 @@
 
 	{#if teaser && !open}
 		<button class="teaser" type="button" onclick={toggle} transition:scale={{ start: 0.85, duration: 300 }}>
-			Une question sur votre projet ? Je suis <strong>Chaya</strong>, je vous réponds tout de suite.
+			{@html teaserHtml}
 			<span class="teaser-x" role="presentation" onclick={(e) => { e.stopPropagation(); teaser = false; }}>×</span>
 		</button>
 	{/if}

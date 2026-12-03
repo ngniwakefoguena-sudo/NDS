@@ -147,9 +147,11 @@
 <section class="cta" aria-labelledby="cta-title">
 	<div class="wrap cta-inner" use:reveal>
 		<h2 id="cta-title" class="cta-title">Un projet en tête ? Parlons-en.</h2>
-		<p class="cta-text">Décrivez votre besoin en quelques lignes. Vous recevez une réponse sous 24h avec une première proposition.</p>
+		<p class="cta-text">Projets à partir de 1 500 €. Estimez votre budget en 1 minute, ou décrivez votre besoin : réponse sous 24h avec une première proposition.</p>
+		<p class="cta-text"><strong>Offert :</strong> l’audit de votre site actuel en 48 h (vitesse, Google, conversion).</p>
 		<div class="cta-btns">
-			<a href="/contact" class="btn-lime">Demander un devis <ArrowRight class="w-4 h-4" /></a>
+			<a href="/estimation" class="btn-lime">Estimer mon projet en 1 minute <ArrowRight class="w-4 h-4" /></a>
+			<a href="/contact?service=Audit%20gratuit#formulaire" class="btn-line">Demander mon audit gratuit</a>
 			<a href="https://wa.me/33659173774" target="_blank" rel="noopener" class="btn-line">Écrire sur WhatsApp</a>
 		</div>
 	</div>

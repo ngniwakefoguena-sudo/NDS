@@ -251,3 +251,15 @@
   to = "/agence-web-afrique?utm_source=reseaux&utm_medium=social&utm_campaign=afrique"
   status = 302
   force = true
+
+[[redirects]]
+  from = "/go/estimation"
+  to = "/estimation?utm_source=reseaux&utm_medium=social&utm_campaign=estimation"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/go/audit"
+  to = "/contact?service=Audit%20gratuit&utm_source=reseaux&utm_medium=social&utm_campaign=audit#formulaire"
+  status = 302
+  force = true

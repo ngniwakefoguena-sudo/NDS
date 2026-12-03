@@ -128,7 +128,8 @@
 				<span class="price-label">{p.pricing.from ? 'À partir de' : 'Tarif'}</span>
 				<strong class="price-amount">{p.pricing.from ?? 'Sur devis'}</strong>
 				<span class="price-note">Devis gratuit et détaillé sous 24 h</span>
-				<a href="/contact" class="price-cta">Demander mon devis gratuit</a>
+				<a href={quoteHref} class="price-cta">Demander mon devis gratuit</a>
+				<a href="/estimation" class="price-est">Estimer mon budget en 1 minute →</a>
 			</div>
 		</div>
 	</section>
@@ -337,6 +338,8 @@
 		background: rgb(var(--accent)); color: #0b0f0a; font-weight: 700; text-decoration: none;
 	}
 	.price-cta:hover { filter: brightness(1.05); }
+	.price-est { display: block; text-align: center; margin-top: .75rem; font-size: .9rem; font-weight: 600; color: #4d7c0f; text-decoration: none; }
+	.price-est:hover { text-decoration: underline; }
 
 	/* ── Méthode ── */
 	.process { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }

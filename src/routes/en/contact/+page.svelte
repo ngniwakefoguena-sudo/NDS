@@ -75,6 +75,8 @@
 				<li><MessageCircle class="w-5 h-5" /> English or French</li>
 				<li><CircleCheck class="w-5 h-5" /> You talk directly with Norbert, the founder</li>
 				<li><CircleCheck class="w-5 h-5" /> Free, detailed quote, no commitment</li>
+				<li><CircleCheck class="w-5 h-5" /> Projects from €1,500 · <a href="/en/estimate" class="underline font-semibold">estimate my budget in 1 minute</a></li>
+				<li><CircleCheck class="w-5 h-5" /> Free 48-hour audit of your current website</li>
 				<li><CircleCheck class="w-5 h-5" /> Trusted by ICS Innovations, Afrilife Insurance, Puol · 5.0 ★ on Google</li>
 			</ul>
 			<div class="direct">
@@ -105,6 +107,7 @@
 						<label><span>Service <span class="opt">(optional)</span></span>
 							<select name="service">
 								<option value="" selected>Not sure yet</option>
+								<option value="Free website audit">Free audit of my website (48 h)</option>
 								{#each options as o}<option value={o}>{o}</option>{/each}
 								<optgroup label="Book a demo">
 									{#each products as pr}<option value={pr.en}>{pr.en}</option>{/each}

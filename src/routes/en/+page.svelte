@@ -144,9 +144,11 @@
 <section class="cta" aria-labelledby="cta-title">
 	<div class="wrap cta-inner" use:reveal>
 		<h2 id="cta-title" class="cta-title">Got a project in mind? Let’s talk.</h2>
-		<p class="cta-text">Describe your needs in a few lines. You will get a reply within 24 hours with a first proposal.</p>
+		<p class="cta-text">Projects from €1,500. Estimate your budget in 1 minute, or describe your needs: reply within 24 hours with a first proposal.</p>
+		<p class="cta-text"><strong>Free:</strong> a 48-hour audit of your current website (speed, Google, conversion).</p>
 		<div class="cta-btns">
-			<a href="/en/contact" class="btn-lime">Get a free quote <ArrowRight class="w-4 h-4" /></a>
+			<a href="/en/estimate" class="btn-lime">Estimate my project in 1 minute <ArrowRight class="w-4 h-4" /></a>
+			<a href="/en/contact#formulaire" class="btn-line">Get my free audit</a>
 			<a href="https://wa.me/33659173774" target="_blank" rel="noopener" class="btn-line">Message us on WhatsApp</a>
 		</div>
 	</div>

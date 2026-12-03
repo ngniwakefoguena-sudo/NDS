@@ -222,6 +222,8 @@
 					<ul class="text-xs text-muted flex flex-col gap-1.5">
 						<li>✓ Vous échangez directement avec Norbert, le fondateur</li>
 						<li>✓ Devis gratuit et détaillé, sans engagement</li>
+						<li>✓ Projets à partir de 1 500 € · <a href="/estimation" class="underline font-semibold">estimer mon budget en 1 minute</a></li>
+						<li>✓ Offert : l’audit de votre site actuel en 48 h</li>
 						<li>✓ Projets menés à distance, partout dans le monde</li>
 						<li>✓ Déjà réalisé pour ICS Innovations, Afrilife Insurance, Puol</li>
 						<li>✓ Note 5,0 ★ sur Google</li>
@@ -345,6 +347,7 @@
 								<label for="service" class="text-xs font-semibold text-ink">Type de prestation <span class="text-muted font-normal">(optionnel)</span></label>
 								<select id="service" name="service" class="field rounded-2xl px-4 py-3 text-sm w-full cursor-pointer">
 									<option value="" selected>Je ne sais pas encore</option>
+									<option value="Audit gratuit">Audit gratuit de mon site (48 h)</option>
 									<option value="Développement Web">Développement Web</option>
 									<option value="Application Mobile">Application Mobile</option>
 									<option value="Intelligence Artificielle">Intelligence Artificielle</option>

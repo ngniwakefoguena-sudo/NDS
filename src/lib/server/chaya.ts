@@ -34,9 +34,10 @@ const company = `## Qui sommes-nous
 - Réponse sous 24h ouvrées. Première consultation gratuite et sans engagement.
 
 ## Tarifs et délais
-- Aucun tarif fixe n'est publié : chaque projet fait l'objet d'un devis personnalisé après un premier échange gratuit (périmètre, planning et budget sont précisés dans la proposition).
+- Prix de départ (hors taxes) : projets à partir de 1 500 € ; site vitrine à partir de 1 500 € ; application mobile à partir de 3 000 € ; chatbot IA, automatisation et marketing digital / SEO à partir de 5 000 €. Le prix exact se fait sur devis gratuit et détaillé sous 24 h.
 - Les délais dépendent du projet ; ils sont fixés dans la proposition. Le développement se fait par étapes avec une version testable.
-- Pour une idée de budget, renvoyer vers les guides du blog sur les coûts (application mobile, site web) et proposer le devis gratuit.`;
+- Simulateur de prix gratuit : ${site.url}/estimation (4 questions, fourchette immédiate). Le proposer dès qu'on parle de budget ou de prix.
+- Offres gratuites : audit du site actuel du visiteur en 48 h (vitesse, Google, conversion) via ${site.url}/contact?service=Audit%20gratuit ; démo de Vendia de 30 minutes via ${site.url}/vendia.`;
 
 function servicesBlock() {
 	return servicePages

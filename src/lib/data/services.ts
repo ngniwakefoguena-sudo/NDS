@@ -92,6 +92,7 @@ export const services: Service[] = [
 			],
 			pricing: { from: '1 500 €', text: ['Un site vitrine professionnel démarre à 1 500 €. Ce prix comprend la conception des maquettes, le développement adapté au mobile, les bases du référencement Google (vitesse, balises, sitemap), un formulaire de contact et un espace pour modifier vos textes vous-même.', 'Le budget augmente avec le nombre de pages, les fonctionnalités (réservation, espace client, paiement en ligne, Mobile Money), le multilingue ou la boutique en ligne. Le planning est fixé dès le cadrage : vous savez avant de commencer quand le site sera en ligne.', 'Après un premier échange, vous recevez sous 24 h un devis détaillé, ligne par ligne, sans engagement.'] },
 			articles: [
+				'creer-son-site-internet-avec-l-ia-en-2026-wix-lovable-chatgpt-avantages-et-limites',
 				'prix-site-internet-cameroun-cote-d-ivoire-2026-tarifs-en-fcfa',
 				'maintenance-site-internet-prix-et-contenu-d-un-contrat-en-2026',
 				'creer-un-site-internet-professionnel-les-10-etapes-du-nom-de-domaine-a-la-mise-en-ligne',
@@ -300,6 +301,8 @@ export const services: Service[] = [
 			],
 			pricing: { from: '5 000 €', text: ['Un accompagnement SEO et marketing digital démarre à 5 000 €. Il comprend un audit complet (technique, contenus, concurrence), le choix des mots-clés que vos clients tapent vraiment, les corrections sur le site, la rédaction de contenus et le suivi des résultats dans Google Search Console et Analytics.', 'Le budget dépend du nombre de pages, des marchés visés (France, Afrique, international, plusieurs langues) et des canaux ajoutés : publicité Google Ads et Meta Ads, réseaux sociaux, fiche Google Business. Le référencement naturel produit des résultats durables, généralement visibles après quelques mois de travail régulier.', 'Vous recevez un devis gratuit et détaillé sous 24 h, avec les priorités de départ.'] },
 			articles: [
+				'ai-overviews-google-comment-continuer-a-recevoir-des-clients-sur-votre-site',
+				'tendances-marketing-digital-2027-les-10-qui-comptent-vraiment-pour-les-pme',
 				'referencement-google-12-actions-pour-apparaitre-en-premiere-page-en-2026',
 				'fiche-google-business-profile-12-optimisations-pour-apparaitre-dans-le-pack-local-en-2026',
 				'seo-local-2026-la-strategie-complete-pour-dominer-google',

@@ -57,9 +57,12 @@ export function getBlogPosts(): BlogPost[] {
 		.sort((a: BlogPost, b: BlogPost) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
+/** Article publié uniquement : un article programmé (publish_date future) renvoie null jusqu'à sa date. */
 export function getBlogPost(slug: string): BlogPost | null {
 	const post = blogFiles[`/content/blog/${slug}.json`];
-	return post ? { ...post, slug } : null;
+	if (!post) return null;
+	if (post.publish_date && new Date(post.publish_date) > new Date()) return null;
+	return { ...post, slug };
 }
 
 /** Articles en anglais (/en/blog). Champ optionnel `service` : slug EN du service lié. */

@@ -18,6 +18,8 @@ export interface BlogPost {
 	description?: string;
 	/** Titre complet pour Google (≈ 60 caractères). Sinon : « titre | Norbert Digital Service ». */
 	seo_title?: string;
+	/** Date de la dernière mise à jour importante du contenu (pour Google). */
+	updated?: string;
 	cover: string;
 	tags: string[];
 	body: string;

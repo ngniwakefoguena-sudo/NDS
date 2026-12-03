@@ -3,6 +3,7 @@ import { error } from '@sveltejs/kit';
 import { servicePages } from '$lib/data/services';
 import { marked } from 'marked';
 import { insertFormCta } from '$lib/server/blogCta';
+import { extractFaq, faqJsonLd } from '$lib/server/faq';
 
 // Extension pour centrer du texte : :::center ... :::
 const centerExtension = {
@@ -58,5 +59,5 @@ export async function load({ params }) {
 	// Le titre de l'article est déjà le seul <h1> de la page : les titres « # » du contenu deviennent des <h2>
 	const body = post.body.replace(/^# /gm, '## ');
 
-	return { post: { ...post, html: insertFormCta(await marked.parse(body), 'fr', post.title), readingTime }, related: relatedPosts(post), service: relatedService(post.slug) };
+	return { post: { ...post, html: insertFormCta(await marked.parse(body), 'fr', post.title), readingTime }, related: relatedPosts(post), faqLd: faqJsonLd(extractFaq(post.body)), service: relatedService(post.slug) };
 }

@@ -31,7 +31,7 @@
 			headline: data.post.title,
 			description: data.post.summary,
 			datePublished: data.post.date,
-			dateModified: data.post.date,
+			dateModified: data.post.updated ?? data.post.date,
 			inLanguage: 'en-US',
 			image: data.post.cover ? (data.post.cover.startsWith('http') ? data.post.cover : `${site.url}${data.post.cover}`) : site.ogImage,
 			keywords: data.post.tags?.join(', '),
@@ -47,7 +47,8 @@
 				{ '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.url}/en/blog` },
 				{ '@type': 'ListItem', position: 3, name: data.post.title, item: `${site.url}/en/blog/${data.post.slug}` }
 			]
-		}
+		},
+		...(data.faqLd ? [data.faqLd] : [])
 	]}
 />
 

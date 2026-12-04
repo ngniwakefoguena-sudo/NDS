@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
+	import VideoDemo from '$lib/components/VideoDemo.svelte';
 	import { site } from '$lib/data/site';
 	import { reveal } from '$lib/actions/motion';
 	import { track } from '$utils/track';
@@ -324,6 +325,8 @@
 		</div>
 	</div>
 </section>
+
+<VideoDemo vertical src="/videos/presentation-velume.mp4" poster="/videos/presentation-velume.jpg" kicker="En vidéo" title="Vélume en 35 secondes" text="Lancez la vidéo avec le son : caisse, stock et réservations réunis dans une seule application." cta={{ href: '#demo', label: 'Demander une démo' }} />
 
 <!-- ───────────── Démo ───────────── -->
 <section id="demo" class="demo">

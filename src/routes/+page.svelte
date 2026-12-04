@@ -1,5 +1,6 @@
 <script lang="ts">
 	import FollowUs from '$lib/components/FollowUs.svelte';
+	import VideoShorts from '$lib/components/VideoShorts.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import ServiceBento from '$lib/components/ServiceBento.svelte';
@@ -77,6 +78,20 @@
 		</div>
 	</div>
 </section>
+
+<!-- ═════════ Vidéos de présentation ═════════ -->
+<VideoShorts
+	kicker="En vidéo"
+	title="Nos services en moins d'une minute"
+	text="Cliquez sur une vidéo pour la lancer avec le son."
+	items={[
+		{ slug: 'site', label: 'Site internet', title: 'Un site pro qui vous apporte des clients', href: '/services/creation-site-web', cta: "Voir l'offre" },
+		{ slug: 'google', label: 'Fiche Google', title: 'Être trouvé sur Google et Google Maps', href: '/services/marketing-digital-seo', cta: "Voir l'offre" },
+		{ slug: 'auto', label: 'Automatisation', title: 'Gagnez des heures chaque semaine', href: '/services/automatisation-n8n', cta: "Voir l'offre" },
+		{ slug: 'vendia', label: 'Vendia', title: 'Vos ventes sur WhatsApp, 24 h/24', href: '/vendia', cta: 'Découvrir Vendia' },
+		{ slug: 'velume', label: 'Vélume', title: 'Caisse, stock, réservations : une seule app', href: '/velume', cta: 'Découvrir Vélume' }
+	]}
+/>
 
 <!-- ═════════ Réalisations ═════════ -->
 {#if data.featured.length}

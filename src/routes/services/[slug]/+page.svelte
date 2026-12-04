@@ -87,6 +87,12 @@
 	</div>
 </section>
 
+{#if p.slug === 'automatisation-n8n'}
+	<VideoDemo vertical src="/videos/presentation-auto.mp4" poster="/videos/presentation-auto.jpg" kicker="En vidéo" title="L'automatisation en 40 secondes" text="Lancez la vidéo avec le son : voyez comment vos tâches répétitives se font toutes seules." cta={{ href: quoteHref, label: 'Demander un devis' }} />
+{/if}
+{#if p.slug === 'marketing-digital-seo'}
+	<VideoDemo vertical src="/videos/presentation-google.mp4" poster="/videos/presentation-google.jpg" kicker="En vidéo" title="Être trouvé sur Google" text="Lancez la vidéo avec le son : comment une fiche Google bien optimisée vous amène des clients." cta={{ href: quoteHref, label: 'Demander un devis' }} />
+{/if}
 {#if p.slug === 'creation-site-web'}
 	<VideoDemo src="/videos/creation-site-web.mp4" poster="/videos/creation-site-web.jpg" kicker="En vidéo" title="Un site pensé pour attirer des clients" text="Nos réalisations sur ordinateur et sur mobile, et ce que comprend chaque site." />
 {/if}

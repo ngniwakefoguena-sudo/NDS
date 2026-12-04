@@ -1,5 +1,6 @@
 <script lang="ts">
 	import FollowUs from '$lib/components/FollowUs.svelte';
+	import VideoShorts from '$lib/components/VideoShorts.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import ServiceList from '$lib/components/ServiceList.svelte';
 	import { ArrowRight, Check } from 'lucide-svelte';
@@ -114,6 +115,20 @@
 		</div>
 	</div>
 </section>
+
+<!-- ═════════ Presentation videos ═════════ -->
+<VideoShorts
+	kicker="Videos"
+	title="Our services in under a minute"
+	text="Click a video to play it with sound. (Videos in French.)"
+	items={[
+		{ slug: 'site', label: 'Website', title: 'A professional website that brings you customers', href: '/en/services/website-development', cta: 'See the offer' },
+		{ slug: 'google', label: 'Google profile', title: 'Get found on Google and Google Maps', href: '/en/services/digital-marketing-seo', cta: 'See the offer' },
+		{ slug: 'auto', label: 'Automation', title: 'Save hours every week', href: '/en/services/business-automation', cta: 'See the offer' },
+		{ slug: 'vendia', label: 'Vendia', title: 'Your sales on WhatsApp, 24/7', href: '/en/vendia', cta: 'Discover Vendia' },
+		{ slug: 'velume', label: 'Vélume', title: 'Checkout, stock, bookings: one app', href: '/en/velume', cta: 'Discover Vélume' }
+	]}
+/>
 
 <!-- ═════════ Partenaires ═════════ -->
 <section class="sec partners" aria-labelledby="partners-title">

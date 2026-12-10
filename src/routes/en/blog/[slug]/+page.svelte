@@ -66,7 +66,7 @@
 		<article>
 			{#if data.post.cover}
 				<div class="w-full h-64 md:h-80 rounded-3xl overflow-hidden mb-8 shadow-lg">
-					<img src={data.post.cover} alt={data.post.title} loading="lazy" decoding="async" class="w-full h-full object-cover" />
+					<img src={data.post.cover} alt={data.post.title} loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-cover" />
 				</div>
 			{/if}
 

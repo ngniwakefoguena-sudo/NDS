@@ -57,14 +57,14 @@ export async function GET() {
 		...getBlogPostsEn().map(p => `
   <url>
     <loc>${site.url}/en/blog/${p.slug}</loc>
-    <lastmod>${p.date}</lastmod>
+    <lastmod>${p.updated ?? p.date}</lastmod>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
   </url>`),
 		...posts.map(p => `
   <url>
     <loc>${site.url}/blog/${p.slug}</loc>
-    <lastmod>${p.date}</lastmod>
+    <lastmod>${p.updated ?? p.date}</lastmod>
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
   </url>`),

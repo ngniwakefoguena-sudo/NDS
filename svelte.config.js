@@ -14,6 +14,9 @@ const config = {
 		adapter: adapter(),
 		// Petites feuilles de style intégrées à la page : moins de fichiers à télécharger (utile sur les connexions lentes).
 		inlineStyleThreshold: 12000,
+		// Un seul fichier JavaScript au lieu d'une trentaine : le moteur de rendu de Google a un budget de fichiers limité,
+		// et un seul fichier non chargé faisait afficher la page d'erreur (avec « noindex ») à la place de l'article.
+		output: { bundleStrategy: 'single' },
 		prerender: {
 			crawl: true,
 			handleUnseenRoutes: 'ignore',

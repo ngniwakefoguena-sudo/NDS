@@ -2,13 +2,27 @@
 	import { page } from '$app/state';
 	import { ArrowRight } from 'lucide-svelte';
 	import { servicePages } from '$lib/data/services';
+	import { browser } from '$app/environment';
 
 	const notFound = $derived(page.status === 404);
+
+	// Si l'erreur vient seulement du navigateur (un fichier JavaScript n'a pas pu être chargé),
+	// la page envoyée par le serveur était correcte : on recharge une seule fois au lieu d'afficher l'erreur.
+	if (browser && page.status !== 404) {
+		try {
+			const key = 'nds-reload:' + location.pathname;
+			if (!sessionStorage.getItem(key)) {
+				sessionStorage.setItem(key, '1');
+				location.reload();
+			}
+		} catch {}
+	}
 </script>
 
 <svelte:head>
 	<title>{notFound ? 'Page introuvable' : 'Erreur'} | Norbert Digital Service</title>
-	<meta name="robots" content="noindex, follow" />
+	<!-- « noindex » seulement pour les vraies erreurs envoyées par le serveur, jamais pour un incident de chargement côté navigateur. -->
+	{#if !browser}<meta name="robots" content="noindex, follow" />{/if}
 </svelte:head>
 
 <section class="err">

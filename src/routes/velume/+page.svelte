@@ -170,6 +170,8 @@
 	</div>
 </section>
 
+<VideoDemo src="/videos/velume-presentation.mp4" poster="/videos/velume-presentation.jpg" kicker="En vidéo" title="Vélume en 1 minute : fonctionnalités et avantages" text="Caisse, paiements, factures, stock, planning, assistant IA, secteurs… Activez le son pour la musique." />
+
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">
 	<div class="wrap strip-grid" use:reveal={{ stagger: 80 }}>

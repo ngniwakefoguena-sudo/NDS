@@ -7,6 +7,7 @@
 	import { ArrowRight, Check } from 'lucide-svelte';
 	import { servicePages } from '$lib/data/services';
 	import { reveal } from '$lib/actions/motion';
+	import { playInView } from '$lib/actions/playInView';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -50,18 +51,18 @@
 				<a href="/vendia#demo" class="btn-line">Demander une démo</a>
 			</div>
 		</div>
-		<a href="/vendia" class="v-shot" use:reveal={{ delay: 120 }} aria-label="Découvrir Vendia">
-			<img src="/images/vendia/vendia-contrat-reprise.webp" alt="Vendia : conversation WhatsApp avec paiement mobile et tableau de suivi des contrats" width="1376" height="768" loading="lazy" decoding="async" />
-		</a>
+		<div class="v-shot" use:reveal={{ delay: 120 }}>
+			<video src="/videos/vendia-presentation.mp4" poster="/videos/vendia-presentation.jpg" use:playInView muted loop playsinline controls preload="none" aria-label="Présentation vidéo de Vendia"></video>
+		</div>
 	</div>
 </section>
 
 <!-- ═════════ Produit : Vélume ═════════ -->
 <section class="vendia velume" aria-labelledby="velume-title">
 	<div class="wrap vendia-grid">
-		<a href="/velume" class="v-shot" use:reveal={{ delay: 120 }} aria-label="Découvrir Vélume">
-			<img src="/images/velume/velume-tableau-de-bord.webp" alt="Vélume : tableau de bord des ventes du jour par moyen de paiement" width="1440" height="900" loading="lazy" decoding="async" />
-		</a>
+		<div class="v-shot" use:reveal={{ delay: 120 }}>
+			<video src="/videos/velume-presentation.mp4" poster="/videos/velume-presentation.jpg" use:playInView muted loop playsinline controls preload="none" aria-label="Présentation vidéo de Vélume"></video>
+		</div>
 		<div use:reveal>
 			<span class="v-badge"><span class="v-dot"></span> Notre produit · Nouveau</span>
 			<h2 id="velume-title" class="h2">Vélume, le logiciel de gestion tout-en-un</h2>
@@ -189,7 +190,7 @@
 	.v-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
 	.v-shot { display: block; border-radius: 1.4rem; overflow: hidden; box-shadow: 0 30px 70px rgba(40, 70, 10, 0.18); border: 1px solid rgb(var(--line) / 0.08); transition: transform 0.35s; }
 	.v-shot:hover { transform: translateY(-4px); }
-	.v-shot img { display: block; width: 100%; height: auto; }
+	.v-shot img, .v-shot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0c110d; }
 	.velume { background: rgb(var(--bg)); }
 	@media (min-width: 1024px) { .velume .vendia-grid { grid-template-columns: 1.1fr 0.9fr; } }
 

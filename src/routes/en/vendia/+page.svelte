@@ -177,6 +177,8 @@
 	</div>
 </section>
 
+<VideoDemo src="/videos/vendia-presentation.mp4" poster="/videos/vendia-presentation.jpg" kicker="Video" title="Vendia in 1 minute: features and benefits" text="Welcome, exact quote, payment, PDF contract, dashboard, industries… (Video in French.)" />
+
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">
 	<div class="wrap strip-grid" use:reveal={{ stagger: 80 }}>
@@ -188,7 +190,6 @@
 </section>
 
 <!-- ───────────── Problème ───────────── -->
-<VideoDemo src="/videos/vendia-demo.mp4" poster="/videos/vendia-demo.jpg" kicker="Video demo" title="Vendia in 40 seconds" text="From the first WhatsApp message to the signed contract: see how Vendia serves your customers, day and night. (Video in French.)" />
 
 <section class="sec">
 	<div class="wrap why" use:reveal>

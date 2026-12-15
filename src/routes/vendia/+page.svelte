@@ -177,6 +177,8 @@
 	</div>
 </section>
 
+<VideoDemo src="/videos/vendia-presentation.mp4" poster="/videos/vendia-presentation.jpg" kicker="En vidéo" title="Vendia en 1 minute : fonctionnalités et avantages" text="Accueil, devis exact, paiement, contrat en PDF, tableau de bord, secteurs… Activez le son pour la musique." />
+
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">
 	<div class="wrap strip-grid" use:reveal={{ stagger: 80 }}>
@@ -187,7 +189,6 @@
 	</div>
 </section>
 
-<VideoDemo src="/videos/vendia-demo.mp4" poster="/videos/vendia-demo.jpg" kicker="Démo en vidéo" title="Vendia en 40 secondes" text="Du premier message WhatsApp au contrat signé : voyez comment Vendia sert vos clients, de jour comme de nuit." />
 
 <!-- ───────────── Problème ───────────── -->
 <section class="sec">

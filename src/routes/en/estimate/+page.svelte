@@ -21,7 +21,7 @@
 	{jsonLd}
 />
 
-<PageHead title="How much will your project cost? Answer in 1 minute." text="4 questions, an instant price range, then a precise free quote if you want one. Projects from €1,500." shape="calc">
+<PageHead title="How much will your project cost? Answer in 1 minute." text="4 questions, an instant price range, then a precise free quote if you want one. Projects from €1,500." image="devis">
 	<ul class="trust">
 			<li><Clock size={16} /> Detailed quote within 24 hours</li>
 			<li><ShieldCheck size={16} /> No commitment</li>

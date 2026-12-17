@@ -64,6 +64,8 @@
 			// sur téléphone, pas de bulle : elle masquerait le contenu
 			if (!open && !shown && window.innerWidth >= 640) teaser = true;
 		}, delay) : 0;
+		const onAsk = () => { if (!open) toggle(); };
+		window.addEventListener('chaya:ouvrir', onAsk);
 		const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open) toggle(); };
 		window.addEventListener('keydown', onKey);
 		return () => { clearTimeout(t); window.removeEventListener('keydown', onKey); };
@@ -399,7 +401,7 @@
 		flex-shrink: 0;
 	}
 	.who { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-	.who strong { font-family: 'Saira NDS', sans-serif; font-size: 1rem; }
+	.who strong { font-family: 'Sora', sans-serif; font-size: 1rem; }
 	.who span { font-size: 0.72rem; color: rgba(255, 255, 255, 0.65); display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.online { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; display: inline-block; flex-shrink: 0; }
 	.reset { color: rgba(255, 255, 255, 0.7); padding: 0.4rem; border-radius: var(--r); border: 1px solid rgba(255, 255, 255, 0.2); display: grid; place-items: center; }
@@ -495,4 +497,10 @@
 
 	@keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-5px); opacity: 1; } }
 	@media (prefers-reduced-motion: reduce) { .typing span { animation: none; } }
+
+	/* Téléphone : aucun bouton flottant, Chaya s'ouvre depuis le pied de page. */
+	@media (max-width: 768px) {
+		.launcher, .teaser { display: none !important; }
+		.panel { position: fixed !important; inset: auto 0.5rem calc(0.5rem + env(safe-area-inset-bottom)) 0.5rem !important; width: auto !important; }
+	}
 </style>

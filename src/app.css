@@ -1,13 +1,12 @@
 @import "tailwindcss";
 
-/* Polices auto-hébergées : aucune requête externe.
-   Saira étroite reprend le dessin des lettres du logo ; size-adjust compense sa petite chasse. */
+/* Polices auto-hébergées : aucune requête externe. */
 @font-face {
-  font-family: 'Saira NDS';
-  src: url('/fonts/saira.woff2') format('woff2');
+  font-family: 'Sora';
+  src: url('/fonts/sora.woff2') format('woff2');
   font-weight: 400 800;
   font-display: swap;
-  size-adjust: 116%;
+  size-adjust: 92%;
 }
 @font-face {
   font-family: 'Instrument Sans';
@@ -32,11 +31,10 @@
   --color-accent-2: rgb(var(--accent-2));
   --color-line: rgb(var(--line));
 
-  /* Angles francs partout, comme le cadre du logo */
-  --radius-lg: 4px;
-  --radius-xl: 4px;
-  --radius-2xl: 4px;
-  --radius-3xl: 4px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 28px;
 }
 
 @layer base {
@@ -44,11 +42,11 @@
   :root {
     color-scheme: light;
 
-    --bg: 244 245 241;           /* blanc pur */
-    --surface: 234 236 230;      /* gris très léger, neutre */
+    --bg: 246 247 244;           /* blanc pur */
+    --surface: 255 255 255;      /* gris très léger, neutre */
     --surface-2: 255 255 255;
-    --ink: 16 19 12;             /* dark green-ink */
-    --muted: 78 84 70;           /* darker olive-gray for better contrast (a11y) */
+    --ink: 14 15 14;             /* dark green-ink */
+    --muted: 84 88 82;           /* darker olive-gray for better contrast (a11y) */
     --accent: 172 222 38;        /* vert citron vif #98C816 */
     --accent-2: 78 110 0;       /* vert citron profond #70A008 */
     --line: 16 19 12;
@@ -75,18 +73,18 @@
   /* ── Dark mode ── */
   [data-theme='dark'] {
     color-scheme: dark;
-    --bg: 9 11 8;
-    --surface: 18 22 15;
-    --surface-2: 24 29 20;
+    --bg: 11 12 11;
+    --surface: 22 24 22;
+    --surface-2: 30 33 30;
     --ink: 242 245 236;
-    --muted: 172 180 160;
+    --muted: 178 183 174;
     --accent: 180 230 46;        /* citron bright sur fond sombre */
     --accent-2: 180 230 46;
     --line: 242 245 236;
 
-    --glass-bg-strong:    rgb(18 22 15);
-    --glass-bg:           rgb(18 22 15);
-    --glass-bg-md:        rgb(24 29 20);
+    --glass-bg-strong:    rgb(22 24 22);
+    --glass-bg:           rgb(22 24 22);
+    --glass-bg-md:        rgb(30 33 30);
     --glass-border:       rgb(242 245 236 / 0.16);
     --glass-border-xs:    rgba(255, 255, 255, 0.05);
     --glass-shadow-card:  none;
@@ -112,7 +110,7 @@
     min-height: 100vh;
   }
 
-  h1, h2, h3, h4 { font-family: 'Saira NDS', system-ui, sans-serif; }
+  h1, h2, h3, h4 { font-family: 'Sora', system-ui, sans-serif; }
 
   ::selection {
     background-color: rgb(var(--accent) / 0.20);
@@ -124,74 +122,38 @@
 
 /* ── Couleurs de marque complémentaires ── */
 :root {
-  --mist: 226 229 220;   /* gris acier clair, pour alterner les sections */
-  --night: 9 11 8;     /* noir du logo */
+  --mist: 233 235 229;   /* gris acier clair, pour alterner les sections */
+  --night: 11 12 11;     /* noir du logo */
   --lime: 180 230 46;    /* vert citron du logo, aplats */
-  --r: 4px;
-  --r-s: 3px;
+  --r: 22px;
+  --r-s: 14px;
 }
-[data-theme='dark'] { --mist: 16 20 13; }
+[data-theme='dark'] { --mist: 19 21 19; }
 
-/* ── Le cadre ouvert du logo, réutilisé autour des visuels ── */
-.cadre { position: relative; }
-.cadre::before, .cadre::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-  border: 0 solid rgb(var(--ink) / 0.5);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.cadre::before { top: -16px; left: -16px; width: 55%; height: 45%; border-width: 5px 0 0 5px; }
-.cadre::after { bottom: -16px; right: -16px; width: 55%; height: 70%; border-width: 0 5px 5px 0; }
-.cadre:hover::before { transform: translate(6px, 6px); }
-.cadre:hover::after { transform: translate(-6px, -6px); }
-@media (max-width: 767px) {
-  .cadre::before { top: -8px; left: -8px; border-width: 3px 0 0 3px; }
-  .cadre::after { bottom: -8px; right: -8px; border-width: 0 3px 3px 0; }
-}
-
-/* ── Apparition au défilement : les blocs basculent en 3D (voir src/lib/actions/motion.ts) ── */
-.reveal-init {
-  opacity: 0;
-  transform: perspective(1100px) translate3d(0, 46px, -90px) rotateX(-24deg);
-  transform-origin: 50% 100%;
-  transition: opacity 0.7s ease-out, transform 0.95s cubic-bezier(0.2, 0.9, 0.25, 1);
-}
+/* ── Apparition au défilement : fondu et léger glissement, sans recalcul de mise en page ── */
+.reveal-init { opacity: 0; transform: translate3d(0, 34px, 0) scale(0.985); transition: opacity 0.7s ease-out, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .reveal-in { opacity: 1; transform: none; }
 
-/* ── Cartes qui s'inclinent sous le pointeur (action tilt) ── */
-.tilt { transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+/* ── Cartes qui s'inclinent sous la souris (action tilt) ── */
+.tilt { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 .tilt.tilting { transition-duration: 0.08s; }
 
-/* ── Boutons : deux angles coupés, halo vert ── */
+/* ── Boutons ── */
 .b {
-  position: relative; overflow: hidden;
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 0.9rem 1.5rem; border-radius: 12px 0; corner-shape: bevel;
-  font-weight: 650; font-size: 1rem; line-height: 1.25; text-align: center;
-  background: rgb(var(--lime)); color: rgb(var(--night));
-  box-shadow: 0 0 26px rgb(var(--lime) / 0.35);
-  transition: box-shadow 0.3s, transform 0.2s;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  padding: 0.95rem 1.6rem; border-radius: 999px; border: 2px solid transparent;
+  font-weight: 650; font-size: 1rem; line-height: 1.25;
+  background: rgb(var(--lime)); color: rgb(var(--night)); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s, color 0.25s;
 }
-.b::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.75) 50%, transparent 65%);
-  transform: translateX(-110%);
-}
-.b:hover { box-shadow: 0 0 46px rgb(var(--lime) / 0.65); }
-.b:hover::after { transform: translateX(110%); transition: transform 0.6s; }
+.b:hover { transform: translateY(-3px); }
 .b:active { transform: scale(0.97); }
-.b.line { background: transparent; color: inherit; border: 2px solid currentColor; padding: calc(0.9rem - 2px) calc(1.5rem - 2px); box-shadow: none; }
-.b.line:hover { color: rgb(var(--lime)); }
-.b.dark { background: rgb(var(--night)); color: #fff; box-shadow: none; }
-.on-lime .b.line:hover { color: inherit; background: rgb(var(--night) / 0.12); }
-
-/* Anciens boutons des pages intérieures, en thème sombre */
-[data-theme='dark'] .btn-pill { background: rgb(var(--lime)) !important; color: rgb(var(--night)) !important; box-shadow: 0 0 26px rgb(var(--lime) / 0.3) !important; }
-.btn-pill { border-radius: 12px 0 !important; corner-shape: bevel; }
+.b.line { background: transparent; color: inherit; border-color: currentColor; }
+.b.dark { background: rgb(var(--night)); color: #fff; }
+[data-theme='dark'] .b.dark { background: rgb(var(--lime)); color: rgb(var(--night)); }
+[data-theme='dark'] .btn-pill { background: rgb(var(--lime)) !important; color: rgb(var(--night)) !important; }
 
 /* Progression de lecture, sous le menu */
-.scan-line { position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: rgb(var(--lime)); box-shadow: 0 0 14px rgb(var(--lime)); transform: scaleX(0); transform-origin: 0 50%; }
+.scan-line { position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: rgb(var(--lime)); transform: scaleX(0); transform-origin: 0 50%; }
 @supports (animation-timeline: scroll()) {
   .scan-line { animation: progress linear both; animation-timeline: scroll(root); }
 }

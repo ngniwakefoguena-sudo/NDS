@@ -56,7 +56,7 @@
 	description="Independent web development and AI agency: websites, mobile apps, automation and digital marketing for businesses worldwide, 100% remote."
 />
 
-<PageHead title="A team passionate about digital" text="Founded by hands-on developers and designers, Norbert Digital Service helps businesses around the world with their digital transformation, fully remote." shape="nds">
+<PageHead title="A team passionate about digital" text="Founded by hands-on developers and designers, Norbert Digital Service helps businesses around the world with their digital transformation, fully remote." image="equipe">
 	<p class="more">Our mission: deliver innovative, reliable and scalable solutions that measurably improve our clients’ performance, without unnecessary jargon.</p>
 	<a class="b" href="/en/contact">Work with us</a>
 </PageHead>

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
 	import Home from '$lib/components/Home.svelte';
-	import { servicesEn } from '$lib/data/services.en';
 	import { site } from '$lib/data/site';
 </script>
 
@@ -19,4 +18,4 @@
 	}}
 />
 
-<Home lang="en" services={servicesEn.slice(0, 6)} />
+<Home lang="en" />

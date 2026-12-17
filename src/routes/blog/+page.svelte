@@ -16,7 +16,7 @@
 	description="Guides pratiques pour créer votre site internet, être visible sur Google, utiliser les agents IA et automatiser vos tâches. Nouveaux articles chaque semaine."
 />
 
-<PageHead title="Blog : site internet, SEO et IA" text="Guides pratiques sur le web, le mobile, l’IA et l’automatisation, écrits pour les entreprises." shape="page">
+<PageHead title="Blog : site internet, SEO et IA" text="Guides pratiques sur le web, le mobile, l’IA et l’automatisation, écrits pour les entreprises." image="blog">
 	<p class="count"><strong>{data.posts.length} articles</strong> publiés</p>
 </PageHead>
 

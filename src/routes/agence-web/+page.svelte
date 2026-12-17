@@ -75,7 +75,7 @@
 	{jsonLd}
 />
 
-<PageHead title="Agence web pour créer et faire connaître votre entreprise en ligne" text="Norbert Digital Service est une agence web et digitale qui crée des sites internet, des applications mobiles et des assistants IA, puis les rend visibles sur Google. Nous accompagnons les indépendants, TPE, PME et startups en France, en Afrique et dans le monde entier, entièrement à distance." shape="site">
+<PageHead title="Agence web pour créer et faire connaître votre entreprise en ligne" text="Norbert Digital Service est une agence web et digitale qui crée des sites internet, des applications mobiles et des assistants IA, puis les rend visibles sur Google. Nous accompagnons les indépendants, TPE, PME et startups en France, en Afrique et dans le monde entier, entièrement à distance." image="site">
 	<div class="ctas">
 			<a href="/contact" class="b">Demander un devis gratuit</a>
 			<a href="/projects" class="b line">Voir nos réalisations</a>
@@ -178,16 +178,16 @@
 	.sec.mist { background: rgb(var(--mist)); }
 	@media (max-width: 767px) { .sec { padding: 3.75rem 0; } }
 	.kicker { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--accent-2)); margin-bottom: 0.9rem; }
-	.h2 { font-family: 'Saira NDS', sans-serif; font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; color: rgb(var(--ink)); margin: 0 0 1rem; max-width: 26ch; }
+	.h2 { font-family: 'Sora', sans-serif; font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; color: rgb(var(--ink)); margin: 0 0 1rem; max-width: 26ch; }
 	.sec-head { margin-bottom: 2.5rem; }
 	.sub { max-width: 46rem; color: rgb(var(--muted)); line-height: 1.7; margin: 0; }
-	h3 { font-family: 'Saira NDS', sans-serif; }
+	h3 { font-family: 'Sora', sans-serif; }
 
 	.hero { position: relative; overflow: hidden; background: rgb(var(--mist)); padding: 8.5rem 0 5rem; }
 	@media (max-width: 767px) { .hero { padding: 7rem 0 3.75rem; } }
 	.glow { position: absolute; width: 46rem; height: 46rem; right: -12rem; top: -14rem; border-radius: 50%; background: radial-gradient(circle, rgb(var(--accent) / 0.3), transparent 65%); pointer-events: none; }
 	.hero .wrap { position: relative; }
-	.title { font-family: 'Saira NDS', sans-serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; color: rgb(var(--ink)); margin: 0.4rem 0 1.4rem; max-width: 20ch; }
+	.title { font-family: 'Sora', sans-serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; color: rgb(var(--ink)); margin: 0.4rem 0 1.4rem; max-width: 20ch; }
 	.hl { background: linear-gradient(120deg, rgb(var(--accent-2)), rgb(var(--accent))); -webkit-background-clip: text; background-clip: text; color: transparent; }
 	.lead { max-width: 44rem; font-size: 1.08rem; line-height: 1.7; color: rgb(var(--muted)); margin: 0; }
 

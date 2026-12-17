@@ -57,6 +57,12 @@
 </script>
 
 <footer class="footer-main">
+	<!-- Barre d'actions : posée dans le pied de page, elle ne suit pas l'écran -->
+	<div class="act">
+		<a class="b" href={en ? '/en/contact#formulaire' : '/contact#formulaire'}>{en ? 'Free quote' : 'Devis gratuit'}</a>
+		<a class="b wa" href="https://wa.me/33659173774?text={encodeURIComponent(en ? 'Hello Norbert, I would like a quote for my project.' : 'Bonjour Norbert, je souhaite un devis pour mon projet.')}" target="_blank" rel="noopener">WhatsApp</a>
+		<button class="b line" type="button" onclick={() => window.dispatchEvent(new Event('chaya:ouvrir'))}>{en ? 'Ask Chaya' : 'Discuter avec Chaya'}</button>
+	</div>
 	<div class="footer-content">
 		<!-- Three-column grid -->
 		<div class="footer-grid">
@@ -188,6 +194,9 @@
 </footer>
 
 <style>
+	.act { max-width: 84rem; margin: 0 auto; padding: 2.5rem 1.5rem 0; display: flex; flex-wrap: wrap; gap: 0.7rem; color: #fff; }
+	.act .wa { background: #25d366; color: #06210f; }
+	@media (max-width: 480px) { .act .b { flex: 1 1 40%; white-space: nowrap; padding-inline: 1rem; } .act button { flex-basis: 100% !important; } }
 	/* ─── Footer Main ─── */
 	.footer-main {
 		background: rgb(var(--night));
@@ -196,7 +205,7 @@
 	}
 
 	.footer-content {
-		max-width: 80rem;
+		max-width: 84rem;
 		margin: 0 auto;
 		padding: 3.5rem 1.5rem 2.5rem;
 	}
@@ -234,8 +243,8 @@
 
 	/* ─── Column Headings ─── */
 	.col-heading {
-		font-family: 'Saira NDS', system-ui, sans-serif;
-		font-size: 1.35rem;
+		font-family: 'Sora', system-ui, sans-serif;
+		font-size: 1.1rem;
 		font-weight: 650;
 		color: rgb(var(--lime));
 		margin-bottom: 1rem;
@@ -293,14 +302,14 @@
 		line-height: 1;
 	}
 	.brand-name {
-		font-family: 'Saira NDS', system-ui, sans-serif;
+		font-family: 'Sora', system-ui, sans-serif;
 		font-size: 1.35rem;
 		font-weight: 700;
 		color: #ffffff;
 		letter-spacing: -0.01em;
 	}
 	.brand-sub {
-		font-family: 'Saira NDS', system-ui, sans-serif;
+		font-family: 'Sora', system-ui, sans-serif;
 		font-size: 1rem;
 		font-weight: 600;
 		color: rgb(var(--lime));
@@ -396,7 +405,7 @@
 		background: rgba(0, 0, 0, 0.15);
 	}
 	.copyright-inner {
-		max-width: 80rem;
+		max-width: 84rem;
 		margin: 0 auto;
 		padding: 1.25rem 1.5rem;
 		display: flex;

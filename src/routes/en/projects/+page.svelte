@@ -44,7 +44,7 @@
 	}}
 />
 
-<PageHead title="Our work" text="Real projects, delivered for real businesses, from startups to large companies." shape="site" />
+<PageHead title="Our work" text="Real projects, delivered for real businesses, from startups to large companies." image="site" />
 
 <div class="relative pt-14 pb-24">
 

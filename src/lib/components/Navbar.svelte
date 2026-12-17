@@ -63,15 +63,15 @@
 	class="fixed left-0 w-full z-50 transition-all duration-300 nav-bar"
 	class:scrolled
 >
-	<div class="max-w-7xl mx-auto px-6 lg:px-8 h-[68px] flex items-center justify-between">
+	<div class="max-w-[84rem] mx-auto px-6 lg:px-8 h-[68px] flex items-center justify-between">
 
 		<!-- Logo -->
 		<a href={en ? '/en' : '/'} class="flex items-center gap-2.5">
 			<div class="logo-ring w-9 h-9 rounded-full overflow-hidden flex-shrink-0">
 				<img src="/images/logo-mark.webp" alt="" fetchpriority="high" class="w-full h-full object-cover" width="80" height="80" />
 			</div>
-			<div class="flex flex-col leading-none" style="font-family: 'Saira NDS', sans-serif;">
-			<span class="text-[18px] font-bold">Norbert</span>
+			<div class="flex flex-col leading-none" style="font-family: 'Sora', sans-serif;">
+			<span class="text-[16px] font-bold">Norbert</span>
 				<span class="text-[13px] font-medium">Digital Service</span>
 			</div>
 		</a>
@@ -173,7 +173,7 @@
 				+33 6 59 17 37 74
 			</a>
 			<div class="flex items-center justify-between px-4 py-1">
-				<button onclick={toggleTheme} class="flex items-center gap-2 text-[14px] text-muted hover:text-ink transition-colors">
+				<button onclick={toggleTheme} class="flex items-center gap-2 text-[14px] text-[#c9cdc4] hover:text-white transition-colors">
 					{#if isDark}<Sun class="w-4 h-4" /> {en ? 'Light mode' : 'Mode clair'}{:else}<Moon class="w-4 h-4" /> {en ? 'Dark mode' : 'Mode sombre'}{/if}
 				</button>
 				<a href={langHref} hreflang={en ? 'fr' : 'en'} class="lang-switch" onclick={() => (menuOpen = false)}>{en ? 'Français' : 'English'}</a>
@@ -189,30 +189,30 @@
 </nav>
 
 <style>
-	.nav-bar { top: 36px; color: #f2f5ec; background: rgb(var(--night) / 0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgb(242 245 236 / 0.14); }
+	.nav-bar { top: 36px; color: #f2f5ec; background: rgb(var(--night) / 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgb(242 245 236 / 0.14); }
 	.scrolled, .nav-bar:has(.mobile-menu) { background: rgb(var(--night) / 0.94); }
 	.nav-link { font-size: 0.95rem; font-weight: 550; padding: 0.35rem 0; position: relative; }
-	.nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(var(--lime)); box-shadow: 0 0 12px rgb(var(--lime)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+	.nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(var(--lime)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 	.nav-link:hover::after, .nav-link[aria-current]::after { transform: scaleX(1); }
 	.drop { position: relative; }
 	.menu {
 		position: absolute; top: 100%; left: -1.5rem; display: grid; grid-template-columns: repeat(3, 14rem); gap: 1.5rem; padding: 1.5rem;
-		background: rgb(var(--night)); border: 1px solid rgb(242 245 236 / 0.2); border-top: 2px solid rgb(var(--lime)); box-shadow: 0 30px 60px rgb(0 0 0 / 0.5);
-		opacity: 0; visibility: hidden; transform: perspective(900px) rotateX(-24deg); transform-origin: 50% 0; transition: opacity 0.2s, transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0s 0.2s;
+		background: rgb(var(--night)); border: 1px solid rgb(242 245 236 / 0.2); border-radius: 22px; box-shadow: 0 30px 60px rgb(0 0 0 / 0.5);
+		opacity: 0; visibility: hidden; transform: translateY(-10px); transform-origin: 50% 0; transition: opacity 0.2s, transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0s 0.2s;
 	}
 	.drop::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 0.6rem; }
 	.drop .menu { margin-top: 0.55rem; }
 	.drop:hover .menu, .drop:focus-within .menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-	.menu p { margin: 0 0 0.6rem; font-family: 'Saira NDS', sans-serif; font-size: 1.12rem; font-weight: 700; line-height: 1.15; color: rgb(var(--lime)); }
+	.menu p { margin: 0 0 0.6rem; font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 650; line-height: 1.25; color: rgb(var(--lime)); }
 	.menu a { display: block; padding: 0.4rem 0; font-size: 0.97rem; font-weight: 550; line-height: 1.3; }
 	.menu a:hover { text-decoration: underline; text-underline-offset: 4px; }
 	.nav-cta { padding: 0.55rem 1rem; font-size: 0.95rem; box-shadow: none; white-space: nowrap; }
 	.nav-cta:hover { box-shadow: none; }
 	.mobile-menu { top: 68px; background: rgb(var(--night)); box-shadow: 0 1px 0 rgb(242 245 236 / 0.2); max-height: calc(100dvh - 104px); overflow-y: auto; transform-origin: top; animation: fold 0.45s cubic-bezier(0.2, 0.9, 0.25, 1); }
-	@keyframes fold { from { transform: perspective(900px) rotateX(-70deg); opacity: 0; } }
-	.m-link { font-family: 'Saira NDS', sans-serif; font-size: 1.5rem; font-weight: 650; line-height: 1.1; padding: 0.55rem 1rem; }
-	.lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; height: 2.1rem; padding: 0 0.6rem; border-radius: var(--r); font-size: 0.85rem; font-weight: 650; box-shadow: inset 0 0 0 2px currentColor; }
-	.logo-ring { border-radius: var(--r); }
+	@keyframes fold { from { transform: translateY(-14px); opacity: 0; } }
+	.m-link { font-family: 'Sora', sans-serif; font-size: 1.25rem; font-weight: 600; line-height: 1.2; padding: 0.6rem 1rem; }
+	.lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; height: 2.1rem; padding: 0 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 650; box-shadow: inset 0 0 0 2px currentColor; }
+	.logo-ring { border-radius: 10px; }
 	.wa-btn { font-weight: 600; }
 	.wa-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
 </style>

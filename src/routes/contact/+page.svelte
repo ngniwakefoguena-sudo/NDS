@@ -185,7 +185,7 @@
 	description="Demandez votre devis gratuit pour un site internet, une application mobile, un agent IA ou votre référencement. Réponse sous 24 h, aussi sur WhatsApp."
 />
 
-<PageHead title="Prêt à lancer votre projet ?" text="Décrivez votre besoin, nous vous répondons sous 24h avec une proposition adaptée." shape="envelope" />
+<PageHead title="Prêt à lancer votre projet ?" text="Décrivez votre besoin, nous vous répondons sous 24h avec une proposition adaptée." image="contact" />
 
 <div class="relative pt-14 pb-24">
 

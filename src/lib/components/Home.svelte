@@ -1,49 +1,30 @@
 <script lang="ts">
-	import Stage from './Stage.svelte';
-	import HeroCopy from './HeroCopy.svelte';
+	import Hero from './Hero.svelte';
+	import Pic from './Pic.svelte';
 	import ServiceFinder from './ServiceFinder.svelte';
 	import PartnerCube from './PartnerCube.svelte';
 	import VideoShorts from './VideoShorts.svelte';
 	import FollowUs from './FollowUs.svelte';
-	import Voxel from './Voxel.svelte';
 	import { reveal, tilt } from '$lib/actions/motion';
-	import { playInView } from '$lib/actions/playInView';
+	import { playInView, lazyPoster } from '$lib/actions/playInView';
 	import { home } from '$lib/data/home';
-	import { finder } from '$lib/data/finder';
 
 	/* Page d'accueil, commune au français et à l'anglais (textes : src/lib/data/home.ts) */
-	type Svc = { page: { slug: string; h1: string; includes: { title: string }[] } };
 	let {
 		lang,
-		services,
 		featured = [],
 		posts = []
 	}: {
 		lang: 'fr' | 'en';
-		services: Svc[];
 		featured?: { slug: string; title: string; cover?: string; tagline_fr?: string }[];
 		posts?: { slug: string; title: string }[];
 	} = $props();
 
 	const t = $derived(home[lang]);
 	const base = $derived(lang === 'en' ? '/en' : '');
-	/* Texte simple, nom court et prix : les mêmes que dans le répertoire des services */
-	const info = (href: string) => {
-		const it = finder[lang].flatMap((g) => g.items).find((x) => x.href === href)!;
-		return { href, text: it.text, name: it.name, price: it.price };
-	};
-	const items = $derived(
-		services.map((s) => ({
-			title: s.page.h1,
-			...info(`${base}/services/${s.page.slug}`),
-			tags: s.page.includes.slice(0, 3).map((x) => x.title)
-		}))
-	);
 </script>
 
-<Stage {items} cta={t.seeService} nav={t.navLabel}>
-	{#snippet hero()}<HeroCopy {...t.hero} />{/snippet}
-</Stage>
+<Hero {...t.hero} />
 
 <ServiceFinder {lang} />
 
@@ -53,9 +34,7 @@
 	<section class="prod" class:ink={i === 0} aria-labelledby="{p.name}-title">
 		<div class="in duo" class:flip={i === 1}>
 			<div class="screen">
-				<div class="cadre">
-					<video src={p.video} poster={p.poster} use:playInView muted loop playsinline controls preload="none" aria-label={p.videoLabel}></video>
-				</div>
+					<video src={p.video} use:lazyPoster={p.poster} use:playInView muted loop playsinline controls preload="none" aria-label={p.videoLabel}></video>
 			</div>
 			<div use:reveal>
 				<h2 id="{p.name}-title">{p.title}</h2>
@@ -82,7 +61,7 @@
 			<div class="cards" use:reveal={{ stagger: 140 }}>
 				{#each featured as p (p.slug)}
 					<div data-reveal-item>
-						<a href="{base}/projects/{p.slug}" use:tilt={14}>
+						<a href="{base}/projects/{p.slug}" use:tilt={6}>
 							{#if p.cover}<img src={p.cover} alt={p.title} loading="lazy" decoding="async" width="640" height="420" />{/if}
 							<h3>{p.title}</h3>
 							<p>{p.tagline_fr}</p>
@@ -112,7 +91,7 @@
 
 <section class="cta on-lime" aria-labelledby="cta-title">
 	<div class="in">
-		<div class="obj"><Voxel shape="envelope" tone="lime" /></div>
+		<div class="obj"><Pic name="contact" sizes="(min-width: 900px) 42vw, 92vw" /></div>
 		<div class="txt">
 			<h2 id="cta-title">{t.cta.title}</h2>
 			<p>{t.cta.text}</p>
@@ -129,63 +108,54 @@
 <div class="follow-wrap"><FollowUs {lang} /></div>
 
 <style>
-	.in { max-width: 80rem; margin: 0 auto; padding: 0 1.25rem; }
-	h2 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-weight: 750; line-height: 1; letter-spacing: -0.01em; margin: 0; }
+	.in { max-width: 84rem; margin: 0 auto; padding: 0 1.25rem; }
+	h2 { font-size: clamp(1.9rem, 3.8vw, 3.3rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
 	.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
 
-	.prod { padding: 5rem 0; background: rgb(var(--bg)); color: rgb(var(--ink)); overflow: hidden; }
+	.prod { padding: 4.5rem 0; background: rgb(var(--bg)); color: rgb(var(--ink)); overflow: hidden; }
 	.prod.ink { background: rgb(var(--night)); color: #f2f5ec; --ink: 242 245 236; }
-	.duo { display: grid; gap: 3rem; align-items: center; }
-	.prod p { margin: 1.2rem 0 0; font-size: 1.05rem; line-height: 1.6; max-width: 34rem; }
+	.duo { display: grid; gap: 2.5rem; align-items: center; }
+	.prod p { margin: 1.2rem 0 0; font-size: 1.08rem; line-height: 1.6; max-width: 34rem; opacity: 0.85; }
 	.prod ul { list-style: none; margin: 1.5rem 0 0; padding: 0; font-weight: 600; }
-	.prod li { padding: 0.65rem 0; border-top: 2px solid rgb(var(--ink) / 0.16); }
-	.prod li:last-child { border-bottom: 2px solid rgb(var(--ink) / 0.16); }
-	.cadre { margin: 16px; }
+	.prod li { padding: 0.8rem 0; border-top: 1px solid rgb(var(--ink) / 0.2); }
+	.prod li:last-child { border-bottom: 1px solid rgb(var(--ink) / 0.2); }
+	.screen { border-radius: 28px; overflow: hidden; }
 	video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0c110d; }
-	/* L'écran se relève en 3D au rythme du défilement */
-	.screen { perspective: 1300px; }
-	@supports (animation-timeline: view()) {
-		@media (prefers-reduced-motion: no-preference) {
-			.cadre { animation: lift linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; transform-origin: 50% 100%; }
-			.flip .cadre { animation-name: lift2; }
-		}
-	}
-	@keyframes lift { from { transform: rotateX(48deg) rotateY(-26deg) scale(0.82); } to { transform: none; } }
-	@keyframes lift2 { from { transform: rotateX(48deg) rotateY(26deg) scale(0.82); } to { transform: none; } }
 
-	header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2.5rem; }
+	header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2.2rem; }
 	.more { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-	.work { background: rgb(var(--mist)); padding: 5rem 0; overflow: hidden; }
+	.work { background: rgb(var(--mist)); padding: 4.5rem 0; overflow: hidden; }
 	.cards { display: grid; gap: 2rem; }
 	.cards a { display: block; }
-	.cards img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); background: rgb(var(--bg)); }
-	.cards h3 { font-size: 1.6rem; font-weight: 700; line-height: 1.1; margin: 1.1rem 0 0.35rem; transform: translateZ(34px); }
-	.cards p { margin: 0; color: rgb(var(--muted)); line-height: 1.5; transform: translateZ(22px); }
+	.cards img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 26px; background: rgb(var(--bg)); }
+	.cards h3 { font-size: 1.3rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin: 1.1rem 0 0.35rem; }
+	.cards p { margin: 0; color: rgb(var(--muted)); line-height: 1.5; }
 
-	.guides { background: rgb(var(--bg)); padding: 5rem 0; }
+	.guides { background: rgb(var(--bg)); padding: 4.5rem 0; }
 	.guides ul { list-style: none; margin: 0; padding: 0; display: grid; column-gap: 3rem; }
-	.guides li { border-top: 2px solid rgb(var(--ink) / 0.16); }
-	.guides a:not(.more) { display: block; padding: 1.1rem 0; font-weight: 600; font-size: 1.05rem; line-height: 1.4; transform-origin: 0 50%; transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1), color 0.3s; }
-	.guides a:not(.more):hover { transform: perspective(700px) rotateY(-9deg) translateX(10px); color: rgb(var(--accent-2)); }
+	.guides li { border-top: 1px solid rgb(var(--ink) / 0.2); }
+	.guides a:not(.more) { display: block; padding: 1.15rem 0; font-weight: 600; font-size: 1.05rem; line-height: 1.4; transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1), color 0.3s; }
+	.guides a:not(.more):hover { transform: translateX(10px); color: rgb(var(--accent-2)); }
 
-	.cta { background: rgb(var(--lime)); color: rgb(var(--night)); overflow: hidden; }
-	.cta .in { display: grid; align-items: center; }
-	.obj { height: 17rem; margin: 0 -1.25rem; }
-	.txt { padding-bottom: 4rem; }
+	.cta { background: rgb(var(--bg)); padding: 0 0.6rem; }
+	.cta .in { background: rgb(var(--lime)); color: rgb(var(--night)); border-radius: 32px; padding: 0.6rem; display: grid; align-items: center; }
+	.obj { border-radius: 26px; overflow: hidden; aspect-ratio: 5 / 4; }
+	.txt { padding: 2rem 1rem 1.6rem; }
 	.txt p { margin: 1rem 0 0; font-size: 1.08rem; line-height: 1.55; max-width: 34rem; }
 	.follow-wrap { background: rgb(var(--bg)); padding: 1px 1.25rem; }
 	@media (max-width: 480px) { .btns .b { flex: 1 1 100%; } }
 
 	@media (min-width: 900px) {
 		.in { padding: 0 2rem; }
-		.prod, .work, .guides { padding: 8rem 0; }
+		.prod, .work, .guides { padding: 7rem 0; }
 		.duo { grid-template-columns: 1.25fr 1fr; gap: 5rem; }
 		.duo.flip { grid-template-columns: 1fr 1.25fr; }
 		.duo.flip .screen { order: 1; }
 		.cards { grid-template-columns: repeat(3, 1fr); }
 		.guides ul { grid-template-columns: 1fr 1fr; }
-		.cta .in { grid-template-columns: 1fr 1fr; gap: 3rem; }
-		.obj { height: 36rem; margin: 0; }
-		.txt { padding: 4rem 0; }
+		.cta { padding: 0 2rem; }
+		.cta .in { grid-template-columns: 1fr 1.1fr; gap: 2rem; }
+		.obj { height: 100%; aspect-ratio: auto; min-height: 30rem; }
+		.txt { padding: 4rem 2rem 4rem 1rem; }
 	}
 </style>

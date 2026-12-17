@@ -1,5 +1,4 @@
 <script lang="ts">
-	import QuickContact from '$lib/components/QuickContact.svelte';
 
 	import '../app.css';
 	import Navbar from '$lib/components/Navbar.svelte';
@@ -187,5 +186,4 @@
 	<Footer />
 </div>
 
-<QuickContact />
 {#if ChayaComp}<ChayaComp />{/if}

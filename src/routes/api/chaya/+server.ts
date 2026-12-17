@@ -47,7 +47,9 @@ export async function POST({ request, getClientAddress }) {
 		first = await gen.next();
 	} catch (e) {
 		console.error('Chaya error', e instanceof Error ? e.message : e);
-		return json({ error: 'upstream', reason: e instanceof Error && /^[a-z]+_\d*$/.test(e.message) ? e.message : undefined }, { status: 502 });
+		// Le code du fournisseur d'IA est visible dans le journal Netlify : 400/401/403 = clé refusée, 402/429 = crédit ou quota épuisé, 404 = modèle retiré
+		const code = Number(e instanceof Error ? e.message.split('_')[1] : 0);
+		return json({ error: 'upstream' }, { status: code >= 400 && code < 600 ? code : 502 });
 	}
 
 	const encoder = new TextEncoder();

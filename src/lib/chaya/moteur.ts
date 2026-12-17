@@ -70,6 +70,8 @@ export function detectService(text: string, lang: Lang = 'fr'): string | undefin
 	// « j'ai », « n'ai » ne parlent pas d'intelligence artificielle
 	if (lang === 'fr') t = t.replace(/\bai\b/g, '');
 	if (/refonte|refaire (mon|notre|un|le) site|moderniser (mon|notre) site/.test(t)) return 'site';
+	// « Un site avec paiement Mobile Money » : le projet, c'est le site
+	if (/\bsites?\b|boutique|website|online store/.test(t)) t = t.replace(/mobile money|orange money|\bmomo\b|\bwave\b|paiement (en ligne|mobile)/g, '');
 	return SERVICE.find(([, re]) => re.test(t))?.[0];
 }
 
@@ -164,7 +166,7 @@ export function answer(message: string, base: Base, lang: Lang, last?: string): 
 			return say(fr ? `Le tarif de **${svc.name}** dépend de votre activité et des options choisies : il est précisé après une **démo gratuite**, sans engagement. Demandez la vôtre ici : ${link(svc.url)}` : `The price of **${svc.name}** depends on your business and options: it is confirmed after a **free demo**, with no commitment. Book yours here: ${link(svc.url)}`, chips(c.quote, c.time, c.human));
 		if (svc)
 			return say(fr
-				? `**${svc.name} : ${svc.price.toLowerCase()}.**\n${svc.pricing?.[0] ?? ''}\nVotre fourchette en 1 minute : ${estimate}`
+				? `**${svc.name} : ${svc.price.toLowerCase()}.**\n${svc.pricing?.[0] ?? ''}${has(/mobile money|orange money|\bmomo\b|\bwave\b|\bmtn\b|paiement/) ? '\n**Paiement en ligne et Mobile Money** (Orange Money, MTN, Wave) : possible, chiffré dans votre devis gratuit.' : ''}\nVotre fourchette en 1 minute : ${estimate}`
 				: `**${svc.name}: ${svc.price.toLowerCase()}.**\nThe exact price depends on the features you need. You receive a free, detailed quote within 24 hours.\nYour price range in 1 minute: ${estimate}`, chips(c.inc, c.time, c.quote, c.human));
 		const priced = k.services.filter((s) => /\d/.test(s.price));
 		return say((fr ? 'Voici nos **prix de départ** :\n' : 'Here are our **starting prices**:\n') + priced.map((s) => `- **${s.name}** : ${s.price.toLowerCase()}`).join('\n') + (fr ? `\nLes autres services sont sur devis gratuit, sous 24 h. Quel projet avez-vous en tête ? Vous pouvez aussi estimer votre budget ici : ${estimate}` : `\nOther services are quoted for free within 24 hours. What is your project? You can also estimate your budget here: ${estimate}`), fr ? ['Un site internet', 'Une application mobile', 'Un chatbot IA', c.quote] : ['A website', 'A mobile app', 'An AI chatbot', c.quote]);

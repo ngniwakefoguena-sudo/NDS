@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { internationalFr as faqs } from '$lib/data/faq';
 	import PageHead from '$lib/components/PageHead.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
@@ -29,13 +30,6 @@
 		'Accompagnement des entrepreneurs de la diaspora qui visent plusieurs marchés',
 	];
 
-	const faqs = [
-		{ q: 'Travaillez-vous avec des clients hors de France ?', a: 'Oui. Norbert Digital Service est une agence web internationale qui travaille entièrement à distance avec des entreprises en Europe, en Afrique, au Canada, aux États-Unis, en outre-mer et ailleurs.' },
-		{ q: 'Pouvez-vous créer un site en plusieurs langues ?', a: 'Oui. Nous créons des sites multilingues (français, anglais et autres langues) avec une structure adaptée au référencement international, pour que chaque version soit trouvée sur Google dans le bon pays.' },
-		{ q: 'Comment se passe un projet à distance ?', a: 'Un premier appel en visio ou sur WhatsApp pour comprendre votre besoin, puis un devis sous 24h. Pendant le projet, vous suivez l’avancement sur une version en ligne et nous faisons des points réguliers.' },
-		{ q: 'Dans quelle devise puis-je payer ?', a: 'Le devis peut être établi en euros, en dollars ou en francs CFA, avec un paiement par virement ou par carte selon votre pays.' },
-		{ q: 'Je fais partie de la diaspora et je veux lancer un projet en Afrique : pouvez-vous m’aider ?', a: 'Oui, c’est un accompagnement que nous connaissons bien : un site et des outils pensés à la fois pour vos clients en Afrique (mobile, WhatsApp, Mobile Money) et pour vos partenaires en Europe ou en Amérique du Nord.' },
-	];
 
 	const jsonLd = [
 		{

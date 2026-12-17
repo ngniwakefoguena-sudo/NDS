@@ -30,7 +30,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     g = b.new_page(viewport={'width': 1200, 'height': 630})
     for name, title, shape, pill in C:
-        g.set_content(H % (FONT, TXT, b64(f'images/v/{shape}-900.webp'), LOGO, title, pill)); g.evaluate('document.fonts.ready')
+        g.set_content(H % (FONT, TXT, b64(f'images/nds/{shape}-900.webp'), LOGO, title, pill)); g.evaluate('document.fonts.ready')
         g.screenshot(path=str(R / f'images/og/{name}.jpg'), type='jpeg', quality=84)
         assert g.evaluate("document.querySelector('h1').getBoundingClientRect().bottom < document.querySelector('.p').getBoundingClientRect().top - 8"), name
     b.close()

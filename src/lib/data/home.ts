@@ -22,19 +22,19 @@ export const home = {
 				title: 'Vendia, l’agent commercial intelligent sur WhatsApp',
 				text: 'Il accueille vos clients, calcule un devis exact, encaisse par Mobile Money ou carte et envoie le contrat en PDF. Automatiquement, 24h/24, pour tous les secteurs : assurance, microfinance, santé, écoles, commerce…',
 				points: ['Réponse immédiate, jour et nuit', 'Prix issus de vos barèmes officiels', 'Tableau de bord en temps réel'],
-				video: '/videos/vendia-presentation.mp4', poster: '/images/v/vendia-video.webp', videoLabel: 'Présentation vidéo de Vendia'
+				video: '/videos/nds/vendia-presentation.mp4', poster: '/images/nds/vendia-video.webp', videoLabel: 'Présentation vidéo de Vendia'
 			},
 			{
 				name: 'velume', href: '/velume', cta: 'Découvrir Vélume',
 				title: 'Vélume, le logiciel de gestion tout-en-un',
 				text: 'Caisse et paiements, factures, stock, réservations, planning, CRM et WhatsApp dans une seule application. Pour les cafés, restaurants, studios et commerces du monde entier.',
 				points: ['Plus de 30 applications intégrées', 'Tous moyens de paiement, multi-devises', 'Assistant IA, en français et en anglais'],
-				video: '/videos/velume-presentation.mp4', poster: '/images/v/velume-video.webp', videoLabel: 'Présentation vidéo de Vélume'
+				video: '/videos/nds/velume-presentation.mp4', poster: '/images/nds/velume-video.webp', videoLabel: 'Présentation vidéo de Vélume'
 			}
 		],
 		videos: {
 			title: 'Nos services en moins d’une minute',
-			text: 'Cliquez sur une vidéo pour la lancer avec le son.',
+			text: 'Touchez une vidéo pour la lancer avec le son.',
 			items: [
 				{ slug: 'site', label: 'Site internet', title: 'Un site pro qui vous apporte des clients', href: '/services/creation-site-web', cta: 'Voir l’offre' },
 				{ slug: 'google', label: 'Fiche Google', title: 'Être trouvé sur Google et Google Maps', href: '/services/marketing-digital-seo', cta: 'Voir l’offre' },
@@ -76,19 +76,19 @@ export const home = {
 				title: 'Vendia, the AI sales agent on WhatsApp',
 				text: 'It welcomes your clients, calculates an exact quote, collects payment by card or mobile money and sends the contract as a PDF. Automatically, 24/7, for every industry: insurance, finance, healthcare, education, retail…',
 				points: ['Instant replies, day and night', 'Prices taken from your own rate cards', 'Real-time dashboard'],
-				video: '/videos/vendia-presentation.mp4', poster: '/images/v/vendia-video.webp', videoLabel: 'Vendia video presentation'
+				video: '/videos/nds/vendia-presentation.mp4', poster: '/images/nds/vendia-video.webp', videoLabel: 'Vendia video presentation'
 			},
 			{
 				name: 'velume', href: '/en/velume', cta: 'Discover Vélume',
 				title: 'Vélume, the all-in-one business management software',
 				text: 'Point of sale and payments, invoices, stock, bookings, staff scheduling, CRM and WhatsApp in a single app. For cafés, restaurants, studios and shops worldwide.',
 				points: ['30+ built-in apps', 'All payment methods, multi-currency', 'AI assistant, in English and French'],
-				video: '/videos/velume-presentation.mp4', poster: '/images/v/velume-video.webp', videoLabel: 'Vélume video presentation'
+				video: '/videos/nds/velume-presentation.mp4', poster: '/images/nds/velume-video.webp', videoLabel: 'Vélume video presentation'
 			}
 		],
 		videos: {
 			title: 'Our services in under a minute',
-			text: 'Click a video to play it with sound. (Videos in French.)',
+			text: 'Tap a video to play it with sound. (Videos in French.)',
 			items: [
 				{ slug: 'site', label: 'Website', title: 'A professional website that brings you customers', href: '/en/services/website-development', cta: 'See the offer' },
 				{ slug: 'google', label: 'Google profile', title: 'Get found on Google and Google Maps', href: '/en/services/digital-marketing-seo', cta: 'See the offer' },

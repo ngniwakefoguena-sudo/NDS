@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { track } from '$utils/track';
+	import { page } from '$app/state';
+	import { isEn } from '$lib/i18n';
+	import VideoPlayer from './VideoPlayer.svelte';
 	let {
 		src, poster, title, kicker = '', text = '', vertical = false, cta = null
 	}: {
@@ -9,28 +10,6 @@
 		vertical?: boolean;
 		cta?: { href: string; label: string } | null;
 	} = $props();
-	let video: HTMLVideoElement;
-	let started = false;
-	onMount(() => {
-		if (vertical) {
-			const onPlay = () => { if (!started) { started = true; track('video_view', { video: src }); } };
-			video.addEventListener('play', onPlay);
-			return () => video.removeEventListener('play', onPlay);
-		}
-		const io = new IntersectionObserver(
-			(entries) => {
-				for (const e of entries) {
-					if (e.isIntersecting) {
-						video.play().catch(() => {});
-						if (!started) { started = true; track('video_view', { video: src }); }
-					} else video.pause();
-				}
-			},
-			{ threshold: 0.5 }
-		);
-		io.observe(video);
-		return () => io.disconnect();
-	});
 </script>
 
 <section class="vd" class:vertical>
@@ -39,15 +18,7 @@
 		<h2 class="vd-title">{title}</h2>
 		{#if text}<p class="vd-text">{text}</p>{/if}
 		<div class="vd-frame">
-			{#if vertical}
-				<video bind:this={video} {poster} playsinline controls preload="none" aria-label={title}>
-					<source {src} type="video/mp4" />
-				</video>
-			{:else}
-				<video bind:this={video} {poster} muted loop playsinline controls preload="none" aria-label={title}>
-					<source {src} type="video/mp4" />
-				</video>
-			{/if}
+			<VideoPlayer {src} {poster} label={title} en={isEn(page.url.pathname)} />
 		</div>
 		{#if cta}<a href={cta.href} class="vd-cta">{cta.label}</a>{/if}
 	</div>
@@ -63,5 +34,4 @@
 	.vertical .vd-frame { aspect-ratio: 9 / 16; max-width: 340px; margin: 0 auto; }
 	.vd-cta { display: inline-flex; align-items: center; margin-top: 1.5rem; padding: .85rem 1.5rem; border-radius: var(--r); font-weight: 700; background: rgb(var(--accent)); color: #0c110d; transition: transform .2s; }
 	.vd-cta:hover { transform: translateY(-2px); }
-	video { width: 100%; height: 100%; display: block; object-fit: cover; }
 </style>

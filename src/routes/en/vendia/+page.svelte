@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { vendiaEn as faq } from '$lib/data/faq';
 	import VideoDemo from '$lib/components/VideoDemo.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
@@ -55,14 +56,6 @@
 		{ icon: Lock, title: 'Protected data', text: 'No banking data stored: every payment goes through a secure gateway.' }
 	];
 
-	const faq = [
-		{ q: 'What is Vendia?', a: 'Vendia is an AI WhatsApp chatbot, a fully automated sales agent. It answers your clients on WhatsApp Business, calculates quotes from your prices, sends a payment link and delivers the contract, invoice or receipt as a PDF, 24/7.' },
-		{ q: 'How is it different from a standard WhatsApp chatbot?', a: 'A standard chatbot is often limited to canned answers. Vendia combines AI to understand requests with your official rate cards for prices: it sells end to end, from the first message to payment and the official document, without ever making up an amount.' },
-		{ q: 'Which payment methods are accepted?', a: 'Card payments (Visa, Mastercard), mobile money and local wallets, depending on your country. The same secure payment link works for clients anywhere in the world.' },
-		{ q: 'In which countries is Vendia available?', a: 'Vendia works for businesses worldwide wherever WhatsApp is used: Europe, Africa, North America, the Middle East and beyond. The assistant detects each client’s language and replies in it.' },
-		{ q: 'Which industries is it for?', a: 'Insurance and brokerage, banking and microfinance, clinics and medical practices, schools and training centres, real estate, transport and travel agencies, e-commerce and shops, restaurants, trades and service providers. The engine is the same, tailored to your business.' },
-		{ q: 'How long does it take to set up Vendia?', a: 'A few days are enough to tailor the assistant to your brand, offers and prices. We start with a no-commitment pilot on your real business.' }
-	];
 
 	const sectorOptions = [...sectors.map((s) => s.title), 'Other industry'];
 
@@ -176,7 +169,7 @@
 	</div>
 </section>
 
-<VideoDemo src="/videos/vendia-presentation.mp4" poster="/videos/vendia-presentation.jpg" kicker="Video" title="Vendia in 1 minute: features and benefits" text="Welcome, exact quote, payment, PDF contract, dashboard, industries… (Video in French.)" />
+<VideoDemo src="/videos/nds/vendia-presentation.mp4" poster="/images/nds/vendia-video.webp" kicker="Video" title="Vendia in 1 minute: features and benefits" text="Welcome, exact quote, payment, PDF contract, dashboard, industries… (Video in French.)" />
 
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">

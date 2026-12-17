@@ -14,13 +14,13 @@
 		const t = setInterval(() => { if (!document.hidden) { prev = i; i = (i + 1) % words.length; } }, 3000);
 		return () => clearInterval(t);
 	});
-	const small = '/images/v/site-480.webp 480w, /images/v/site-900.webp 900w, /images/v/site-1400.webp 1400w';
-	const wide = '/images/v/accueil-1200.webp 1200w, /images/v/accueil-2000.webp 2000w';
+	const small = '/images/nds/site-480.webp 480w, /images/nds/site-900.webp 900w, /images/nds/site-1400.webp 1400w';
+	const wide = '/images/nds/accueil-1200.webp 1200w, /images/nds/accueil-2000.webp 2000w';
 </script>
 
 <svelte:head>
-	<link rel="preload" as="image" href="/images/v/site-900.webp" imagesrcset={small} imagesizes="100vw" media="(max-width: 1199px)" fetchpriority="high" />
-	<link rel="preload" as="image" href="/images/v/accueil-2000.webp" imagesrcset={wide} imagesizes="100vw" media="(min-width: 1200px)" fetchpriority="high" />
+	<link rel="preload" as="image" href="/images/nds/site-900.webp" imagesrcset={small} imagesizes="100vw" media="(max-width: 1199px)" fetchpriority="high" />
+	<link rel="preload" as="image" href="/images/nds/accueil-2000.webp" imagesrcset={wide} imagesizes="100vw" media="(min-width: 1200px)" fetchpriority="high" />
 </svelte:head>
 
 <section class="hero">
@@ -43,7 +43,7 @@
 	</div>
 	<picture>
 		<source media="(min-width: 1200px)" srcset={wide} sizes="100vw" width="2000" height="1125" />
-		<img src="/images/v/site-900.webp" srcset={small} sizes="100vw" width="1400" height="1120" alt="" fetchpriority="high" />
+		<img src="/images/nds/site-900.webp" srcset={small} sizes="100vw" width="1400" height="1120" alt="" fetchpriority="high" />
 	</picture>
 </section>
 

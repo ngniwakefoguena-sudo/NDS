@@ -12,10 +12,3 @@ export function playInView(video: HTMLVideoElement) {
 	io.observe(video);
 	return { destroy: () => io.disconnect() };
 }
-
-/** Image d'attente d'une vidéo chargée seulement à l'approche de l'écran. */
-export function lazyPoster(video: HTMLVideoElement, src: string) {
-	const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { video.poster = src; io.disconnect(); } }, { rootMargin: '600px' });
-	io.observe(video);
-	return { destroy: () => io.disconnect() };
-}

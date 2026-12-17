@@ -98,8 +98,8 @@
 </script>
 
 <Seo
-	title="Vendia : chatbot WhatsApp IA (WhatsApp Business API) qui vend 24h/24"
-	description="Chatbot WhatsApp intelligent pour entreprises : Vendia répond 24h/24, calcule vos devis, encaisse par Mobile Money (MTN, Orange) ou carte et envoie le contrat en PDF. Assurance, microfinance, santé, commerce. Démo gratuite."
+	title="Vendia : chatbot IA WhatsApp qui vend 24 h/24"
+	description="Chatbot IA pour WhatsApp Business : il répond à vos clients, calcule le devis, encaisse par carte ou Mobile Money et envoie le contrat. Démo gratuite."
 	jsonLd={[
 		{
 			'@context': 'https://schema.org',

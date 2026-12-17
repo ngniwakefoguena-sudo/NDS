@@ -2,9 +2,10 @@
 export const home = {
 	fr: {
 		hero: {
+			key: 'Agence web et IA, partout dans le monde',
 			a: 'Nous créons votre',
-			words: ['site web', 'application mobile', 'automatisation', 'assistant IA', 'stratégie SEO'],
-			sr: 'site web, application mobile, automatisation ou assistant IA',
+			words: ['site web', 'application mobile', 'automatisation', 'agent IA', 'référencement Google'],
+			sr: 'site web, application mobile, automatisation ou agent IA',
 			b: 'qui vous ramène des clients.',
 			text: 'Norbert Digital Service est une agence web, mobile et IA qui travaille partout dans le monde. Un seul interlocuteur, une réponse sous 24h.',
 			primary: { href: '/contact', label: 'Démarrer un projet' },
@@ -12,7 +13,7 @@ export const home = {
 			trust: 'Noté 5,0 sur Google, plus de 30 clients accompagnés'
 		},
 		seeService: 'Voir ce service',
-		all: { title: 'Voir nos 10 expertises', text: 'Et aussi : data, formation, design, backend' },
+		navLabel: 'Aller à un service',
 		partners: { title: 'Ils nous font confiance', text: 'Faites tourner le cube pour découvrir les entreprises qui travaillent avec nous.' },
 		demo: 'Demander une démo',
 		products: [
@@ -55,6 +56,7 @@ export const home = {
 	},
 	en: {
 		hero: {
+			key: 'Web development company and AI agency, worldwide',
 			a: 'We build the',
 			words: ['website', 'mobile app', 'automation', 'AI assistant', 'SEO strategy'],
 			sr: 'websites, apps and AI tools',
@@ -65,7 +67,7 @@ export const home = {
 			trust: '30+ clients served, 15+ projects delivered'
 		},
 		seeService: 'See this service',
-		all: { title: 'See all our services', text: 'Also: data, training, design, backend' },
+		navLabel: 'Jump to a service',
 		partners: { title: 'They trust us', text: 'Spin the cube to meet the companies that work with us.' },
 		demo: 'Book a demo',
 		products: [

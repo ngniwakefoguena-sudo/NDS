@@ -29,8 +29,8 @@
 </script>
 
 <Seo
-	title="Portfolio: website, mobile app and AI project examples"
-	description="Norbert Digital Service portfolio: business websites, Flutter mobile apps, web platforms, web scraping and AI projects, with the technologies used."
+	title="Our work: websites, mobile apps and AI projects"
+	description="Business websites, mobile apps, web platforms and AI projects delivered by our team, with the client need and the technologies used."
 	jsonLd={{
 		'@context': 'https://schema.org',
 		'@type': 'ItemList',

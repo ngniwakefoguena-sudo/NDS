@@ -6,8 +6,8 @@
 </script>
 
 <Seo
-	title="Web development company: websites, mobile apps & AI chatbots"
-	description="Norbert Digital Service is a web, mobile and AI agency working with businesses worldwide: website development, mobile apps, AI chatbots, automation and SEO. 100% remote, in English or French. Free quote within 24 hours."
+	title="Web development company and AI automation agency"
+	description="Website development, mobile apps, AI agents, automation and SEO for businesses worldwide. 100% remote, in English or French. Free quote within 24 hours."
 	jsonLd={{
 		'@context': 'https://schema.org',
 		'@type': 'WebPage',

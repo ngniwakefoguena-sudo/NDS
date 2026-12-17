@@ -212,3 +212,6 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Liens internes (#…) : défilement doux, sauf si la personne a réduit les animations */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

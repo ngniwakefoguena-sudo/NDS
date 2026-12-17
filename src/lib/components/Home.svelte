@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Stage from './Stage.svelte';
 	import HeroCopy from './HeroCopy.svelte';
+	import ServiceFinder from './ServiceFinder.svelte';
 	import PartnerCube from './PartnerCube.svelte';
 	import VideoShorts from './VideoShorts.svelte';
 	import FollowUs from './FollowUs.svelte';
@@ -8,9 +9,10 @@
 	import { reveal, tilt } from '$lib/actions/motion';
 	import { playInView } from '$lib/actions/playInView';
 	import { home } from '$lib/data/home';
+	import { finder } from '$lib/data/finder';
 
 	/* Page d'accueil, commune au français et à l'anglais (textes : src/lib/data/home.ts) */
-	type Svc = { description?: string; stack?: string[]; page: { slug: string; h1: string; description?: string } };
+	type Svc = { page: { slug: string; h1: string; includes: { title: string }[] } };
 	let {
 		lang,
 		services,
@@ -25,23 +27,25 @@
 
 	const t = $derived(home[lang]);
 	const base = $derived(lang === 'en' ? '/en' : '');
+	/* Texte simple, nom court et prix : les mêmes que dans le répertoire des services */
+	const info = (href: string) => {
+		const it = finder[lang].flatMap((g) => g.items).find((x) => x.href === href)!;
+		return { href, text: it.text, name: it.name, price: it.price };
+	};
 	const items = $derived(
 		services.map((s) => ({
 			title: s.page.h1,
-			text: s.description ?? s.page.description ?? '',
-			href: `${base}/services/${s.page.slug}`,
-			tags: s.stack?.slice(0, 5)
+			...info(`${base}/services/${s.page.slug}`),
+			tags: s.page.includes.slice(0, 3).map((x) => x.title)
 		}))
 	);
 </script>
 
-<Stage {items} cta={t.seeService}>
+<Stage {items} cta={t.seeService} nav={t.navLabel}>
 	{#snippet hero()}<HeroCopy {...t.hero} />{/snippet}
 </Stage>
 
-<a class="all" href="{base}/services">
-	<span class="in"><strong>{t.all.title}</strong><span>{t.all.text}</span></span>
-</a>
+<ServiceFinder {lang} />
 
 <PartnerCube title={t.partners.title} text={t.partners.text} />
 
@@ -128,11 +132,6 @@
 	.in { max-width: 80rem; margin: 0 auto; padding: 0 1.25rem; }
 	h2 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-weight: 750; line-height: 1; letter-spacing: -0.01em; margin: 0; }
 	.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
-
-	.all { display: block; position: relative; background: rgb(var(--lime)); color: rgb(var(--night)); padding: 1.6rem 0; }
-	.all .in { display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; align-items: baseline; }
-	.all strong { font-family: 'Saira NDS', sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
-	.all:hover strong { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 3px; }
 
 	.prod { padding: 5rem 0; background: rgb(var(--bg)); color: rgb(var(--ink)); overflow: hidden; }
 	.prod.ink { background: rgb(var(--night)); color: #f2f5ec; --ink: 242 245 236; }

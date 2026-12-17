@@ -12,11 +12,11 @@
 </script>
 
 <Seo
-	title="Blog : conseils site web, SEO, IA et automatisation"
-	description="Guides pratiques sur la création de site web, les applications mobiles, l'IA et l'automatisation n8n pour aider les PME à gagner du temps et des clients."
+	title="Blog : création de site, SEO, agents IA et automatisation"
+	description="Guides pratiques pour créer votre site internet, être visible sur Google, utiliser les agents IA et automatiser vos tâches. Nouveaux articles chaque semaine."
 />
 
-<PageHead title="Le blog" text="Guides pratiques sur le web, le mobile, l’IA et l’automatisation, écrits pour les entreprises." shape="page">
+<PageHead title="Blog : site internet, SEO et IA" text="Guides pratiques sur le web, le mobile, l’IA et l’automatisation, écrits pour les entreprises." shape="page">
 	<p class="count"><strong>{data.posts.length} articles</strong> publiés</p>
 </PageHead>
 

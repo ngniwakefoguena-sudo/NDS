@@ -99,8 +99,8 @@
 </script>
 
 <Seo
-	title="Vélume: all-in-one business management software, POS and invoicing"
-	description="Vélume is all-in-one business management software for cafés, restaurants, studios and shops worldwide: POS and every payment method, invoicing, inventory, bookings, staff scheduling, CRM, WhatsApp and an AI assistant. Free demo."
+	title="Vélume: POS and all-in-one business management software"
+	description="All-in-one software for restaurants, cafés and shops: POS, invoicing, inventory, bookings, staff scheduling and CRM. Every payment method. Free demo."
 	image="/images/velume/velume-tableau-de-bord.webp"
 	jsonLd={[
 		{

@@ -8,8 +8,8 @@
 </script>
 
 <Seo
-	title="Agence web et digitale : création de site internet, application et IA"
-	description="Agence web et de marketing digital, services digitaux pour entreprises : création de site internet, application mobile, chatbot IA, automatisation et SEO pour les entreprises du monde entier, 100 % à distance. Devis gratuit sous 24h."
+	title="Agence web et IA : création de site internet et application"
+	description="Agence web et IA : création de site internet professionnel, application mobile, agent IA, automatisation et référencement Google. Devis gratuit sous 24 h."
 />
 
 <Home lang="fr" services={servicePages.slice(0, 6)} featured={data.featured} posts={data.posts} />

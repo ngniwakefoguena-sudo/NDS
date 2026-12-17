@@ -52,8 +52,8 @@
 </script>
 
 <Seo
-	title="À propos : agence digitale et consultant web international"
-	description="Norbert Digital Service, agence digitale indépendante : stratégie marketing multicanale, création de sites web, IA et automatisation pour les entreprises du monde entier, à distance."
+	title="À propos : agence web et IA fondée par Norbert"
+	description="Agence web et IA indépendante : création de site internet, application mobile, automatisation et référencement, pour les entreprises du monde entier."
 />
 
 <PageHead title="Une équipe passionnée par le digital" text="Fondée par des développeurs et designers issus du terrain, Norbert Digital Service accompagne les entreprises dans leur transformation numérique." shape="nds">

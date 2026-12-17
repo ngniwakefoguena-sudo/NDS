@@ -2,8 +2,8 @@
 	import { onMount } from 'svelte';
 
 	/* Texte d'ouverture. Le mot qui change tourne sur un prisme en 3D. */
-	let { a, words, b, text, sr, primary, secondary, trust }: {
-		a: string; words: string[]; b: string; text: string; sr: string;
+	let { key, a, words, b, text, sr, primary, secondary, trust }: {
+		key: string; a: string; words: string[]; b: string; text: string; sr: string;
 		primary: { href: string; label: string }; secondary: { href: string; label: string }; trust: string;
 	} = $props();
 
@@ -17,10 +17,11 @@
 </script>
 
 <h1>
+	<span class="key">{key}</span>
 	<span class="l">{a}</span>
 	<span class="sr-only">{sr}</span>
 	<span class="roll" aria-hidden="true">
-		{#each words as w, k}<span class="face" class:now={k === i} class:gone={k === prev}>{w}</span>{/each}
+		{#each words as w, k}<span class="face" class:now={k === i} class:gone={k === prev} data-w={w}></span>{/each}
 	</span>
 	<span class="l">{b}</span>
 </h1>
@@ -33,7 +34,9 @@
 
 <style>
 	h1 { font-size: clamp(2.65rem, 5.5vw, 5.2rem); font-weight: 750; line-height: 1; letter-spacing: -0.01em; margin: 0; }
+	.key { display: block; font-family: 'Instrument Sans', sans-serif; font-size: 1.08rem; font-weight: 650; line-height: 1.35; letter-spacing: 0; color: rgb(var(--lime)); margin-bottom: 0.9rem; }
 	.l { display: block; }
+	.face::before { content: attr(data-w); }
 	.roll { display: grid; width: max-content; max-width: 100%; perspective: 700px; margin: 0.08em 0 0.1em; }
 	.face {
 		grid-area: 1 / 1; justify-self: start; white-space: nowrap; padding: 0.04em 0.18em 0.08em;

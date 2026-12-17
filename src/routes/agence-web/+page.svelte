@@ -70,8 +70,8 @@
 </script>
 
 <Seo
-	title="Agence web et digitale : création de site internet, application et SEO"
-	description="Agence web et agence digitale : création de site internet, site e-commerce, application mobile, référencement SEO, chatbot IA et automatisation. En France, en Afrique et partout dans le monde, à distance. Devis gratuit sous 24h."
+	title="Agence web : site internet, e-commerce et référencement"
+	description="Agence web pour indépendants, TPE et PME : création de site internet, boutique en ligne, application et référencement Google. Devis gratuit sous 24 h."
 	{jsonLd}
 />
 

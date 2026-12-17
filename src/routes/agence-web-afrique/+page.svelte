@@ -73,8 +73,9 @@
 </script>
 
 <Seo
-	title="Agence web Afrique : Cameroun, Côte d’Ivoire, Sénégal, Maroc"
-	description="Agence web pour l’Afrique : création de site internet, application mobile, chatbot WhatsApp et SEO au Cameroun, en Côte d’Ivoire, au Sénégal, au Gabon, au Congo, au Bénin, au Togo, au Maroc… Paiement Mobile Money intégré. Devis gratuit sous 24h."
+	image="/images/og/afrique.jpg"
+	title="Agence web en Afrique : création de site web et application"
+	description="Création de site web, application mobile et chatbot WhatsApp au Cameroun, en Côte d’Ivoire, au Sénégal et au Gabon. Mobile Money intégré. Devis gratuit."
 	{jsonLd}
 />
 

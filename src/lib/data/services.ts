@@ -54,8 +54,8 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, rgb(152,200,22), rgb(112,160,8))',
 		page: {
 			slug: 'creation-site-web',
-			metaTitle: 'Création de site internet professionnel dès 1 500 € – devis en 24 h',
-			metaDescription: 'Création de site internet pour les entreprises en France, en Afrique et dans le monde entier : sites vitrines et e-commerce rapides, bien référencés sur Google et pensés pour vous apporter des clients. Devis gratuit.',
+			metaTitle: 'Création de site internet professionnel dès 1 500 €',
+			metaDescription: 'Création de site internet professionnel : site vitrine ou e-commerce, rapide, adapté au mobile et bien référencé sur Google. Devis gratuit sous 24 h.',
 			h1: 'Création de site internet professionnel',
 			intro: [
 				'Votre site est souvent le premier contact entre votre entreprise et un futur client. S’il est lent, difficile à lire sur mobile ou introuvable sur Google, ce client part chez un concurrent sans même vous avoir appelé.',
@@ -115,9 +115,9 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
 		page: {
 			slug: 'application-mobile',
-			metaTitle: 'Création d\'application mobile iOS et Android dès 3 000 € – devis 24 h',
-			metaDescription: 'Création d’application mobile iOS et Android pour les entreprises en France, en Afrique et à l’international, avec Flutter et React Native : MVP, maquette, développement et publication sur l’App Store et Google Play. Devis gratuit.',
-			h1: 'Développement d’application mobile iOS et Android',
+			metaTitle: 'Création d’application mobile iOS et Android dès 3 000 €',
+			metaDescription: 'Création d’application mobile pour Android et iPhone : maquette, développement et publication sur Google Play et l’App Store. Devis gratuit sous 24 h.',
+			h1: 'Création d’application mobile iOS et Android',
 			intro: [
 				'Une application mobile permet de rester dans la poche de vos clients : réservation, commande, fidélité, suivi de service ou outil interne pour vos équipes.',
 				'Nous développons des applications iOS et Android à partir d’un seul code avec Flutter ou React Native. Résultat : une application fluide sur les deux plateformes, un budget maîtrisé et des mises à jour plus simples.',
@@ -165,9 +165,9 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #a855f7, #ec4899)',
 		page: {
 			slug: 'intelligence-artificielle',
-			metaTitle: 'Chatbot IA et agent IA pour entreprise (site, WhatsApp) dès 5 000 €',
-			metaDescription: 'Chatbot IA pour site web et WhatsApp, assistants RAG connectés à vos documents, agents IA : intégrez l’intelligence artificielle dans votre PME de façon concrète, sécurisée et conforme RGPD.',
-			h1: 'Chatbot IA, agents IA et intelligence artificielle pour les entreprises',
+			metaTitle: 'Agence IA : agent IA et chatbot IA pour entreprise',
+			metaDescription: 'Agence IA pour PME : agent IA et chatbot IA sur votre site ou WhatsApp, connectés à vos documents et à vos outils. Devis gratuit sous 24 h.',
+			h1: 'Agence IA : agents IA et chatbots pour votre entreprise',
 			intro: [
 				'L’intelligence artificielle n’est plus réservée aux grands groupes. Une PME peut aujourd’hui répondre plus vite à ses clients, retrouver une information dans ses documents en quelques secondes ou automatiser l’analyse de ses données.',
 				'Nous intégrons l’IA là où elle apporte un gain mesurable : chatbots qui connaissent votre métier, assistants connectés à vos documents internes, agents qui exécutent des tâches et outils d’analyse. Chaque projet part d’un cas d’usage concret, pas d’une mode.',
@@ -217,9 +217,9 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #f59e0b, #ef4444)',
 		page: {
 			slug: 'automatisation-n8n',
-			metaTitle: 'Automatisation n8n et IA pour entreprise dès 5 000 € – audit gratuit',
-			metaDescription: 'Expert n8n, à distance partout dans le monde : automatisation de vos tâches répétitives avec n8n, Make, Python et l’IA (relances, facturation, CRM, e-mails, rapports). Gagnez des heures chaque semaine.',
-			h1: 'Automatisation des processus avec n8n',
+			metaTitle: 'Automatisation IA et n8n pour entreprise : audit gratuit',
+			metaDescription: 'Automatisation de vos tâches répétitives avec l’IA, n8n et Make : relances, factures, CRM, e-mails, rapports. Gagnez des heures chaque semaine.',
+			h1: 'Automatisation avec l’IA et n8n pour les entreprises',
 			intro: [
 				'Relancer un prospect, copier une commande dans un tableur, envoyer une facture, mettre à jour le CRM : ces petites tâches prennent des heures chaque semaine et sont une source d’erreurs.',
 				'Nous automatisons ces tâches avec n8n, Make ou Python, en connectant les outils que vous utilisez déjà. Vos logiciels communiquent entre eux, les tâches s’exécutent seules et vos équipes se concentrent sur ce qui a de la valeur.',
@@ -265,9 +265,9 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #3b82f6, #6366f1)',
 		page: {
 			slug: 'marketing-digital-seo',
-			metaTitle: 'Agence SEO et marketing digital dès 5 000 € – audit et devis 24 h',
-			metaDescription: 'Référencement naturel, SEO local et fiche Google Business, GEO (ChatGPT, Gemini), Google Ads, Meta Ads et réseaux sociaux : une stratégie marketing multicanale pour attirer des clients en France, en Afrique et à l’international.',
-			h1: 'Agence SEO et marketing digital',
+			metaTitle: 'Agence SEO et GEO : référencement Google et IA',
+			metaDescription: 'Agence SEO et GEO : référencement naturel sur Google, visibilité dans ChatGPT et Gemini, fiche Google Business, Google Ads et Meta Ads. Devis gratuit.',
+			h1: 'Agence SEO et GEO : référencement Google et marketing digital',
 			intro: [
 				'Un bon site ne suffit pas : il faut que vos clients le trouvent. Le marketing digital rassemble tout ce qui vous rend visible au bon moment, sur Google, sur les réseaux sociaux et désormais dans les assistants IA comme ChatGPT.',
 				'Nous construisons une stratégie adaptée à votre budget : référencement naturel et local, contenus de blog, campagnes Google Ads et Meta Ads, suivi des résultats. L’objectif est simple : plus de demandes de contact qualifiées.',
@@ -321,8 +321,8 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #ec4899, #f97316)',
 		page: {
 			slug: 'generation-de-leads',
-			metaTitle: 'Génération de leads B2B et B2C, landing page qui convertit – devis 24 h',
-			metaDescription: 'Création de landing page qui convertit, campagnes e-mail et LinkedIn, tunnels de conversion et CRM automatisé : un système de génération de leads qui vous apporte des prospects qualifiés.',
+			metaTitle: 'Génération de leads B2B et B2C : prospects qualifiés',
+			metaDescription: 'Génération de leads qualifiés : landing page qui convertit, campagnes e-mail et LinkedIn, CRM automatisé. Plus de prospects pour vos commerciaux.',
 			h1: 'Génération de leads B2B et B2C',
 			intro: [
 				'Trouver de nouveaux clients ne devrait pas dépendre uniquement du bouche-à-oreille. Un système d’acquisition bien construit vous apporte des prospects qualifiés de façon régulière et prévisible.',
@@ -370,9 +370,9 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #10b981, #06b6d4)',
 		page: {
 			slug: 'data-engineering',
-			metaTitle: 'Data engineering, web scraping et tableaux de bord sur mesure – devis 24 h',
-			metaDescription: 'Centralisez vos données, automatisez leur collecte et pilotez votre activité avec des tableaux de bord fiables : pipelines, entrepôt de données, extraction et web scraping.',
-			h1: 'Data engineering et tableaux de bord',
+			metaTitle: 'Tableau de bord sur mesure et data engineering',
+			metaDescription: 'Tableau de bord sur mesure pour piloter votre entreprise : collecte automatique, données fiables, web scraping et rapports toujours à jour.',
+			h1: 'Tableaux de bord sur mesure et data engineering',
 			intro: [
 				'Vos chiffres sont éparpillés entre un CRM, des tableurs, un outil de facturation et des exports qu’il faut recopier à la main. Résultat : des décisions prises trop tard, ou sur des données fausses.',
 				'Nous construisons la chaîne qui rassemble vos données au même endroit, les nettoie et les met à jour automatiquement. Vous obtenez des tableaux de bord fiables pour suivre vos ventes, vos clients et vos opérations sans retraitement manuel.',
@@ -417,9 +417,9 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #059669, #065f46)',
 		page: {
 			slug: 'formation',
-			metaTitle: 'Formation IA, ChatGPT et automatisation n8n pour équipes – devis 24 h',
-			metaDescription: 'Formation IA et ChatGPT pour vos équipes, automatisation n8n, développement web et mobile, Python et data : des formations pratiques sur vos cas réels, à distance partout dans le monde ou en présentiel.',
-			h1: 'Formation IA, ChatGPT, automatisation et développement',
+			metaTitle: 'Formation IA pour entreprise : ChatGPT et automatisation',
+			metaDescription: 'Formation IA pour vos équipes : IA générative, ChatGPT, automatisation n8n et développement, sur vos cas réels. À distance ou en présentiel.',
+			h1: 'Formation IA pour entreprise : ChatGPT, automatisation et développement',
 			intro: [
 				'Les outils évoluent vite : IA générative, automatisation, nouveaux frameworks. Vos équipes ont besoin de comprendre ce qui est possible et de savoir s’en servir dans leur travail de tous les jours.',
 				'Nous proposons des formations pratiques, construites autour de vos cas d’usage réels. Chaque session alterne explications et exercices sur vos propres outils, pour que les participants repartent avec quelque chose qui fonctionne.',
@@ -465,9 +465,9 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #8b5cf6, #a78bfa)',
 		page: {
 			slug: 'design-ui-ux',
-			metaTitle: 'Design UI/UX : maquettes Figma de site et d\'application – devis 24 h',
-			metaDescription: 'Conception d’interfaces de sites web et d’applications : parcours utilisateur, maquettes Figma, prototypes et design system pensés pour convertir.',
-			h1: 'Design UI/UX de sites et d’applications',
+			metaTitle: 'Design UI/UX : maquettes de site web et d’application',
+			metaDescription: 'Design UI/UX de sites web et d’applications : parcours utilisateur, maquettes Figma, prototype cliquable et design system. Devis gratuit sous 24 h.',
+			h1: 'Design UI/UX de sites web et d’applications',
 			intro: [
 				'Un visiteur décide en quelques secondes s’il reste sur votre site ou votre application. Si l’information est difficile à trouver ou le parcours confus, il abandonne, même si votre offre est la bonne.',
 				'Nous concevons des interfaces claires et agréables, en partant de vos utilisateurs : ce qu’ils cherchent, ce qui les bloque, ce qui les fait passer à l’action. Vous validez des maquettes et des prototypes cliquables avant tout développement.',
@@ -512,9 +512,9 @@ export const services: Service[] = [
 		iconBg: 'linear-gradient(135deg, #6366f1, #06b6d4)',
 		page: {
 			slug: 'backend-api',
-			metaTitle: 'Développement backend et API sur mesure (FastAPI, Django) – devis 24 h',
-			metaDescription: 'Développement d’API REST et GraphQL, backends et bases de données sur mesure avec Node.js, Django et FastAPI : sécurisés, documentés et prêts pour la production.',
-			h1: 'Développement backend et API',
+			metaTitle: 'Développement API et backend sur mesure',
+			metaDescription: 'Développement API REST et GraphQL, backend et bases de données sur mesure (Node.js, Django, FastAPI), sécurisés et documentés. Devis gratuit sous 24 h.',
+			h1: 'Développement API et backend sur mesure',
 			intro: [
 				'Derrière chaque application, site e-commerce ou outil métier, il y a un serveur qui gère les données, les comptes utilisateurs, les paiements et la connexion avec d’autres logiciels. S’il est mal conçu, tout le reste en souffre.',
 				'Nous développons des backends et des API solides, sécurisés et documentés, avec Node.js, Django ou FastAPI. Ils sont pensés pour évoluer avec votre activité et se connecter facilement à vos outils.',

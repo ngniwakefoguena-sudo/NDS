@@ -1,7 +1,7 @@
 <script lang="ts">
 	import PageHead from '$lib/components/PageHead.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import ServiceList from '$lib/components/ServiceList.svelte';
+	import ServiceFinder from '$lib/components/ServiceFinder.svelte';
 	import { servicesEn as servicePages, processEn as process } from '$lib/data/services.en';
 	import { reveal } from '$lib/actions/motion';
 	import { ArrowRight } from 'lucide-svelte';
@@ -9,8 +9,9 @@
 </script>
 
 <Seo
-	title="Web development, mobile app & AI services for businesses"
-	description="Website development, mobile apps, AI integration, n8n automation, SEO, digital marketing and lead generation for businesses worldwide. Explore our services."
+	image="/images/og/services-en.jpg"
+	title="Our services: web development, mobile apps, AI and SEO"
+	description="Website development, mobile apps, AI agents, automation and SEO: find the right service for your goal and your budget. Free quote within 24 hours."
 	jsonLd={{
 		'@context': 'https://schema.org',
 		'@type': 'ItemList',
@@ -23,13 +24,9 @@
 	}}
 />
 
-<PageHead title="Our digital services" text="From strategy to launch: websites, mobile apps, artificial intelligence, automation and marketing, for businesses all over the world. Pick a service to see what it includes, who it is for and how we work." shape="nodes" />
+<PageHead title="Our web, mobile and AI services" text="Websites, mobile apps, AI agents, automation and SEO. Start from your goal, see the starting price and ask for a free quote." shape="nodes" />
 
-<section class="list">
-	<div class="wrap">
-		<ServiceList items={servicePages} base="/en/services" />
-	</div>
-</section>
+<ServiceFinder lang="en" full />
 
 <section class="method" aria-labelledby="method-title">
 	<div class="wrap">

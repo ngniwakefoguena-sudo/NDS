@@ -16,12 +16,13 @@
 </script>
 
 <Seo
-	title="Combien coûte votre site ou votre application ? Estimation gratuite en 1 minute"
-	description="Simulateur gratuit : répondez à 4 questions et obtenez une estimation du prix de votre site internet, application mobile, chatbot IA ou référencement. Projets à partir de 1 500 €."
+	image="/images/og/estimation.jpg"
+	title="Prix d’un site internet ou d’une application : simulateur"
+	description="Combien coûte un site internet, une application mobile ou un agent IA ? Répondez à 4 questions et obtenez votre fourchette de prix en 1 minute."
 	{jsonLd}
 />
 
-<PageHead title="Combien coûte votre projet ? Réponse en 1 minute." text="4 questions, une fourchette de prix immédiate, puis un devis précis et gratuit si vous le souhaitez. Projets à partir de 1&nbsp;500&nbsp;€." shape="calc">
+<PageHead title="Quel est le prix de votre site internet ou application ?" text="4 questions, une fourchette de prix immédiate, puis un devis précis et gratuit si vous le souhaitez. Projets à partir de 1&nbsp;500&nbsp;€." shape="calc">
 	<ul class="trust">
 			<li><Clock size={16} /> Devis détaillé sous 24 h</li>
 			<li><ShieldCheck size={16} /> Sans engagement</li>

@@ -100,8 +100,8 @@
 </script>
 
 <Seo
-	title="Vélume : logiciel de caisse et de gestion tout-en-un (ERP pour PME)"
-	description="Vélume, le logiciel de gestion tout-en-un pour cafés, restaurants, studios et commerces du monde entier : caisse et tous moyens de paiement, facturation, stock, réservations, planning, CRM, WhatsApp et assistant IA. Démo gratuite."
+	title="Vélume : logiciel de caisse et de gestion pour commerces"
+	description="Logiciel de gestion tout-en-un pour restaurants, cafés et commerces : caisse, facturation, stock, réservations, planning et CRM. Démo gratuite."
 	image="/images/velume/velume-tableau-de-bord.webp"
 	jsonLd={[
 		{

@@ -27,16 +27,25 @@
 {/if}
 
 <style>
-	.wa-float { position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 59; width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45); transition: transform 0.15s; }
-	.wa-float:hover { transform: scale(1.06); }
+	.wa-float { position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 59; width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45); }
+	.wa-float:hover { filter: brightness(1.08); }
 	.m-bar { display: none; }
 	@media (max-width: 768px) {
 		.wa-float { display: none; }
-		.m-bar { display: flex; gap: 0.5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 58; padding: 0.6rem 5.2rem calc(0.6rem + env(safe-area-inset-bottom)) 0.75rem; background: rgb(var(--bg, 255 255 255) / 0.96); backdrop-filter: blur(8px); border-top: 1px solid rgb(var(--ink) / 0.16); }
-		.m-bar a { flex: 1; text-align: center; padding: 0.75rem 0.5rem; border-radius: var(--r); font-weight: 700; font-size: 0.92rem; text-decoration: none; }
+		/* Barre entièrement fixe : fond plein, aucune animation, même calage que Chaya */
+		.m-bar {
+			display: flex; align-items: center; gap: 0.5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 58;
+			height: calc(4.2rem + env(safe-area-inset-bottom)); padding: 0 4.6rem env(safe-area-inset-bottom) 0.75rem;
+			background: rgb(var(--bg)); border-top: 1px solid rgb(var(--ink) / 0.16); transform: translateZ(0);
+		}
+		/* Le fond déborde sous l'écran : pas de vide quand la barre du navigateur se replie */
+		.m-bar::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 6rem; background: inherit; }
+		.m-bar a { flex: 1; height: 3rem; display: flex; align-items: center; justify-content: center; border-radius: var(--r); font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
 		.m-quote { background: rgb(var(--lime)); color: rgb(var(--night)); }
 		.m-wa { background: #25d366; color: #06210f; }
-		:global(.chaya) { bottom: 0.7rem !important; }
-		:global(body) { padding-bottom: 4.2rem; }
+		:global(.chaya) { right: 0.75rem !important; bottom: calc(0.6rem + env(safe-area-inset-bottom)) !important; }
+		:global(.chaya .launcher) { width: 3rem !important; height: 3rem !important; box-shadow: none !important; }
+		:global(.chaya .launcher .badge), :global(.chaya .teaser) { display: none !important; }
+		:global(body) { padding-bottom: calc(4.2rem + env(safe-area-inset-bottom)); }
 	}
 </style>

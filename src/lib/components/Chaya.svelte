@@ -327,18 +327,9 @@
 		background: rgb(var(--accent));
 		color: rgb(var(--night));
 		box-shadow: 0 12px 30px rgb(112 160 8 / 0.45);
-		transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 		margin-left: auto;
 	}
-	.launcher:hover { transform: scale(1.07); }
-	.launcher:not(.active)::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		border-radius: 50%;
-		border: 2px solid rgb(var(--accent));
-		animation: ring 2.6s ease-out infinite;
-	}
+	.launcher:hover { filter: brightness(1.08); }
 	.badge {
 		position: absolute;
 		top: -0.35rem;
@@ -499,10 +490,9 @@
 
 	@media (max-width: 480px) {
 		.chaya { right: 0.9rem; bottom: 0.9rem; }
-		.panel { position: fixed; inset: auto 0.5rem 5.4rem 0.5rem; width: auto; height: min(34rem, calc(100svh - 7rem)); }
+		.panel { position: fixed; inset: auto 0.5rem calc(4.7rem + env(safe-area-inset-bottom)) 0.5rem; width: auto; height: min(34rem, calc(100svh - 7rem)); }
 	}
 
-	@keyframes ring { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.5); opacity: 0; } }
 	@keyframes bounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-5px); opacity: 1; } }
-	@media (prefers-reduced-motion: reduce) { .launcher::before, .typing span { animation: none; } }
+	@media (prefers-reduced-motion: reduce) { .typing span { animation: none; } }
 </style>

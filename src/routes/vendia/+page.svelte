@@ -1,5 +1,6 @@
 <script lang="ts">
 	import VideoDemo from '$lib/components/VideoDemo.svelte';
+	import Scene3D from '$lib/components/Scene3D.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
 	import { reveal } from '$lib/actions/motion';
@@ -151,26 +152,9 @@
 			</ul>
 		</div>
 
-		<!-- Maquette de conversation -->
-		<div class="phone-wrap" aria-label="Exemple de conversation avec Vendia sur WhatsApp" role="img">
-			<div class="phone">
-				<div class="notch"></div>
-				<div class="chat-head">
-					<span class="avatar">V</span>
-					<div>
-						<strong>Votre Assurance</strong>
-						<small>en ligne · répond instantanément</small>
-					</div>
-				</div>
-				<div class="chat">
-					<p class="msg me" style="--d: 0.3s">Bonjour 👋</p>
-					<p class="msg bot" style="--d: 1.1s">Bonjour ! Je suis l’assistant de Votre Assurance. Souhaitez-vous un devis auto, habitation ou vie ?</p>
-					<p class="msg me" style="--d: 2.1s">Auto, pour ma Toyota</p>
-					<p class="msg bot" style="--d: 3.1s">Votre devis : <b>120 200 FCFA / an</b>, tous risques. Je vous envoie le lien de paiement ?</p>
-					<p class="msg pay" style="--d: 4.1s"><Smartphone class="w-4 h-4" /> Payer par Mobile Money · lien sécurisé</p>
-					<p class="msg doc" style="--d: 5.1s"><FileText class="w-4 h-4" /> Contrat-auto.pdf <span>✓ Payé</span></p>
-				</div>
-			</div>
+		<!-- Animation 3D : conversation, devis, paiement, contrat -->
+		<div class="phone-wrap">
+			<Scene3D name="vendia-realiste" width={1080} height={1080} alt="Téléphone sur un bureau : conversation avec Vendia sur WhatsApp, devis de 120 200 FCFA par an, paiement Mobile Money, contrat imprimé à côté" />
 			<div class="float f1"><Clock class="w-4 h-4" /> Réponse en 2 s</div>
 			<div class="float f2"><ShieldCheck class="w-4 h-4" /> Prix issus de vos barèmes</div>
 		</div>
@@ -500,8 +484,8 @@
 	.msg.doc span { margin-left: 0.3rem; font-size: 0.72rem; color: #4d8a00; }
 	.float { position: absolute; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 0.9rem; border-radius: 0.9rem; background: rgb(var(--bg)); box-shadow: 0 18px 40px rgba(40, 70, 10, 0.18); font-size: 0.8rem; font-weight: 600; color: rgb(var(--ink)); }
 	.float :global(svg) { color: rgb(var(--accent-2)); }
-	.f1 { top: 18%; left: -0.5rem; animation: bob 5s ease-in-out infinite; }
-	.f2 { bottom: 12%; right: -0.5rem; animation: bob 5s ease-in-out 1.5s infinite; }
+	.f1 { top: 5%; left: -0.5rem; animation: bob 5s ease-in-out infinite; }
+	.f2 { bottom: 5%; right: -0.5rem; animation: bob 5s ease-in-out 1.5s infinite; }
 	@media (max-width: 480px) { .float { display: none; } }
 
 	/* Chiffres */

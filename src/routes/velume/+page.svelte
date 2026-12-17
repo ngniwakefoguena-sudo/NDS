@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Scene3D from '$lib/components/Scene3D.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import VideoDemo from '$lib/components/VideoDemo.svelte';
 	import { site } from '$lib/data/site';
@@ -158,14 +159,8 @@
 			</ul>
 		</div>
 
-		<div class="browser-wrap">
-			<div class="browser">
-				<div class="browser-bar"><span></span><span></span><span></span><em>Vélume · tableau de bord</em></div>
-				<img src="/images/velume/velume-tableau-de-bord.webp" alt="Vélume : tableau de bord des ventes du jour, réparties par moyen de paiement (espèces, mobile, virement, carte)" width="1440" height="900" fetchpriority="high" />
-			</div>
-			<div class="mobile-float">
-				<img src="/images/velume/velume-mobile.webp" alt="Vélume sur téléphone" width="780" height="1688" loading="lazy" decoding="async" />
-			</div>
+		<div class="scene-wrap">
+			<Scene3D name="velume-realiste" width={1200} height={1080} alt="Vélume sur le comptoir d’un café : tableau de bord et planning à l’écran, applications sur téléphone et terminal de paiement" />
 		</div>
 	</div>
 </section>

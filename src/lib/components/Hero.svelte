@@ -61,10 +61,10 @@
 		<!-- Visuel : photo + cartes flottantes -->
 		<div class="visual" aria-hidden="true">
 			<div class="photo">
-				<img src="/videos/accueil-3d.webp" alt="" width="1200" height="960" fetchpriority="high" decoding="async" />
+				<img src="/videos/accueil-realiste.webp" alt="" width="1140" height="912" fetchpriority="high" decoding="async" />
 				<!-- Animation 3D : chargée après la page, remplacée par l'image fixe si la personne a réduit les animations -->
 				{#if motion}
-					<video src="/videos/accueil-3d.mp4" use:playInView muted loop playsinline preload="none" tabindex="-1"></video>
+					<video src="/videos/accueil-realiste.mp4" use:playInView muted loop playsinline preload="none" tabindex="-1"></video>
 				{/if}
 			</div>
 			<div class="float f1">

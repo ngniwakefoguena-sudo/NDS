@@ -31,7 +31,7 @@
 			headline: data.post.title,
 			description: data.post.summary,
 			datePublished: data.post.date,
-			dateModified: data.post.updated ?? data.post.date,
+			dateModified: data.post.modified ?? data.post.date,
 			inLanguage: 'en-US',
 			image: data.post.cover ? (data.post.cover.startsWith('http') ? data.post.cover : `${site.url}${data.post.cover}`) : site.ogImage,
 			keywords: data.post.tags?.join(', '),

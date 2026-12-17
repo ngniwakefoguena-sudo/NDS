@@ -31,7 +31,7 @@
 			headline: data.post.title,
 			description: data.post.summary,
 			datePublished: data.post.date,
-			dateModified: data.post.updated ?? data.post.date,
+			dateModified: data.post.modified ?? data.post.date,
 			inLanguage: 'fr-FR',
 			image: data.post.cover ? (data.post.cover.startsWith('http') ? data.post.cover : `${site.url}${data.post.cover}`) : site.ogImage,
 			keywords: data.post.tags?.join(', '),
@@ -74,7 +74,7 @@
 			<div class="mb-6 flex flex-wrap gap-3 items-center">
 				<div class="meta-pill flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full">
 					<Calendar class="w-3.5 h-3.5" />
-					{formatDate(data.post.date)}
+					{formatDate(data.post.date)}{#if data.post.updated}&nbsp;· mis à jour le {formatDate(data.post.updated)}{/if}
 				</div>
 				<div class="meta-pill flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full">
 					<Clock class="w-3.5 h-3.5" />

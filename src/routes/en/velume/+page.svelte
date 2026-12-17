@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { velumeEn as faq } from '$lib/data/faq';
 	import Seo from '$lib/components/Seo.svelte';
 	import VideoDemo from '$lib/components/VideoDemo.svelte';
 	import { site } from '$lib/data/site';
@@ -57,14 +58,6 @@
 		{ icon: Lock, title: 'Your data belongs to you', text: 'Full CSV or JSON export at any time, with built-in backup and restore.' }
 	];
 
-	const faq = [
-		{ q: 'What is Vélume?', a: 'Vélume is all-in-one business management software (an ERP) designed by Norbert Digital Service for cafés, restaurants, studios and shops. It brings together 30+ apps: point of sale, multi-payment till, invoicing, inventory, bookings, scheduling, CRM, WhatsApp and an AI assistant.' },
-		{ q: 'Which payment methods does Vélume support?', a: 'All common payment methods: cash, card, bank transfer, mobile money and local e-wallets. Every payment is recorded by method, in your currency, and the till closing calculates discrepancies automatically.' },
-		{ q: 'Which devices does Vélume run on?', a: 'In the browser, on phone, tablet, computer or touch till. The layout adapts to each workstation, with no complicated installation.' },
-		{ q: 'Which businesses is it for?', a: 'Cafés, restaurants, photo and video studios, shops, salons and service SMEs all over the world: Europe, Africa, North America, the Middle East. Modules are switched on to match your business.' },
-		{ q: 'Does Vélume work in my country?', a: 'Yes. Vélume runs in the browser anywhere in the world. The interface is in English and French, amounts show in your currency and payment methods are configured for your market.' },
-		{ q: 'How do I get Vélume for my business?', a: 'Request a demo with the form below or on WhatsApp. We show you the software on your own business, then set it up with your branding.' }
-	];
 
 	const sectorOptions = [...sectors.map((s) => s.title), 'Other business'];
 
@@ -169,7 +162,7 @@
 	</div>
 </section>
 
-<VideoDemo src="/videos/velume-presentation.mp4" poster="/videos/velume-presentation.jpg" kicker="Video" title="Vélume in 1 minute: features and benefits" text="Checkout, payments, invoices, stock, scheduling, AI assistant, industries… (Video in French.)" />
+<VideoDemo src="/videos/nds/velume-presentation.mp4" poster="/images/nds/velume-video.webp" kicker="Video" title="Vélume in 1 minute: features and benefits" text="Checkout, payments, invoices, stock, scheduling, AI assistant, industries… (Video in French.)" />
 
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">
@@ -327,7 +320,7 @@
 	</div>
 </section>
 
-<VideoDemo vertical src="/videos/presentation-velume.mp4" poster="/videos/presentation-velume.jpg" kicker="Video" title="Vélume in 35 seconds" text="Play it with sound: checkout, stock and bookings in a single app. (Video in French.)" cta={{ href: '#demo', label: 'Book a demo' }} />
+<VideoDemo vertical src="/videos/nds/presentation-velume.mp4" poster="/videos/nds/presentation-velume.webp" kicker="Video" title="Vélume in 35 seconds" text="Play it with sound: checkout, stock and bookings in a single app. (Video in French.)" cta={{ href: '#demo', label: 'Book a demo' }} />
 
 <!-- ───────────── Démo ───────────── -->
 <section id="demo" class="demo">

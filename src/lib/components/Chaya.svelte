@@ -5,28 +5,32 @@
 	import { X, Send, Sparkles, MessageCircle, RotateCcw } from 'lucide-svelte';
 	import { servicePages } from '$lib/data/services';
 	import { track } from '$utils/track';
+	import { page } from '$app/state';
+	import { isEn } from '$lib/i18n';
+	import { answer, type Base } from '$lib/chaya/moteur';
 
-	type Msg = { role: 'user' | 'assistant'; content: string };
+	type Msg = { role: 'user' | 'assistant'; content: string; chips?: string[] };
 
 	const WHATSAPP = 'https://wa.me/33659173774';
 	const STORE = 'chaya-conversation';
-	const greeting: Msg = {
+	const en = $derived(isEn(page.url.pathname));
+	const t = (fr: string, enText: string) => (en ? enText : fr);
+	const greet = (): Msg => ({
 		role: 'assistant',
-		content:
-			"Bonjour, je suis **Chaya**, l'assistante de Norbert Digital Service. Parlez-moi de votre projet : site web, application, IA, automatisation… Je vous oriente en quelques secondes."
-	};
-	const suggestions = [
-		'Je veux créer un site web',
-		'Automatiser mes tâches répétitives',
-		'Intégrer l’IA dans mon entreprise',
-		'Combien coûte un projet ?'
-	];
+		content: t(
+			"Bonjour, je suis **Chaya**. Je réponds **24h/24** à vos questions sur nos services, nos prix et nos délais. Que souhaitez-vous faire ?",
+			'Hello, I am **Chaya**. I answer your questions about our services, prices and lead times **24/7**. What would you like to do?'
+		),
+		chips: en
+			? ['I want a website', 'What services do you offer?', 'How much does a project cost?', 'I want more clients', 'Talk to Norbert']
+			: ['Je veux créer un site web', 'Quels sont vos services ?', 'Combien coûte un projet ?', 'Je veux plus de clients', 'Parler à Norbert']
+	});
 
 	let open = $state(false);
 	let teaser = $state(false);
 	/* Texte de la bulle d'invitation, adapté à la page visitée */
 	let teaserHtml = $state('Une question sur votre projet ? Je suis <strong>Chaya</strong>, je vous réponds tout de suite.');
-	let messages = $state<Msg[]>([greeting]);
+	let messages = $state<Msg[]>([greet()]);
 	let input = $state('');
 	let loading = $state(false);
 	let list = $state<HTMLElement>();
@@ -60,7 +64,7 @@
 		} else if (path === '/estimation' || path === '/contact') {
 			delay = 0;
 		}
-		const t = delay ? setTimeout(() => {
+		const timer = delay ? setTimeout(() => {
 			// sur téléphone, pas de bulle : elle masquerait le contenu
 			if (!open && !shown && window.innerWidth >= 640) teaser = true;
 		}, delay) : 0;
@@ -68,7 +72,7 @@
 		window.addEventListener('chaya:ouvrir', onAsk);
 		const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open) toggle(); };
 		window.addEventListener('keydown', onKey);
-		return () => { clearTimeout(t); window.removeEventListener('keydown', onKey); };
+		return () => { clearTimeout(timer); window.removeEventListener('chaya:ouvrir', onAsk); window.removeEventListener('keydown', onKey); };
 	});
 
 	function save() {
@@ -77,7 +81,7 @@
 
 	async function toggle() {
 		open = !open;
-		if (open) track('chaya_open');
+		if (open) { track('chaya_open'); loadBase(); }
 		teaser = false;
 		try { sessionStorage.setItem('chaya-teaser', '1'); } catch {}
 		if (open) {
@@ -97,11 +101,11 @@
 	let leadSent = false;
 
 	/* Transmet la demande à l'équipe via le formulaire « contact » de Netlify (mêmes champs que /contact) */
-	async function sendLead(raw: string) {
-		if (leadSent) return;
+	async function sendLead(raw: string): Promise<boolean> {
+		if (leadSent) return true;
 		try {
 			const lead = JSON.parse(raw);
-			if (!lead.email && !lead.telephone) return;
+			if (!lead.email && !lead.telephone) return false;
 			leadSent = true;
 			try { sessionStorage.setItem('chaya-lead', '1'); } catch {}
 			const params = new URLSearchParams({
@@ -113,14 +117,78 @@
 				budget: '',
 				besoin: `[Demande reçue via Chaya] ${lead.besoin || ''}`
 			});
-			await fetch('/__forms.html', {
+			const res = await fetch('/__forms.html', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
 				body: params.toString()
 			});
+			if (!res.ok) throw new Error('form');
 			track('generate_lead', { lead_source: 'chaya', service: lead.service || undefined });
+			return true;
 		} catch {
 			leadSent = false;
+			return false;
+		}
+	}
+
+	/* Connaissances du site (services, prix, questions fréquentes) : fichier statique, toujours disponible */
+	let base: Promise<Base> | null = null;
+	const loadBase = () => (base ??= fetch('/chaya.json').then((r) => { if (!r.ok) throw new Error('base'); return r.json(); }).catch((e) => { base = null; throw e; }));
+	let service: string | undefined;
+	let aiDown = false;
+
+	/* Réponse immédiate à partir du contenu du site, sans service extérieur */
+	async function siteAnswer(content: string) {
+		const a = answer(content, await loadBase(), en ? 'en' : 'fr', service);
+		service = a.service;
+		if (a.lead) {
+			leadSent = false; // nouvelles coordonnées : on les transmet aussi
+			const said = messages.filter((m) => m.role === 'user').map((m) => m.content).join(' / ').slice(0, 1200);
+			const svc = servicePages.find((sp) => SERVICE_PAGE[service ?? ''] === sp.page.slug)?.title;
+			const ok = await sendLead(JSON.stringify({ ...a.lead, service: svc ?? (service === 'vendia' ? 'Démo Vendia (agent WhatsApp)' : 'Autre'), besoin: said }));
+			if (!ok) a.text = t(`Je n’ai pas réussi à transmettre vos coordonnées. Le plus sûr est d’écrire directement à Norbert sur WhatsApp : ${WHATSAPP}`, `I could not send your details. The safest way is to message Norbert on WhatsApp: ${WHATSAPP}`);
+		}
+		messages = [...messages, { role: 'assistant', content: a.text, chips: a.chips }];
+	}
+	const SERVICE_PAGE: Record<string, string> = { site: 'creation-site-web', app: 'application-mobile', design: 'design-ui-ux', api: 'backend-api', seo: 'marketing-digital-seo', leads: 'generation-de-leads', ia: 'intelligence-artificielle', auto: 'automatisation-n8n', data: 'data-engineering', formation: 'formation' };
+
+	/* Réponse rédigée par l'IA, si elle est disponible. Renvoie faux sinon : Chaya répond alors avec le contenu du site. */
+	async function aiAnswer(history: Msg[], content: string) {
+		const stop = new AbortController();
+		const timer = setTimeout(() => stop.abort(), 9000);
+		const before = messages;
+		try {
+			const res = await fetch('/api/chaya', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ messages: [...history.map(({ role, content }) => ({ role, content })), { role: 'user', content }] }),
+				signal: stop.signal
+			});
+			if (!res.ok || !res.body) return false;
+			const reader = res.body.getReader();
+			const decoder = new TextDecoder();
+			let full = '';
+			const idx = messages.length;
+			while (true) {
+				const { value, done } = await reader.read();
+				if (done) break;
+				clearTimeout(timer);
+				full += decoder.decode(value, { stream: true });
+				if (!visible(full)) continue;
+				if (messages.length === idx) messages = [...messages, { role: 'assistant', content: '' }];
+				messages[idx] = { role: 'assistant', content: visible(full) };
+				loading = false;
+				scrollDown();
+			}
+			if (!visible(full)) return false;
+			const lead = full.match(LEAD);
+			if (lead) sendLead(lead[1]);
+			return true;
+		} catch {
+			messages = before;
+			return false;
+		} finally {
+			clearTimeout(timer);
 		}
 	}
 
@@ -128,51 +196,21 @@
 		const content = text.trim();
 		if (!content || loading) return;
 		input = '';
-		const history = messages.filter((m) => m.content !== greeting.content);
+		const history = messages.slice(1);
 		messages = [...messages, { role: 'user', content }];
 		loading = true;
 		save();
 		await tick();
 		scrollDown();
-
-		const fallback = (why: 'limit' | 'error' | 'network') =>
-			why === 'limit'
-				? 'Vous avez envoyé beaucoup de messages. Pour aller plus vite, écrivez-nous directement sur WhatsApp : ' + WHATSAPP
-				: why === 'network'
-					? `La connexion a échoué. Réessayez dans un instant, ou contactez-nous sur WhatsApp : ${WHATSAPP}`
-					: `Je ne peux pas répondre pour le moment. L'équipe vous répond sous 24h via le formulaire https://norbertdigitalservice.fr/contact ou tout de suite sur WhatsApp : ${WHATSAPP}`;
-
 		try {
-			const res = await fetch('/api/chaya', {
-				method: 'POST',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({ messages: [...history, { role: 'user', content }] })
-			});
-			if (!res.ok || !res.body) {
-				messages = [...messages, { role: 'assistant', content: fallback(res.status === 429 ? 'limit' : 'error') }];
-			} else {
-				// Réponse affichée au fur et à mesure
-				const reader = res.body.getReader();
-				const decoder = new TextDecoder();
-				let full = '';
-				messages = [...messages, { role: 'assistant', content: '' }];
-				const idx = messages.length - 1;
-				while (true) {
-					const { value, done } = await reader.read();
-					if (done) break;
-					full += decoder.decode(value, { stream: true });
-					messages[idx] = { role: 'assistant', content: visible(full) };
-					if (loading && messages[idx].content) loading = false; // le texte arrive : on retire « Chaya écrit »
-					scrollDown();
-				}
-				const lead = full.match(LEAD);
-				if (lead) sendLead(lead[1]);
-				messages[idx] = { role: 'assistant', content: visible(full) || "Je n'ai pas bien compris, pouvez-vous reformuler ?" };
+			if (aiDown || !(await aiAnswer(history, content))) {
+				aiDown = true;
+				loading = true;
+				await siteAnswer(content);
 			}
 		} catch {
-			messages = [...messages, { role: 'assistant', content: fallback('network') }];
+			messages = [...messages, { role: 'assistant', content: t(`La connexion internet semble coupée. Réessayez dans un instant, ou écrivez-nous sur WhatsApp : ${WHATSAPP}`, `The connection seems to be down. Try again in a moment, or message us on WhatsApp: ${WHATSAPP}`) }];
 		}
-
 		loading = false;
 		save();
 		await tick();
@@ -187,7 +225,8 @@
 	}
 
 	function reset() {
-		messages = [greeting];
+		messages = [greet()];
+		service = undefined;
 		leadSent = false;
 		save();
 	}
@@ -195,15 +234,19 @@
 	/* Nom lisible d'une page du site pour les liens dans les réponses */
 	function pageLabel(path: string) {
 		const clean = path.split(/[?#]/)[0].replace(/\/$/, '') || '/';
-		const service = servicePages.find((sp) => clean === `/services/${sp.page.slug}`);
-		if (service) return service.title;
+		const found = servicePages.find((sp) => clean === `/services/${sp.page.slug}`);
+		if (found) return found.title;
+		if (clean.startsWith('/en')) return 'See the page';
 		const named: Record<string, string> = {
 			'/': 'Accueil',
 			'/services': 'Nos services',
 			'/contact': 'Formulaire de contact',
 			'/projects': 'Nos réalisations',
 			'/blog': 'Le blog',
-			'/about': 'À propos'
+			'/about': 'À propos',
+			'/estimation': 'Estimer mon budget',
+			'/vendia': 'Découvrir Vendia',
+			'/velume': 'Découvrir Vélume'
 		};
 		if (named[clean]) return named[clean];
 		if (clean.startsWith('/blog/')) return 'Lire l’article';
@@ -251,7 +294,7 @@
 				<span class="avatar"><Sparkles class="w-4 h-4" /></span>
 				<div class="who">
 					<strong>Chaya</strong>
-					<span><i class="online"></i>Assistante de Norbert Digital Service</span>
+					<span><i class="online"></i>{t('En ligne 24h/24', 'Online 24/7')}</span>
 				</div>
 				{#if messages.length > 1}
 					<button class="reset" onclick={reset} type="button" aria-label="Nouvelle discussion" title="Nouvelle discussion"><RotateCcw class="w-4 h-4" /></button>
@@ -274,9 +317,9 @@
 						<div class="bubble typing" aria-label="Chaya écrit"><span></span><span></span><span></span></div>
 					</div>
 				{/if}
-				{#if messages.length === 1 && !loading}
-					<div class="chips">
-						{#each suggestions as s}
+				{#if !loading && messages[messages.length - 1]?.chips?.length}
+					<div class="chips" in:fade={{ duration: 200 }}>
+						{#each messages[messages.length - 1].chips ?? [] as s}
 							<button type="button" onclick={() => send(s)}>{s}</button>
 						{/each}
 					</div>
@@ -290,12 +333,12 @@
 					onkeydown={onKeydown}
 					rows="1"
 					maxlength="1500"
-					placeholder="Écrivez votre message…"
+					placeholder={t('Posez votre question…', 'Ask your question…')}
 					aria-label="Votre message"
 				></textarea>
 				<button type="submit" disabled={!input.trim() || loading} aria-label="Envoyer"><Send class="w-4 h-4" /></button>
 			</form>
-			<p class="foot">Vous préférez un humain ? <a href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a> ou <a href="/contact">formulaire</a></p>
+			<p class="foot">{t('Vous préférez un humain ?', 'Prefer a human?')} <a href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a> {t('ou', 'or')} <a href={en ? '/en/contact' : '/contact'}>{t('formulaire', 'form')}</a></p>
 		</div>
 	{/if}
 
@@ -424,7 +467,7 @@
 		max-width: 85%;
 		padding: 0.65rem 0.9rem;
 		border-radius: var(--r);
-		font-size: 0.88rem;
+		font-size: 0.94rem;
 		line-height: 1.5;
 		word-wrap: break-word;
 	}
@@ -442,8 +485,9 @@
 
 	.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
 	.chips button {
-		font-size: 0.8rem;
-		padding: 0.45rem 0.8rem;
+		font-size: 0.9rem;
+		font-weight: 600;
+		padding: 0.6rem 0.95rem;
 		border-radius: var(--r);
 		background: rgb(var(--bg));
 		border: 1px solid rgb(var(--accent) / 0.5);
@@ -469,7 +513,7 @@
 		border: 1px solid rgb(var(--line) / 0.12);
 		background: rgb(var(--mist));
 		color: rgb(var(--ink));
-		font-size: 0.9rem;
+		font-size: 16px; /* en dessous, l'iPhone zoome */
 		line-height: 1.4;
 		field-sizing: content;
 	}

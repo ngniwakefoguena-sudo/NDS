@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { agenceFr as faqs } from '$lib/data/faq';
 	import PageHead from '$lib/components/PageHead.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
@@ -32,16 +33,6 @@
 		'Partout dans le monde, à distance',
 	];
 
-	const faqs = [
-		{ q: 'Qu’est-ce qu’une agence web ?', a: 'Une agence web conçoit et développe la présence en ligne d’une entreprise : création de site internet, application mobile, référencement sur Google, marketing digital et, de plus en plus, intégration de l’intelligence artificielle. Norbert Digital Service réunit tous ces métiers dans une même agence digitale.' },
-		{ q: 'Agence web pas chère : est-ce possible sans sacrifier la qualité ?', a: 'Oui. Nous proposons une création de site internet pas chère pour les indépendants et les petites entreprises, avec un site professionnel, rapide et bien référencé. Le prix est fixé à l’avance dans un devis gratuit.' },
-		{ q: 'Agence web ou développeur web freelance ?', a: 'Un développeur web freelance coûte souvent moins cher mais travaille seul sur la technique. Norbert Digital Service offre la proximité et les tarifs d’un freelance avec les compétences d’une agence digitale : site internet, SEO, marketing digital, publicité et IA.' },
-		{ q: 'Combien coûte la création d’un site internet avec une agence web ?', a: 'Le prix dépend du type de site (vitrine, e-commerce, sur mesure), du nombre de pages et des fonctionnalités. Après un premier échange gratuit, vous recevez un devis détaillé sous 24h, sans surprise.' },
-		{ q: 'Pouvez-vous créer mon site si je ne suis pas en France ?', a: 'Oui. Nous travaillons entièrement à distance, par visio, WhatsApp et e-mail. Nous accompagnons des entreprises en France, en Afrique francophone, en Belgique, en Suisse, au Canada et ailleurs.' },
-		{ q: 'Combien de temps faut-il pour créer un site web ?', a: 'Comptez en général 2 à 4 semaines pour un site vitrine et plus pour un site e-commerce ou une application, selon le contenu et les fonctionnalités. Le planning est fixé ensemble dès le départ.' },
-		{ q: 'Mon site sera-t-il bien référencé sur Google ?', a: 'Chaque site est livré avec les bases du référencement naturel : pages rapides, balises optimisées, plan du site, données structurées et inscription à la Search Console. Nous proposons aussi un accompagnement SEO pour gagner des positions dans la durée.' },
-		{ q: 'Quelle différence entre une agence web, une agence digitale et une agence de communication ?', a: 'Une agence web est centrée sur la création de sites et d’applications. Une agence digitale couvre en plus le marketing en ligne, les réseaux sociaux et la publicité. Une agence de communication travaille surtout l’image et les messages. Norbert Digital Service est une agence web et digitale : nous créons vos outils et nous les rendons visibles.' },
-	];
 
 	const jsonLd = [
 		{

@@ -6,8 +6,8 @@
 </script>
 
 <img
-	src="/images/v/{name}-900.webp"
-	srcset={v.sizes.map((w) => `/images/v/${name}-${w}.webp ${w}w`).join(', ')}
+	src="/images/nds/{name}-900.webp"
+	srcset={v.sizes.map((w) => `/images/nds/${name}-${w}.webp ${w}w`).join(', ')}
 	{sizes} {alt} width={v.w} height={v.h}
 	loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'auto' : 'async'} fetchpriority={eager ? 'high' : 'auto'}
 />

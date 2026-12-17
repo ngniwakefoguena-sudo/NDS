@@ -220,6 +220,23 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Cross-Origin-Opener-Policy = "same-origin-allow-popups"
 
+# Images, vidéos et polices gardées en mémoire par le téléphone : le site s'ouvre plus vite à la visite suivante.
+# Pour changer un de ces fichiers, lui donner un nouveau nom.
+[[headers]]
+  for = "/images/nds/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/videos/nds/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Les adresses techniques Netlify renvoient vers le vrai domaine (évite le contenu dupliqué dans Google,
 # maintenant que les pages sont statiques et ne passent plus par le serveur qui ajoutait « noindex »).
 [[redirects]]

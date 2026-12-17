@@ -94,13 +94,13 @@
 </section>
 
 {#if p.slug === 'automatisation-n8n'}
-	<VideoDemo vertical src="/videos/presentation-auto.mp4" poster="/videos/presentation-auto.jpg" kicker="En vidéo" title="L'automatisation en 40 secondes" text="Lancez la vidéo avec le son : voyez comment vos tâches répétitives se font toutes seules." cta={{ href: quoteHref, label: 'Demander un devis' }} />
+	<VideoDemo vertical src="/videos/nds/presentation-auto.mp4" poster="/videos/nds/presentation-auto.webp" kicker="En vidéo" title="L'automatisation en 40 secondes" text="Lancez la vidéo avec le son : voyez comment vos tâches répétitives se font toutes seules." cta={{ href: quoteHref, label: 'Demander un devis' }} />
 {/if}
 {#if p.slug === 'marketing-digital-seo'}
-	<VideoDemo vertical src="/videos/presentation-google.mp4" poster="/videos/presentation-google.jpg" kicker="En vidéo" title="Être trouvé sur Google" text="Lancez la vidéo avec le son : comment une fiche Google bien optimisée vous amène des clients." cta={{ href: quoteHref, label: 'Demander un devis' }} />
+	<VideoDemo vertical src="/videos/nds/presentation-google.mp4" poster="/videos/nds/presentation-google.webp" kicker="En vidéo" title="Être trouvé sur Google" text="Lancez la vidéo avec le son : comment une fiche Google bien optimisée vous amène des clients." cta={{ href: quoteHref, label: 'Demander un devis' }} />
 {/if}
 {#if p.slug === 'creation-site-web'}
-	<VideoDemo src="/videos/creation-site-web.mp4" poster="/videos/creation-site-web.jpg" kicker="En vidéo" title="Un site pensé pour attirer des clients" text="Nos réalisations sur ordinateur et sur mobile, et ce que comprend chaque site." />
+	<VideoDemo vertical src="/videos/nds/presentation-site.mp4" poster="/videos/nds/presentation-site.webp" kicker="En vidéo" title="Un site pensé pour attirer des clients" text="Lancez la vidéo avec le son : 3 signes que votre site vous fait perdre des clients." />
 {/if}
 
 <section class="sec" aria-labelledby="includes-title">

@@ -87,13 +87,13 @@
 </section>
 
 {#if service.page.frSlug === 'automatisation-n8n'}
-	<VideoDemo vertical src="/videos/presentation-auto.mp4" poster="/videos/presentation-auto.jpg" kicker="Video" title="Automation in 40 seconds" text="Play it with sound: see how your repetitive tasks run on their own. (Video in French.)" cta={{ href: quoteHref, label: 'Get a free quote' }} />
+	<VideoDemo vertical src="/videos/nds/presentation-auto.mp4" poster="/videos/nds/presentation-auto.webp" kicker="Video" title="Automation in 40 seconds" text="Play it with sound: see how your repetitive tasks run on their own. (Video in French.)" cta={{ href: quoteHref, label: 'Get a free quote' }} />
 {/if}
 {#if service.page.frSlug === 'marketing-digital-seo'}
-	<VideoDemo vertical src="/videos/presentation-google.mp4" poster="/videos/presentation-google.jpg" kicker="Video" title="Get found on Google" text="Play it with sound: how a well-optimised Google profile brings you customers. (Video in French.)" cta={{ href: quoteHref, label: 'Get a free quote' }} />
+	<VideoDemo vertical src="/videos/nds/presentation-google.mp4" poster="/videos/nds/presentation-google.webp" kicker="Video" title="Get found on Google" text="Play it with sound: how a well-optimised Google profile brings you customers. (Video in French.)" cta={{ href: quoteHref, label: 'Get a free quote' }} />
 {/if}
 {#if service.page.frSlug === 'creation-site-web'}
-	<VideoDemo src="/videos/creation-site-web.mp4" poster="/videos/creation-site-web.jpg" kicker="Video" title="A website built to win customers" text="Our work on desktop and mobile, and what every website includes. (Video in French.)" />
+	<VideoDemo vertical src="/videos/nds/presentation-site.mp4" poster="/videos/nds/presentation-site.webp" kicker="Video" title="A website built to win customers" text="Play it with sound: 3 signs your website is losing you customers. (Video in French.)" />
 {/if}
 
 <section class="sec" aria-labelledby="includes-title">

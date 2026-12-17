@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { vendiaFr as faq } from '$lib/data/faq';
 	import VideoDemo from '$lib/components/VideoDemo.svelte';
 	import Scene3D from '$lib/components/Scene3D.svelte';
 	import Seo from '$lib/components/Seo.svelte';
@@ -56,14 +57,6 @@
 		{ icon: Lock, title: 'Données protégées', text: 'Aucune donnée bancaire stockée : chaque paiement passe par une passerelle sécurisée.' }
 	];
 
-	const faq = [
-		{ q: 'Qu’est-ce que Vendia ?', a: 'Vendia est un chatbot WhatsApp intelligent, un véritable agent commercial automatisé. Il répond à vos clients sur WhatsApp Business, calcule des devis à partir de vos tarifs, envoie un lien de paiement et livre le contrat, la facture ou le reçu en PDF, 24h/24 et 7j/7.' },
-		{ q: 'Quelle différence avec un chatbot WhatsApp classique ?', a: 'Un chatbot classique se limite souvent à des réponses toutes faites. Vendia combine l’intelligence artificielle pour comprendre les demandes avec vos barèmes officiels pour les prix : il vend de bout en bout, du premier message jusqu’au paiement et au document officiel, sans jamais inventer un montant.' },
-		{ q: 'Quels moyens de paiement sont acceptés ?', a: 'Mobile Money (MTN Mobile Money, Orange Money) et carte bancaire (Visa, Mastercard). Le même lien de paiement sécurisé fonctionne aussi pour vos clients de la diaspora, depuis l’étranger.' },
-		{ q: 'Dans quels pays Vendia est-il disponible ?', a: 'Vendia s’adresse aux entreprises en France et en Afrique francophone, notamment au Cameroun, en Côte d’Ivoire, au Sénégal ou au Gabon. Il fonctionne aussi pour vos clients de la diaspora, et l’assistant détecte la langue de chaque client.' },
-		{ q: 'Pour quels secteurs d’activité ?', a: 'Assurance et courtage, banque et microfinance, cliniques et cabinets médicaux, écoles et centres de formation, immobilier, transport et agences de voyage, e-commerce et boutiques, restaurants, artisans et prestataires de services. Le moteur est le même, personnalisé à votre métier.' },
-		{ q: 'Combien de temps pour mettre en place Vendia ?', a: 'Quelques jours suffisent pour personnaliser l’assistant à votre marque, vos offres et vos tarifs. Nous commençons par un pilote sans engagement sur votre activité réelle.' }
-	];
 
 	const sectorOptions = [...sectors.map((s) => s.title), 'Autre secteur'];
 
@@ -160,7 +153,7 @@
 	</div>
 </section>
 
-<VideoDemo src="/videos/vendia-presentation.mp4" poster="/videos/vendia-presentation.jpg" kicker="En vidéo" title="Vendia en 1 minute : fonctionnalités et avantages" text="Accueil, devis exact, paiement, contrat en PDF, tableau de bord, secteurs… Activez le son pour la musique." />
+<VideoDemo src="/videos/nds/vendia-presentation.mp4" poster="/images/nds/vendia-video.webp" kicker="En vidéo" title="Vendia en 1 minute : fonctionnalités et avantages" text="Accueil, devis exact, paiement, contrat en PDF, tableau de bord, secteurs…" />
 
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">

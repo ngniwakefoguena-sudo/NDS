@@ -47,7 +47,7 @@ export async function POST({ request, getClientAddress }) {
 		first = await gen.next();
 	} catch (e) {
 		console.error('Chaya error', e instanceof Error ? e.message : e);
-		return json({ error: 'upstream' }, { status: 502 });
+		return json({ error: 'upstream', reason: e instanceof Error && /^[a-z]+_\d*$/.test(e.message) ? e.message : undefined }, { status: 502 });
 	}
 
 	const encoder = new TextEncoder();

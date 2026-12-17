@@ -1,12 +1,15 @@
 <script lang="ts">
 	import Hero from './Hero.svelte';
 	import Pic from './Pic.svelte';
+	import AuditBar from './AuditBar.svelte';
+	import Offers from './Offers.svelte';
+	import Method from './Method.svelte';
 	import ServiceFinder from './ServiceFinder.svelte';
 	import PartnerCube from './PartnerCube.svelte';
 	import VideoShorts from './VideoShorts.svelte';
 	import FollowUs from './FollowUs.svelte';
 	import { reveal, tilt } from '$lib/actions/motion';
-	import { playInView, lazyPoster } from '$lib/actions/playInView';
+	import VideoPlayer from './VideoPlayer.svelte';
 	import { home } from '$lib/data/home';
 
 	/* Page d'accueil, commune au français et à l'anglais (textes : src/lib/data/home.ts) */
@@ -26,6 +29,8 @@
 
 <Hero {...t.hero} />
 
+<AuditBar {lang} />
+
 <ServiceFinder {lang} />
 
 <PartnerCube title={t.partners.title} text={t.partners.text} />
@@ -34,7 +39,7 @@
 	<section class="prod" class:ink={i === 0} aria-labelledby="{p.name}-title">
 		<div class="in duo" class:flip={i === 1}>
 			<div class="screen">
-					<video src={p.video} use:lazyPoster={p.poster} use:playInView muted loop playsinline controls preload="none" aria-label={p.videoLabel}></video>
+					<VideoPlayer src={p.video} poster={p.poster} label={p.videoLabel} en={lang === 'en'} />
 			</div>
 			<div use:reveal>
 				<h2 id="{p.name}-title">{p.title}</h2>
@@ -48,6 +53,8 @@
 		</div>
 	</section>
 {/each}
+
+<Offers {lang} />
 
 <VideoShorts title={t.videos.title} text={t.videos.text} items={t.videos.items} />
 
@@ -72,6 +79,8 @@
 		</div>
 	</section>
 {/if}
+
+<Method {lang} />
 
 {#if posts.length}
 	<section class="guides" aria-labelledby="guides-title">
@@ -119,8 +128,7 @@
 	.prod ul { list-style: none; margin: 1.5rem 0 0; padding: 0; font-weight: 600; }
 	.prod li { padding: 0.8rem 0; border-top: 1px solid rgb(var(--ink) / 0.2); }
 	.prod li:last-child { border-bottom: 1px solid rgb(var(--ink) / 0.2); }
-	.screen { border-radius: 28px; overflow: hidden; }
-	video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0c110d; }
+	.screen { aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; }
 
 	header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2.2rem; }
 	.more { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }

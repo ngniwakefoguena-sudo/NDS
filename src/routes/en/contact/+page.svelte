@@ -13,6 +13,10 @@
 		const el = document.querySelector('select[name=service]') as HTMLSelectElement | null;
 		if (pr && el) el.value = pr.en;
 		const sv = new URLSearchParams(location.search).get('service');
+		// Adresse du site saisie dans la demande d'audit gratuit
+		const audit = new URLSearchParams(location.search).get('site');
+		const need = document.querySelector<HTMLTextAreaElement>('[name="besoin"]');
+		if (audit && need && !need.value) need.value = 'Website to audit: ' + audit.slice(0, 200);
 		if (!pr && sv && el && [...el.options].some((o) => o.value === sv)) el.value = sv;
 	});
 	import { Send, Mail, Clock, CircleCheck, MessageCircle, Globe } from 'lucide-svelte';

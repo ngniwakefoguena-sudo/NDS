@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { velumeFr as faq } from '$lib/data/faq';
 	import Scene3D from '$lib/components/Scene3D.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import VideoDemo from '$lib/components/VideoDemo.svelte';
@@ -58,14 +59,6 @@
 		{ icon: Lock, title: 'Vos données vous appartiennent', text: 'Export complet en CSV ou JSON à tout moment, sauvegarde et restauration intégrées.' }
 	];
 
-	const faq = [
-		{ q: 'Qu’est-ce que Vélume ?', a: 'Vélume est un logiciel de gestion tout-en-un (de type ERP) conçu par Norbert Digital Service pour les cafés, restaurants, studios et commerces. Il réunit plus de 30 applications : point de vente, caisse multi-paiements, facturation, inventaire, réservations, planning, CRM, WhatsApp et un assistant IA.' },
-		{ q: 'Quels moyens de paiement Vélume gère-t-il ?', a: 'Tous les moyens de paiement courants : espèces, carte bancaire, virement, Mobile Money et portefeuilles électroniques locaux. Chaque encaissement est enregistré par moyen de paiement, dans votre devise, et la clôture de caisse calcule automatiquement les écarts.' },
-		{ q: 'Sur quels appareils fonctionne Vélume ?', a: 'Dans le navigateur, sur téléphone, tablette, ordinateur ou caisse tactile. L’affichage s’adapte au poste de travail, sans installation compliquée.' },
-		{ q: 'Pour quels types d’entreprises ?', a: 'Cafés, restaurants, studios photo et vidéo, boutiques, salons et PME de services, partout dans le monde : Europe, Afrique, Amérique du Nord, Moyen-Orient. Les modules s’activent selon votre activité.' },
-		{ q: 'Vélume fonctionne-t-il dans mon pays ?', a: 'Oui. Vélume s’utilise dans le navigateur, partout dans le monde. L’interface est en français et en anglais, les montants s’affichent dans votre devise et les moyens de paiement se configurent selon votre marché.' },
-		{ q: 'Comment obtenir Vélume pour mon entreprise ?', a: 'Demandez une démonstration avec le formulaire ci-dessous ou sur WhatsApp. Nous vous présentons l’outil sur votre activité, puis nous le configurons à votre marque.' }
-	];
 
 	const sectorOptions = [...sectors.map((s) => s.title), 'Autre activité'];
 
@@ -164,7 +157,7 @@
 	</div>
 </section>
 
-<VideoDemo src="/videos/velume-presentation.mp4" poster="/videos/velume-presentation.jpg" kicker="En vidéo" title="Vélume en 1 minute : fonctionnalités et avantages" text="Caisse, paiements, factures, stock, planning, assistant IA, secteurs… Activez le son pour la musique." />
+<VideoDemo src="/videos/nds/velume-presentation.mp4" poster="/images/nds/velume-video.webp" kicker="En vidéo" title="Vélume en 1 minute : fonctionnalités et avantages" text="Caisse, paiements, factures, stock, planning, assistant IA, secteurs…" />
 
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">
@@ -322,7 +315,7 @@
 	</div>
 </section>
 
-<VideoDemo vertical src="/videos/presentation-velume.mp4" poster="/videos/presentation-velume.jpg" kicker="En vidéo" title="Vélume en 35 secondes" text="Lancez la vidéo avec le son : caisse, stock et réservations réunis dans une seule application." cta={{ href: '#demo', label: 'Demander une démo' }} />
+<VideoDemo vertical src="/videos/nds/presentation-velume.mp4" poster="/videos/nds/presentation-velume.webp" kicker="En vidéo" title="Vélume en 35 secondes" text="Lancez la vidéo avec le son : caisse, stock et réservations réunis dans une seule application." cta={{ href: '#demo', label: 'Demander une démo' }} />
 
 <!-- ───────────── Démo ───────────── -->
 <section id="demo" class="demo">

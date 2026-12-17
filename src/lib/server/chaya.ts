@@ -2,7 +2,7 @@
  * Chaya : l'assistante du site Norbert Digital Service.
  * Ce fichier construit tout ce qu'elle sait sur l'entreprise et appelle le fournisseur d'IA
  * configuré dans les variables d'environnement Netlify :
- *   GEMINI_API_KEY    → Google Gemini    (modèle : CHAYA_MODEL, défaut gemini-2.5-flash)
+ *   GEMINI_API_KEY    → Google Gemini    (modèle : CHAYA_MODEL, défaut gemini-3.5-flash-lite)
  *   OPENAI_API_KEY    → OpenAI           (modèle : CHAYA_MODEL, défaut gpt-4o-mini ; OPENAI_BASE_URL optionnel)
  *   ANTHROPIC_API_KEY → Anthropic Claude (modèle : CHAYA_MODEL, défaut claude-haiku-5-5)
  * Si plusieurs clés existent, CHAYA_PROVIDER (gemini | openai | anthropic) choisit.
@@ -157,8 +157,11 @@ export async function* streamChaya(messages: ChatMessage[]): AsyncGenerator<stri
 	const system = systemPrompt();
 
 	if (p === 'gemini') {
-		const model = env.CHAYA_MODEL || 'gemini-2.5-flash';
-		const res = await fetch(
+		// Google retire régulièrement d'anciens modèles : si le premier n'existe plus, on essaie le suivant
+		const models = [env.CHAYA_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'].filter((m): m is string => !!m);
+		let res: Response | null = null;
+		for (const model of models) {
+		res = await fetch(
 			`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
 			{
 				method: 'POST',
@@ -166,11 +169,13 @@ export async function* streamChaya(messages: ChatMessage[]): AsyncGenerator<stri
 				body: JSON.stringify({
 					systemInstruction: { parts: [{ text: system }] },
 					contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-					generationConfig: { temperature: 0.4, maxOutputTokens: 900 }
+					generationConfig: { temperature: 0.4, maxOutputTokens: 2000 }
 				})
 			}
 		);
-		if (!res.ok || !res.body) throw new Error(`gemini_${res.status}`);
+		if (res.status !== 404) break;
+		}
+		if (!res?.ok || !res.body) throw new Error(`gemini_${res?.status}`);
 		for await (const ev of sse(res)) {
 			const text = (ev.candidates?.[0]?.content?.parts ?? []).map((x: { text?: string }) => x.text ?? '').join('');
 			if (text) yield text;

@@ -32,7 +32,7 @@ function fallback(canvas: HTMLCanvasElement, opt: { shape: string; tone?: string
 	st.backgroundRepeat = 'no-repeat';
 	const setShape = (name: string, tone = 'neon') => { st.backgroundImage = `url(/images/3d/${name}-${tone}.webp)`; };
 	const setSide = (v: number) => {
-		st.backgroundSize = v ? 'auto 84%' : 'contain';
+		st.backgroundSize = v ? '52% auto' : 'contain';
 		st.backgroundPosition = v > 0 ? '100% 50%' : v < 0 ? '0% 50%' : '50% 50%';
 	};
 	setShape(opt.shape, opt.tone);

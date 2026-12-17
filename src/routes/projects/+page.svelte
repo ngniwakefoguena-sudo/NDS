@@ -44,7 +44,7 @@
 	}}
 />
 
-<PageHead title="Nos réalisations web, mobile et IA" text="Des projets concrets, livrés pour de vraies entreprises, de la startup au grand compte." shape="site" />
+<PageHead title="Nos réalisations web, mobile et IA" text="Des projets concrets, livrés pour de vraies entreprises, de la startup au grand compte." image="site" />
 
 <div class="relative pt-14 pb-24">
 

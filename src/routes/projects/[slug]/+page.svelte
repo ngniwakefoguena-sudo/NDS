@@ -361,7 +361,7 @@
 		line-height: 1.2;
 		letter-spacing: -0.01em;
 		margin: 0 0 0.5rem;
-		font-family: 'Saira NDS', system-ui, sans-serif;
+		font-family: 'Sora', system-ui, sans-serif;
 	}
 	@media (min-width: 768px) {
 		.hero-title { font-size: 2.5rem; }
@@ -614,7 +614,7 @@
 		color: rgb(var(--ink));
 		margin: 0 0 0.75rem;
 		letter-spacing: -0.01em;
-		font-family: 'Saira NDS', system-ui, sans-serif;
+		font-family: 'Sora', system-ui, sans-serif;
 	}
 	@media (min-width: 768px) {
 		.cta-bottom-title { font-size: 1.75rem; }

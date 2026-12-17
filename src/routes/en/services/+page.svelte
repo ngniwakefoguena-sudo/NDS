@@ -24,7 +24,7 @@
 	}}
 />
 
-<PageHead title="Our web, mobile and AI services" text="Websites, mobile apps, AI agents, automation and SEO. Start from your goal, see the starting price and ask for a free quote." shape="nodes" />
+<PageHead title="Our web, mobile and AI services" text="Websites, mobile apps, AI agents, automation and SEO. Start from your goal, see the starting price and ask for a free quote." image="automatisation" />
 
 <ServiceFinder lang="en" full />
 
@@ -56,7 +56,7 @@
 	.head { padding: 9rem 0 3rem; background: rgb(var(--bg)); }
 	@media (max-width: 767px) { .head { padding-top: 7rem; } }
 	.title {
-		font-family: 'Saira NDS', sans-serif;
+		font-family: 'Sora', sans-serif;
 		font-size: clamp(2.6rem, 8vw, 5.5rem);
 		font-weight: 700;
 		letter-spacing: -0.01em;
@@ -79,7 +79,7 @@
 
 	.method { background: rgb(var(--mist)); padding: 5rem 0 9rem; }
 	.h2 {
-		font-family: 'Saira NDS', sans-serif;
+		font-family: 'Sora', sans-serif;
 		font-size: clamp(1.8rem, 4vw, 2.8rem);
 		font-weight: 700;
 		letter-spacing: -0.01em;
@@ -97,10 +97,10 @@
 		place-items: center;
 		background: rgb(var(--accent));
 		color: rgb(var(--night));
-		font-family: 'Saira NDS', sans-serif;
+		font-family: 'Sora', sans-serif;
 		font-weight: 700;
 	}
-	.steps h3 { font-family: 'Saira NDS', sans-serif; font-size: 1.1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0.4rem 0 0.35rem; }
+	.steps h3 { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0.4rem 0 0.35rem; }
 	.steps p { font-size: 0.93rem; color: rgb(var(--muted)); line-height: 1.6; margin: 0; }
 	.end {
 		margin-top: 3.5rem;

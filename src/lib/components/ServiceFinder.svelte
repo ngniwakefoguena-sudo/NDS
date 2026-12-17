@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { finder, finderText } from '$lib/data/finder';
 	import { tilt } from '$lib/actions/motion';
+	import Pic from './Pic.svelte';
 
 	/*
 	 * Choix du service par objectif. Tous les services restent dans la page (liens lus par Google) ;
@@ -24,10 +25,13 @@
 	<ul class="cards">
 		{#each items as it (it.href)}
 			<li>
-				<a href={it.href} use:tilt={7}>
-					<span class="name">{it.name}</span>
-					<span class="desc">{it.text}</span>
-					<span class="foot"><span class="price">{it.price}</span><span class="see" aria-hidden="true">{t.see}</span></span>
+				<a href={it.href} use:tilt={5}>
+					<span class="pic"><Pic name={it.image} sizes="(min-width: 1000px) 24vw, (min-width: 640px) 46vw, 92vw" /></span>
+					<span class="body">
+						<span class="name">{it.name}</span>
+						<span class="desc">{it.text}</span>
+						<span class="foot"><span class="price">{it.price}</span><span class="see" aria-hidden="true">{t.see}</span></span>
+					</span>
 				</a>
 			</li>
 		{/each}
@@ -68,53 +72,50 @@
 </section>
 
 <style>
-	.sf { background: rgb(var(--bg)); color: rgb(var(--ink)); padding: 4.5rem 0; overflow: hidden; }
-	.in { max-width: 80rem; margin: 0 auto; padding: 0 1.25rem; }
-	.title { font-family: 'Saira NDS', sans-serif; font-size: clamp(2.2rem, 4.6vw, 3.8rem); font-weight: 750; line-height: 1; margin: 0; }
-	.lead { margin: 1rem 0 2rem; max-width: 38rem; font-size: 1.08rem; line-height: 1.55; color: rgb(var(--muted)); }
+	.sf { background: rgb(var(--bg)); color: rgb(var(--ink)); padding: 4.5rem 0; }
+	.in { max-width: 84rem; margin: 0 auto; padding: 0 1.25rem; }
+	.title { font-family: 'Sora', sans-serif; font-size: clamp(1.9rem, 3.8vw, 3.3rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
+	.lead { margin: 1rem 0 2rem; max-width: 38rem; font-size: 1.08rem; line-height: 1.6; color: rgb(var(--muted)); }
 
-	.tabs { display: grid; gap: 0.5rem; }
+	.tabs, .jump { display: grid; gap: 0.6rem; }
 	.tabs button, .jump a {
-		font-weight: 650; font-size: 1.02rem; line-height: 1.25; text-align: left; padding: 0.95rem 1.1rem; cursor: pointer;
-		border-radius: 12px 0; corner-shape: bevel; border: 2px solid rgb(var(--ink) / 0.28); color: rgb(var(--ink)); background: rgb(var(--surface));
-		transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+		font-weight: 650; font-size: 1rem; line-height: 1.25; text-align: left; padding: 1rem 1.3rem; border-radius: 999px; cursor: pointer;
+		color: rgb(var(--ink)); background: rgb(var(--ink) / 0.07); transition: background 0.25s, color 0.25s;
 	}
-	.tabs button:hover, .jump a:hover { border-color: rgb(var(--lime)); }
-	.tabs button[aria-selected='true'] { background: rgb(var(--lime)); color: rgb(var(--night)); border-color: rgb(var(--lime)); box-shadow: 0 0 30px rgb(var(--lime) / 0.35); }
+	.tabs button:hover, .jump a:hover { background: rgb(var(--ink) / 0.14); }
+	.tabs button[aria-selected='true'] { background: rgb(var(--lime)); color: rgb(var(--night)); }
 
 	.panel { display: none; }
-	.panel.show { display: block; animation: open 0.55s cubic-bezier(0.2, 0.9, 0.25, 1); transform-origin: 50% 0; }
-	@keyframes open { from { opacity: 0; transform: perspective(1200px) rotateX(-16deg) translateY(-14px); } }
-	.why { margin: 1.6rem 0 1.2rem; color: rgb(var(--muted)); font-size: 1.02rem; }
+	.panel.show { display: block; animation: open 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+	@keyframes open { from { opacity: 0; transform: translateY(18px); } }
+	.why { margin: 1.8rem 0 1.2rem; color: rgb(var(--muted)); font-size: 1.05rem; }
 
-	.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-	.cards a {
-		display: flex; flex-direction: column; height: 100%; padding: 1.3rem 1.3rem 1.1rem; border-radius: var(--r);
-		background: rgb(var(--surface)); border: 1px solid rgb(var(--ink) / 0.16); transition: border-color 0.25s, box-shadow 0.25s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-	}
-	.cards a:hover, .cards a:focus-visible { border-color: rgb(var(--lime)); box-shadow: 0 0 34px rgb(var(--lime) / 0.2); }
-	.name { font-family: 'Saira NDS', sans-serif; font-size: 1.55rem; font-weight: 700; line-height: 1.08; }
-	.desc { margin: 0.6rem 0 1.2rem; line-height: 1.5; color: rgb(var(--muted)); }
-	.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 0.8rem; border-top: 1px solid rgb(var(--ink) / 0.16); }
-	.price { font-weight: 650; color: rgb(var(--accent-2)); }
-	.see { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+	.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+	.cards a { display: flex; flex-direction: column; height: 100%; border-radius: 26px; overflow: hidden; background: rgb(var(--surface)); }
+	.pic { display: block; aspect-ratio: 5 / 4; overflow: hidden; background: #0b0c0b; }
+	.pic :global(img) { transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+	.cards a:hover .pic :global(img) { transform: scale(1.06); }
+	.body { display: flex; flex-direction: column; flex: 1; padding: 1.3rem 1.4rem 1.2rem; }
+	.name { font-family: 'Sora', sans-serif; font-size: 1.3rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+	.desc { margin: 0.55rem 0 1.2rem; line-height: 1.5; color: rgb(var(--muted)); }
+	.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+	.price { font-weight: 650; }
+	.see { font-weight: 650; padding: 0.45rem 1.05rem; border-radius: 999px; background: rgb(var(--lime)); color: rgb(var(--night)); }
 
-	.unsure { margin: 2.2rem 0 0; font-size: 1.05rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
+	.unsure { margin: 2.4rem 0 0; font-size: 1.05rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
 	.unsure a { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-
-	.jump { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
-	.group { padding: 2.6rem 0 0; scroll-margin-top: 110px; }
-	.g-head { margin-bottom: 1.3rem; }
-	.g-head h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.05; margin: 0; }
+	.group { padding: 3.2rem 0 0; scroll-margin-top: 100px; }
+	.g-head { margin-bottom: 1.4rem; }
+	.g-head h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
 	.g-head p { margin: 0.5rem 0 0; color: rgb(var(--muted)); }
 
-	@media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } .tabs, .jump { grid-template-columns: 1fr 1fr; } }
+	@media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } .tabs, .jump { display: flex; flex-wrap: wrap; } }
 	@media (min-width: 1000px) {
 		.sf { padding: 7rem 0; }
 		.in { padding: 0 2rem; }
-		.tabs, .jump { grid-template-columns: repeat(4, 1fr); }
-		.tabs button, .jump a { display: flex; align-items: center; }
 		.cards { grid-template-columns: repeat(4, 1fr); }
-		.panel { min-height: 17rem; }
+		/* Deux services seulement : cartes plus larges */
+		.cards:has(> li:nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
+		.cards:has(> li:nth-child(2):last-child) .pic { aspect-ratio: 2 / 1; }
 	}
 </style>

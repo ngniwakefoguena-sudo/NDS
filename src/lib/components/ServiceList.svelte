@@ -63,7 +63,7 @@
 		.svc-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
 	}
 	.svc-title {
-		font-family: 'Saira NDS', sans-serif;
+		font-family: 'Sora', sans-serif;
 		font-size: clamp(1.15rem, 2.2vw, 1.6rem);
 		font-weight: 600;
 		letter-spacing: -0.01em;

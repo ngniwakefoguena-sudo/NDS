@@ -16,7 +16,7 @@
 	description="Practical guides on website development, mobile apps, AI chatbots and n8n automation to help businesses worldwide win more clients and save time."
 />
 
-<PageHead title="The blog" text="Practical guides on web, mobile, AI and automation for growing businesses." shape="page">
+<PageHead title="The blog" text="Practical guides on web, mobile, AI and automation for growing businesses." image="blog">
 	<p class="count"><strong>{data.posts.length} articles</strong> published</p>
 </PageHead>
 

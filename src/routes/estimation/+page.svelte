@@ -22,7 +22,7 @@
 	{jsonLd}
 />
 
-<PageHead title="Quel est le prix de votre site internet ou application ?" text="4 questions, une fourchette de prix immédiate, puis un devis précis et gratuit si vous le souhaitez. Projets à partir de 1&nbsp;500&nbsp;€." shape="calc">
+<PageHead title="Quel est le prix de votre site internet ou application ?" text="4 questions, une fourchette de prix immédiate, puis un devis précis et gratuit si vous le souhaitez. Projets à partir de 1&nbsp;500&nbsp;€." image="devis">
 	<ul class="trust">
 			<li><Clock size={16} /> Devis détaillé sous 24 h</li>
 			<li><ShieldCheck size={16} /> Sans engagement</li>

@@ -56,7 +56,7 @@
 	description="Agence web et IA indépendante : création de site internet, application mobile, automatisation et référencement, pour les entreprises du monde entier."
 />
 
-<PageHead title="Une équipe passionnée par le digital" text="Fondée par des développeurs et designers issus du terrain, Norbert Digital Service accompagne les entreprises dans leur transformation numérique." shape="nds">
+<PageHead title="Une équipe passionnée par le digital" text="Fondée par des développeurs et designers issus du terrain, Norbert Digital Service accompagne les entreprises dans leur transformation numérique." image="equipe">
 	<p class="more">Notre mission : livrer des solutions innovantes, fiables et évolutives qui améliorent concrètement la performance de nos clients, sans jargon inutile.</p>
 	<a class="b" href="/contact">Travailler avec nous</a>
 </PageHead>

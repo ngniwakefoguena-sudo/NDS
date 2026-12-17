@@ -51,7 +51,7 @@
 	.err { background: rgb(var(--mist)); padding: 9rem 1.25rem 9rem; }
 	.inner { max-width: 40rem; margin: 0 auto; text-align: center; }
 	.code {
-		font-family: 'Saira NDS', sans-serif;
+		font-family: 'Sora', sans-serif;
 		font-size: clamp(4rem, 14vw, 7rem);
 		font-weight: 700;
 		line-height: 1;
@@ -59,7 +59,7 @@
 		color: rgb(var(--accent));
 		margin: 0 0 1rem;
 	}
-	h1 { font-family: 'Saira NDS', sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); color: rgb(var(--ink)); margin: 0 0 0.75rem; letter-spacing: -0.01em; }
+	h1 { font-family: 'Sora', sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); color: rgb(var(--ink)); margin: 0 0 0.75rem; letter-spacing: -0.01em; }
 	.lead { color: rgb(var(--muted)); line-height: 1.6; margin: 0 0 1.75rem; }
 	.ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 2rem; }
 	.btn, .btn-line { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1.3rem; border-radius: var(--r); font-weight: 600; font-size: 0.93rem; }

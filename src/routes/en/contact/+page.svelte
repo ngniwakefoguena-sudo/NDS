@@ -137,7 +137,7 @@
 	.grid { display: grid; gap: 3rem; align-items: start; }
 	@media (min-width: 1024px) { .grid { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; } }
 	.kicker { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--accent-2)); margin-bottom: 0.9rem; }
-	.title { font-family: 'Saira NDS', sans-serif; font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; color: rgb(var(--ink)); margin: 0 0 1.2rem; }
+	.title { font-family: 'Sora', sans-serif; font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; color: rgb(var(--ink)); margin: 0 0 1.2rem; }
 	.lead { font-size: 1.08rem; line-height: 1.7; color: rgb(var(--muted)); margin: 0 0 1.6rem; }
 	.points { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; gap: 0.7rem; color: rgb(var(--ink)); }
 	.points li { display: flex; align-items: center; gap: 0.6rem; }
@@ -160,7 +160,7 @@
 	.legal a { text-decoration: underline; }
 	.done { display: grid; justify-items: center; gap: 0.6rem; text-align: center; padding: 2rem 0; color: rgb(var(--ink)); }
 	.done :global(svg) { color: rgb(var(--accent-2)); }
-	.done h2 { font-family: 'Saira NDS', sans-serif; margin: 0; }
+	.done h2 { font-family: 'Sora', sans-serif; margin: 0; }
 	.again { background: none; border: 0; text-decoration: underline; color: rgb(var(--muted)); cursor: pointer; }
 	.wa-big { background:#25D366 !important; color:#fff !important; font-weight:700; padding:.7rem 1rem; border-radius: var(--r); }
 </style>

@@ -9,7 +9,7 @@
 	description="Politique de confidentialité de Norbert Digital Service concernant l'utilisation de nos services et intégrations WhatsApp."
 />
 
-<PageHead title="Politique de confidentialité" text="Dernière mise à jour : {new Date().toLocaleDateString('fr-FR')}" shape="page" />
+<PageHead title="Politique de confidentialité" text="Dernière mise à jour : {new Date().toLocaleDateString('fr-FR')}" image="blog" />
 
 <div class="relative pt-14 pb-24">
 
@@ -99,6 +99,6 @@
 		text-decoration: underline;
 	}
 	.content-card h2 {
-		font-family: 'Saira NDS', sans-serif;
+		font-family: 'Sora', sans-serif;
 	}
 </style>

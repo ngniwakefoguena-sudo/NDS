@@ -173,7 +173,7 @@
 
 	/* Contenu prose */
 	.prose-content :global(h2) {
-		font-family: 'Saira NDS', sans-serif;
+		font-family: 'Sora', sans-serif;
 		font-size: 1.4rem;
 		font-weight: 700;
 		color: rgb(var(--ink));
@@ -181,7 +181,7 @@
 		letter-spacing: -0.01em;
 	}
 	.prose-content :global(h3) {
-		font-family: 'Saira NDS', sans-serif;
+		font-family: 'Sora', sans-serif;
 		font-size: 1.1rem;
 		font-weight: 700;
 		color: rgb(var(--ink));

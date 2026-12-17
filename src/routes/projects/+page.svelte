@@ -29,8 +29,8 @@
 </script>
 
 <Seo
-	title="Réalisations : exemples de sites web, applications mobiles et projets IA"
-	description="Portfolio de Norbert Digital Service : exemples de sites internet, applications mobiles Flutter, plateformes web, web scraping et projets d'IA, avec les technologies utilisées."
+	title="Réalisations : sites web, applications mobiles et IA"
+	description="Découvrez nos réalisations : sites internet, applications mobiles, plateformes web et projets IA, avec le besoin de départ et les technologies utilisées."
 	jsonLd={{
 		'@context': 'https://schema.org',
 		'@type': 'ItemList',
@@ -44,7 +44,7 @@
 	}}
 />
 
-<PageHead title="Nos réalisations" text="Des projets concrets, livrés pour de vraies entreprises, de la startup au grand compte." shape="site" />
+<PageHead title="Nos réalisations web, mobile et IA" text="Des projets concrets, livrés pour de vraies entreprises, de la startup au grand compte." shape="site" />
 
 <div class="relative pt-14 pb-24">
 

@@ -52,8 +52,8 @@
 </script>
 
 <Seo
-	title="About us: a remote web development & digital agency"
-	description="Norbert Digital Service is an independent digital agency: multichannel marketing strategy, website development, AI and automation for businesses worldwide, 100% remote."
+	title="About us: a remote web development and AI agency"
+	description="Independent web development and AI agency: websites, mobile apps, automation and digital marketing for businesses worldwide, 100% remote."
 />
 
 <PageHead title="A team passionate about digital" text="Founded by hands-on developers and designers, Norbert Digital Service helps businesses around the world with their digital transformation, fully remote." shape="nds">

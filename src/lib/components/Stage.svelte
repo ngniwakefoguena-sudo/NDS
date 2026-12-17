@@ -7,8 +7,8 @@
 	 * Scène d'ouverture : le monogramme NDS en cubes se démonte et se reconstruit
 	 * en site, téléphone, chat… à mesure que l'on fait défiler les services.
 	 */
-	type Item = { title: string; text: string; href: string; tags?: string[] };
-	let { items, cta, hero }: { items: Item[]; cta: string; hero: Snippet } = $props();
+	type Item = { title: string; name: string; text: string; price: string; href: string; tags?: string[] };
+	let { items, cta, nav, hero }: { items: Item[]; cta: string; nav: string; hero: Snippet } = $props();
 
 	const looks = [
 		{ shape: 'site', tone: 'tech' },
@@ -77,20 +77,25 @@
 </script>
 
 <div class="stage" bind:this={root}>
-	<div class="view"><canvas bind:this={canvas} aria-hidden="true" onclick={() => scene?.burst()}></canvas></div>
+	<div class="view">
+		<canvas bind:this={canvas} aria-hidden="true" onclick={() => scene?.burst()}></canvas>
+		<nav class="dots" class:hid={active === 0} aria-label={nav}>
+			{#each items as it, i (it.href)}<a href="#etape-{i + 1}" aria-current={active === i + 1 ? 'step' : undefined}>{it.name}</a>{/each}
+		</nav>
+	</div>
 
 	<div class="steps">
 		<section class="step hero" data-step="0">
 			<div class="in"><div class="col">{@render hero()}</div></div>
 		</section>
 		{#each items as it, i (it.href)}
-			<section class="step" data-step={i + 1} class:right={i % 2 === 0}>
+			<section class="step" id="etape-{i + 1}" data-step={i + 1} class:right={i % 2 === 0}>
 				<div class="in">
 					<div class="col" class:off={active !== i + 1}>
 						<h2>{it.title}</h2>
 						<p>{it.text}</p>
 						{#if it.tags?.length}<ul>{#each it.tags as t}<li>{t}</li>{/each}</ul>{/if}
-						<a class="b" href={it.href} aria-label="{cta} : {it.title}">{cta}</a>
+						<div class="act"><a class="b" href={it.href} aria-label="{cta} : {it.title}">{cta}</a><span class="price">{it.price}</span></div>
 					</div>
 				</div>
 			</section>
@@ -111,6 +116,22 @@
 	h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); font-weight: 750; line-height: 1; letter-spacing: -0.01em; margin: 0; }
 	p { font-size: 1.08rem; line-height: 1.55; margin: 1.1rem 0 1.6rem; max-width: 32rem; }
 	ul { list-style: none; padding: 0; margin: 0 0 1.7rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-weight: 600; font-size: 0.95rem; color: rgb(var(--lime)); }
+
+	.act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.3rem; }
+	.price { font-family: 'Saira NDS', sans-serif; font-weight: 700; font-size: 1.35rem; }
+	.step { scroll-margin-top: 46svh; }
+	.dots { display: none; }
+
+	@media (min-width: 900px) {
+		.step { scroll-margin-top: 0; }
+		.view { display: flex; flex-direction: column; }
+		.view canvas { flex: 1; min-height: 0; }
+		.dots { position: absolute; z-index: 3; left: 0; right: 0; bottom: 1.1rem; display: flex; justify-content: center; gap: 0.3rem; padding: 0 6rem; transition: opacity 0.4s; }
+		.dots.hid { opacity: 0; visibility: hidden; }
+		.dots a { padding: 0.5rem 0.8rem; font-size: 0.92rem; font-weight: 600; line-height: 1.2; text-align: center; color: rgb(242 245 236 / 0.78); background: rgb(var(--night) / 0.8); border-bottom: 2px solid rgb(242 245 236 / 0.25); transition: color 0.25s, border-color 0.25s; }
+		.dots a:hover { color: #fff; border-color: #fff; }
+		.dots a[aria-current] { color: rgb(var(--lime)); border-color: rgb(var(--lime)); }
+	}
 
 	@media (min-width: 900px) {
 		.view { height: 100vh; z-index: 0; padding-top: 68px; }

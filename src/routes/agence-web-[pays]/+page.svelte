@@ -55,8 +55,9 @@
 </script>
 
 <Seo
+	image="/images/og/afrique.jpg"
 	title={`Agence web ${p.au} : création de site internet à ${p.villes[0]}`}
-	description={`Agence web ${p.au} : création de site internet, application mobile, chatbot WhatsApp et référencement Google à ${p.villes.slice(0, 3).join(', ')}. Paiement ${p.paiements.split(',')[0]} intégré. Devis gratuit sous 24h.`}
+	description={`Agence web ${p.au} : création de site web, application mobile, chatbot WhatsApp et référencement Google. Paiement ${p.paiements.split(',')[0]}. Devis gratuit.`}
 	{jsonLd}
 />
 

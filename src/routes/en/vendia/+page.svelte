@@ -97,8 +97,8 @@
 </script>
 
 <Seo
-	title="Vendia: the AI WhatsApp Business chatbot that sells 24/7"
-	description="AI WhatsApp chatbot for businesses: Vendia replies 24/7, calculates quotes, collects card or mobile payments and sends the contract as a PDF. Insurance, finance, healthcare, retail and more. Free demo."
+	title="Vendia: the AI WhatsApp chatbot that sells 24/7"
+	description="AI chatbot for WhatsApp Business: it answers your clients, calculates quotes, collects payments and sends the contract as a PDF. Free demo."
 	jsonLd={[
 		{
 			'@context': 'https://schema.org',

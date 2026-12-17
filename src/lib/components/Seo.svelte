@@ -34,7 +34,9 @@
 	// URL canonique toujours sur le domaine principal, sans paramètres ni slash final :
 	// évite que les copies *.vercel.app / *.netlify.app ou les URLs avec ?utm=… soient vues comme du contenu dupliqué.
 	const canonical = $derived(`${site.url}${page.url.pathname === '/' ? '/' : page.url.pathname.replace(/\/$/, '')}`);
-	const ogImage = $derived(image ? absolute(image) : site.ogImage);
+	/** Image d'aperçu (WhatsApp, Facebook, LinkedIn…) : celle de la page, sinon celle de la langue. */
+	const ogImage = $derived(absolute(image ?? (en ? '/images/og/accueil-en.jpg' : '/images/og/accueil.jpg')));
+	const ogCard = $derived(ogImage.includes('/images/og/'));
 	const ldJson = $derived(jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '');
 </script>
 
@@ -54,6 +56,10 @@
 	<meta property="og:type" content={type} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:image" content={ogImage} />
+	{#if ogCard}
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+	{/if}
 	<meta property="og:image:alt" content={title ?? site.name} />
 	<meta property="og:site_name" content={site.name} />
 	<meta property="og:locale" content={en ? 'en_US' : 'fr_FR'} />

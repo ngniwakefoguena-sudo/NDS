@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { isEn, alternatesFor } from '$lib/i18n';
+	import { finder } from '$lib/data/finder';
 
 	let isDark = $state(false);
 	let menuOpen = $state(false);
@@ -78,7 +79,21 @@
 		<!-- Desktop links -->
 		<div class="hidden xl:flex items-center gap-5">
 			{#each links as link}
-				<a href={link.href} class="text-[14px] font-medium whitespace-nowrap nav-link" aria-current={page.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>
+				{#if link.href.endsWith('/services')}
+					<div class="drop">
+						<a href={link.href} class="text-[14px] font-medium whitespace-nowrap nav-link" aria-current={page.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>
+						<div class="menu">
+							{#each finder[en ? 'en' : 'fr'].slice(0, 3) as g (g.id)}
+								<div>
+									<p>{g.goal}</p>
+									{#each g.items as it (it.href)}<a href={it.href}>{it.name}</a>{/each}
+								</div>
+							{/each}
+						</div>
+					</div>
+				{:else}
+					<a href={link.href} class="text-[14px] font-medium whitespace-nowrap nav-link" aria-current={page.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>
+				{/if}
 			{/each}
 
 			
@@ -179,6 +194,18 @@
 	.nav-link { font-size: 0.95rem; font-weight: 550; padding: 0.35rem 0; position: relative; }
 	.nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(var(--lime)); box-shadow: 0 0 12px rgb(var(--lime)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 	.nav-link:hover::after, .nav-link[aria-current]::after { transform: scaleX(1); }
+	.drop { position: relative; }
+	.menu {
+		position: absolute; top: 100%; left: -1.5rem; display: grid; grid-template-columns: repeat(3, 14rem); gap: 1.5rem; padding: 1.5rem;
+		background: rgb(var(--night)); border: 1px solid rgb(242 245 236 / 0.2); border-top: 2px solid rgb(var(--lime)); box-shadow: 0 30px 60px rgb(0 0 0 / 0.5);
+		opacity: 0; visibility: hidden; transform: perspective(900px) rotateX(-24deg); transform-origin: 50% 0; transition: opacity 0.2s, transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0s 0.2s;
+	}
+	.drop::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 0.6rem; }
+	.drop .menu { margin-top: 0.55rem; }
+	.drop:hover .menu, .drop:focus-within .menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+	.menu p { margin: 0 0 0.6rem; font-family: 'Saira NDS', sans-serif; font-size: 1.12rem; font-weight: 700; line-height: 1.15; color: rgb(var(--lime)); }
+	.menu a { display: block; padding: 0.4rem 0; font-size: 0.97rem; font-weight: 550; line-height: 1.3; }
+	.menu a:hover { text-decoration: underline; text-underline-offset: 4px; }
 	.nav-cta { padding: 0.55rem 1rem; font-size: 0.95rem; box-shadow: none; white-space: nowrap; }
 	.nav-cta:hover { box-shadow: none; }
 	.mobile-menu { top: 68px; background: rgb(var(--night)); box-shadow: 0 1px 0 rgb(242 245 236 / 0.2); max-height: calc(100dvh - 104px); overflow-y: auto; transform-origin: top; animation: fold 0.45s cubic-bezier(0.2, 0.9, 0.25, 1); }

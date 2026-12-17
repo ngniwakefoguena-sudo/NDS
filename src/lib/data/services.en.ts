@@ -26,8 +26,8 @@ const en: Record<string, Omit<ServicePageEn, 'slug' | 'frSlug'>> = {
 	'creation-site-web': {
 		title: 'Website Development',
 		description: 'High-performance websites and web apps, optimised for SEO, accessibility and conversion.',
-		metaTitle: 'Website development services: business websites & online stores',
-		metaDescription: 'Professional website design and development for businesses worldwide: fast business websites and online stores that rank on Google and turn visitors into clients. Free quote within 24 hours.',
+		metaTitle: 'Website development services for businesses',
+		metaDescription: 'Professional website development: fast, mobile-friendly business websites and online stores that rank on Google. Free quote within 24 hours.',
 		h1: 'Professional website design and development',
 		intro: [
 			'Your website is often the first contact between your business and a future client. If it is slow, hard to read on a phone or invisible on Google, that client goes to a competitor without ever calling you.',
@@ -53,8 +53,8 @@ const en: Record<string, Omit<ServicePageEn, 'slug' | 'frSlug'>> = {
 	'application-mobile': {
 		title: 'Mobile App Development',
 		description: 'Cross-platform iOS and Android apps, fast and native-feeling, from mock-up to app store release.',
-		metaTitle: 'Mobile app development company: iOS & Android apps',
-		metaDescription: 'iOS and Android mobile app development with Flutter and React Native for businesses worldwide: MVP, UX design, development and release on the App Store and Google Play. Free quote.',
+		metaTitle: 'Mobile app development company: iOS and Android',
+		metaDescription: 'iOS and Android app development for businesses worldwide: design, development and release on the App Store and Google Play. Free quote in 24 hours.',
 		h1: 'iOS and Android mobile app development',
 		intro: [
 			'A mobile app keeps your business in your clients’ pocket: bookings, orders, loyalty, service tracking or an internal tool for your teams.',
@@ -80,8 +80,8 @@ const en: Record<string, Omit<ServicePageEn, 'slug' | 'frSlug'>> = {
 	'intelligence-artificielle': {
 		title: 'Artificial Intelligence',
 		description: 'AI built into your products: business chatbots, RAG, data analysis and recommendations.',
-		metaTitle: 'AI chatbot development & AI agents for business (WhatsApp, website)',
-		metaDescription: 'AI solutions for businesses worldwide: AI chatbots for your website and WhatsApp, RAG on your documents, AI agents and integration with your tools, with full control over your data. Free consultation.',
+		metaTitle: 'AI agency: AI agents and AI chatbots for business',
+		metaDescription: 'AI agents and AI chatbots for your website and WhatsApp, connected to your documents and tools. Free quote within 24 hours.',
 		h1: 'Artificial intelligence for businesses',
 		intro: [
 			'AI is no longer reserved for large companies. A well-designed assistant answers your clients around the clock, finds the right information in your documents in seconds and takes repetitive work off your team.',
@@ -107,8 +107,8 @@ const en: Record<string, Omit<ServicePageEn, 'slug' | 'frSlug'>> = {
 	'automatisation-n8n': {
 		title: 'Business Automation',
 		description: 'Automate repetitive tasks with n8n and AI: invoicing, CRM, reporting and follow-ups.',
-		metaTitle: 'AI automation agency: n8n workflows & business process automation',
-		metaDescription: 'Business process automation for SMEs worldwide with n8n and AI: invoicing, reminders, CRM, reports and document processing. Save hours every week. Free audit.',
+		metaTitle: 'AI automation agency for small businesses (n8n)',
+		metaDescription: 'AI automation with n8n: invoicing, follow-ups, CRM, reports and documents handled automatically. Save hours every week. Free audit.',
 		h1: 'Business process automation with n8n',
 		intro: [
 			'Copying data from one tool to another, chasing unpaid invoices, preparing the same report every Monday: these tasks eat hours every week and create errors.',
@@ -134,8 +134,8 @@ const en: Record<string, Omit<ServicePageEn, 'slug' | 'frSlug'>> = {
 	'marketing-digital-seo': {
 		title: 'SEO & Digital Marketing',
 		description: 'SEO, GEO, Google Ads and Meta Ads to bring qualified clients to your business.',
-		metaTitle: 'SEO agency & digital marketing services for businesses worldwide',
-		metaDescription: 'SEO and digital marketing agency: international SEO, GEO for ChatGPT and AI search, Google Ads, Meta Ads, content and analytics to bring you more qualified leads. Free audit.',
+		metaTitle: 'SEO and GEO agency: rank on Google and in AI search',
+		metaDescription: 'SEO and GEO agency: rank on Google, appear in ChatGPT and AI search, plus Google Ads and Meta Ads for businesses worldwide. Free quote.',
 		h1: 'SEO and digital marketing agency',
 		intro: [
 			'A great website is useless if nobody finds it. Your clients search on Google, ask ChatGPT and scroll social media: you need to be visible in all three.',
@@ -161,8 +161,8 @@ const en: Record<string, Omit<ServicePageEn, 'slug' | 'frSlug'>> = {
 	'generation-de-leads': {
 		title: 'Lead Generation',
 		description: 'Landing pages, outreach and automated CRM to fill your pipeline with qualified B2B and B2C leads.',
-		metaTitle: 'Lead generation services: landing pages, outreach & CRM (B2B, B2C)',
-		metaDescription: 'Lead generation for B2B and B2C businesses worldwide: high-converting landing pages, e-mail and LinkedIn outreach, conversion funnels, automated CRM and WhatsApp follow-ups.',
+		metaTitle: 'Lead generation services for B2B and B2C businesses',
+		metaDescription: 'Qualified leads for your sales team: high-converting landing pages, email and LinkedIn outreach, and automated CRM follow-up. Free quote.',
 		h1: 'B2B and B2C lead generation',
 		intro: [
 			'Traffic is only useful if it turns into conversations with potential clients. Lead generation connects every step, from the first visit to the booked meeting.',
@@ -188,8 +188,8 @@ const en: Record<string, Omit<ServicePageEn, 'slug' | 'frSlug'>> = {
 	'data-engineering': {
 		title: 'Data Engineering',
 		description: 'Data pipelines, warehouses and dashboards so you can steer your business with reliable numbers.',
-		metaTitle: 'Data engineering and business dashboards',
-		metaDescription: 'Data engineering for SMEs worldwide: automated data collection, data warehouse, data cleaning, scheduled pipelines and clear dashboards to run your business on reliable figures.',
+		metaTitle: 'Custom business dashboards and data engineering',
+		metaDescription: 'Custom dashboards to run your business: automated data collection, clean data, web scraping and reports that are always up to date. Free quote.',
 		h1: 'Data engineering and dashboards',
 		intro: [
 			'Your data is scattered across your CRM, e-commerce, ads and spreadsheets. Bringing it together by hand takes hours and the figures are often out of date.',
@@ -215,8 +215,8 @@ const en: Record<string, Omit<ServicePageEn, 'slug' | 'frSlug'>> = {
 	formation: {
 		title: 'AI Training',
 		description: 'Hands-on training in AI, ChatGPT, automation and development for teams and developers.',
-		metaTitle: 'AI and ChatGPT training for teams, automation and development courses',
-		metaDescription: 'Hands-on training for teams worldwide: generative AI and ChatGPT, n8n automation, web and mobile development, Python and data. Remote or on-site, adapted to your business.',
+		metaTitle: 'AI training for teams: ChatGPT, automation and coding',
+		metaDescription: 'Hands-on AI training for your team: generative AI, ChatGPT, n8n automation and development, on your own real work. Remote or on-site.',
 		h1: 'AI, automation and development training',
 		intro: [
 			'AI tools only create value when your team knows how to use them well, safely and in their daily work.',
@@ -242,8 +242,8 @@ const en: Record<string, Omit<ServicePageEn, 'slug' | 'frSlug'>> = {
 	'design-ui-ux': {
 		title: 'UI/UX Design',
 		description: 'User journeys, Figma mock-ups and design systems for websites and apps that convert.',
-		metaTitle: 'UI/UX design agency for websites and mobile apps',
-		metaDescription: 'UI/UX design for websites and apps: user journeys, Figma mock-ups, clickable prototypes, design systems, interface audits and accessibility. For startups and businesses worldwide.',
+		metaTitle: 'UI/UX design for websites and mobile apps',
+		metaDescription: 'UI/UX design for websites and apps: user journeys, Figma mock-ups, clickable prototypes and design systems. Free quote within 24 hours.',
 		h1: 'UI/UX design for websites and apps',
 		intro: [
 			'Good design is not just about looking nice: it guides visitors to the right action, builds trust and makes your product easy to use.',
@@ -269,8 +269,8 @@ const en: Record<string, Omit<ServicePageEn, 'slug' | 'frSlug'>> = {
 	'backend-api': {
 		title: 'Backend & API Development',
 		description: 'Secure, scalable APIs, databases and integrations for your web and mobile products.',
-		metaTitle: 'Backend and API development: REST, GraphQL, databases and integrations',
-		metaDescription: 'Backend and API development for startups and businesses worldwide: REST and GraphQL APIs, PostgreSQL and MongoDB databases, authentication, third-party integrations, Docker deployment.',
+		metaTitle: 'Custom backend and API development services',
+		metaDescription: 'REST and GraphQL API development, backends and databases (Node.js, Django, FastAPI), secure and documented. Free quote within 24 hours.',
 		h1: 'Backend and API development',
 		intro: [
 			'Behind every app and website, a backend stores data, enforces business rules and connects to other services. When it is slow or fragile, everything else suffers.',

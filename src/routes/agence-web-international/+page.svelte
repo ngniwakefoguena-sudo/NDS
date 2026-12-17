@@ -66,8 +66,8 @@
 </script>
 
 <Seo
-	title="Agence web internationale : site internet et IA à distance"
-	description="Agence web internationale : création de site internet multilingue, application mobile, SEO international, chatbot IA et automatisation, à distance, pour la France, la Belgique, la Suisse, le Canada, les États-Unis, l’Afrique et l’outre-mer. Devis gratuit sous 24h."
+	title="Agence web internationale : création de site multilingue"
+	description="Création de site internet multilingue, application mobile, agent IA et SEO international, à distance : France, Belgique, Suisse, Canada, Afrique."
 	{jsonLd}
 />
 

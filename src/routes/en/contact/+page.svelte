@@ -52,7 +52,7 @@
 
 <Seo
 	title="Contact us: free quote within 24 hours"
-	description="Tell us about your website, mobile app, AI or marketing project. Norbert Digital Service works with businesses worldwide, 100% remote, in English or French. Reply within 24 hours."
+	description="Tell us about your website, mobile app, AI or SEO project. We work with businesses worldwide, in English or French, and reply within 24 hours."
 	jsonLd={{
 		'@context': 'https://schema.org',
 		'@type': 'ContactPage',

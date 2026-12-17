@@ -31,6 +31,7 @@
 <Seo
 	title={p.metaTitle}
 	description={p.metaDescription}
+	image={`/images/og/${p.slug}.jpg`}
 	jsonLd={[
 		{
 			'@context': 'https://schema.org',

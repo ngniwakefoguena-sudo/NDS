@@ -11,5 +11,5 @@ export const site = {
 		tiktok: 'https://www.tiktok.com/@norbertdigitalservice',
 		whatsapp: `https://wa.me/33659173774?text=${encodeURIComponent('Salut , Je souhaite en savoir plus sur vos services digitaux')}`,
 	},
-	ogImage: 'https://norbertdigitalservice.fr/images/og-preview.jpg',
+	ogImage: 'https://norbertdigitalservice.fr/images/og/accueil.jpg',
 };

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import PageHead from '$lib/components/PageHead.svelte';
 	import Seo from '$lib/components/Seo.svelte';
-	import ServiceList from '$lib/components/ServiceList.svelte';
+	import ServiceFinder from '$lib/components/ServiceFinder.svelte';
 	import { servicePages, process } from '$lib/data/services';
 	import { reveal } from '$lib/actions/motion';
 	import { ArrowRight } from 'lucide-svelte';
@@ -9,8 +9,9 @@
 </script>
 
 <Seo
-	title="Services digitaux : site web, app mobile, IA, SEO"
-	description="Création de sites web, applications mobiles, intégration IA, automatisation n8n, marketing digital et génération de leads pour les PME. Découvrez nos prestations."
+	image="/images/og/services.jpg"
+	title="Nos services : site internet, application, agent IA, SEO"
+	description="Création de site internet, application mobile, agent IA, automatisation et référencement Google : choisissez selon votre objectif et votre budget."
 	jsonLd={{
 		'@context': 'https://schema.org',
 		'@type': 'ItemList',
@@ -23,13 +24,9 @@
 	}}
 />
 
-<PageHead title="Nos services digitaux" text="De la stratégie à la mise en ligne : site web, application mobile, intelligence artificielle, automatisation et marketing. Choisissez un service pour découvrir ce qu’il comprend, pour qui il est fait et comment on travaille." shape="nodes" />
+<PageHead title="Nos services web, mobile et IA" text="Site internet, application mobile, agent IA, automatisation et référencement Google. Partez de votre objectif, voyez le prix de départ, demandez un devis gratuit." shape="nodes" />
 
-<section class="list">
-	<div class="wrap">
-		<ServiceList items={servicePages} />
-	</div>
-</section>
+<ServiceFinder lang="fr" full />
 
 <section class="method" aria-labelledby="method-title">
 	<div class="wrap">

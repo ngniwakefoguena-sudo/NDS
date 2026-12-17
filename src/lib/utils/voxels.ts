@@ -22,6 +22,22 @@ export async function mountVoxels(canvas: HTMLCanvasElement, opt: { shape: strin
 		canvas.classList.add('on');
 		return scene;
 	} catch {
-		return null; // Pas de WebGL : la page reste complète sans la scène
+		return canvas.isConnected ? fallback(canvas, opt) : null;
 	}
+}
+
+/** Navigateur sans 3D (WebGL absent) : image fixe de la même forme, à la même place. */
+function fallback(canvas: HTMLCanvasElement, opt: { shape: string; tone?: string; side?: number }): VoxelScene {
+	const st = canvas.style;
+	st.backgroundRepeat = 'no-repeat';
+	const setShape = (name: string, tone = 'neon') => { st.backgroundImage = `url(/images/3d/${name}-${tone}.webp)`; };
+	const setSide = (v: number) => {
+		st.backgroundSize = v ? 'auto 84%' : 'contain';
+		st.backgroundPosition = v > 0 ? '100% 50%' : v < 0 ? '0% 50%' : '50% 50%';
+	};
+	setShape(opt.shape, opt.tone);
+	setSide(opt.side ?? 0);
+	canvas.classList.add('on');
+	const none = () => {};
+	return { setShape, setSide, burst: none, step: none, destroy: none };
 }

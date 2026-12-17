@@ -56,31 +56,6 @@
 	const more = $derived(en ? moreEn : moreFr);
 </script>
 
-<!-- SVG Wave Transition -->
-<div class="wave-container" aria-hidden="true">
-	<svg
-		viewBox="0 0 1440 120"
-		preserveAspectRatio="none"
-		xmlns="http://www.w3.org/2000/svg"
-		class="wave-svg"
-	>
-		<path
-			d="M0,120 L0,60 C120,80 240,100 360,90 C480,80 600,30 720,20 C840,10 960,40 1080,55 C1200,70 1320,85 1380,90 L1440,95 L1440,120 Z"
-			fill="#080e06"
-		/>
-		<path
-			d="M0,120 L0,80 C160,95 320,105 480,95 C640,85 800,50 960,45 C1120,40 1280,65 1360,75 L1440,80 L1440,120 Z"
-			fill="#080e06"
-			opacity="0.6"
-		/>
-		<path
-			d="M0,120 L0,95 C200,105 400,115 600,105 C800,95 1000,65 1200,60 C1300,57 1380,65 1440,70 L1440,120 Z"
-			fill="#080e06"
-			opacity="0.3"
-		/>
-	</svg>
-</div>
-
 <footer class="footer-main">
 	<div class="footer-content">
 		<!-- Three-column grid -->
@@ -99,7 +74,7 @@
 				<a href={en ? '/en' : '/'} class="brand-block">
 					<div class="logo-wrapper">
 						<img
-							src="/images/logo-sm.webp"
+							src="/images/logo-mark.webp"
 							alt="Norbert Digital Service"
 							width="80"
 							height="80"
@@ -213,39 +188,21 @@
 </footer>
 
 <style>
-	/* ─── Wave ─── */
-	/* La vague recouvre le bas de la section précédente : transition propre
-	   que la page se termine sur fond clair ou sur un bandeau sombre. */
-	.wave-container {
-		width: 100%;
-		overflow: hidden;
-		line-height: 0;
-		margin-top: -80px;
-		pointer-events: none;
-		margin-bottom: -2px;
-		position: relative;
-		z-index: 1;
-	}
-	.wave-svg {
-		display: block;
-		width: 100%;
-		height: 80px;
-	}
-
 	/* ─── Footer Main ─── */
 	.footer-main {
-		background: #080e06;
+		background: rgb(var(--night));
 		position: relative;
 		z-index: 0;
 	}
 
 	.footer-content {
-		max-width: 72rem;
+		max-width: 80rem;
 		margin: 0 auto;
 		padding: 3.5rem 1.5rem 2.5rem;
 	}
 
 	/* ─── Grid ─── */
+	.col-brand { order: -1; }
 	.footer-grid {
 		display: grid;
 		grid-template-columns: 1fr;
@@ -254,7 +211,7 @@
 
 	@media (min-width: 768px) {
 		.footer-grid {
-			grid-template-columns: 1fr 1.4fr 1fr;
+			grid-template-columns: 1.5fr 1fr 1fr;
 			gap: 2rem;
 		}
 	}
@@ -263,8 +220,8 @@
 	.footer-col {
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		text-align: center;
+		align-items: flex-start;
+		text-align: left;
 	}
 
 	@media (min-width: 768px) {
@@ -272,51 +229,17 @@
 			align-items: flex-start;
 			text-align: left;
 		}
-		.col-brand {
-			align-items: center;
-			text-align: center;
-		}
-		.col-about {
-			align-items: flex-end;
-			text-align: right;
-		}
+		.col-brand { padding-right: 2rem; }
 	}
 
 	/* ─── Column Headings ─── */
 	.col-heading {
-		font-family: 'Space Grotesk', system-ui, sans-serif;
-		font-size: 0.85rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.15em;
-		color: #98c816;
-		margin-bottom: 1.5rem;
-		position: relative;
-		padding-bottom: 0.75rem;
+		font-family: 'Saira NDS', system-ui, sans-serif;
+		font-size: 1.35rem;
+		font-weight: 650;
+		color: rgb(var(--lime));
+		margin-bottom: 1rem;
 	}
-	.col-heading::after {
-		content: '';
-		position: absolute;
-		bottom: 0;
-		left: 50%;
-		transform: translateX(-50%);
-		width: 32px;
-		height: 2px;
-		background: linear-gradient(90deg, transparent, #98c816, transparent);
-		border-radius: 2px;
-	}
-	@media (min-width: 768px) {
-		.col-services .col-heading::after {
-			left: 0;
-			transform: none;
-		}
-		.col-about .col-heading::after {
-			left: auto;
-			right: 0;
-			transform: none;
-		}
-	}
-
 	/* ─── Links ─── */
 	.link-list {
 		list-style: none;
@@ -327,9 +250,9 @@
 		gap: 0.65rem;
 	}
 	.footer-link {
-		color: rgba(255, 255, 255, 0.6);
+		color: rgba(255, 255, 255, 0.78);
 		text-decoration: none;
-		font-size: 0.875rem;
+		font-size: 0.97rem;
 		transition: color 0.25s ease, padding-left 0.25s ease;
 		line-height: 1.6;
 	}
@@ -337,17 +260,10 @@
 		color: #ffffff;
 		padding-left: 4px;
 	}
-	@media (min-width: 768px) {
-		.col-about .footer-link:hover {
-			padding-left: 0;
-			padding-right: 4px;
-		}
-	}
 
 	/* ─── Brand Center ─── */
 	.brand-block {
 		display: flex;
-		flex-direction: column;
 		align-items: center;
 		gap: 0.75rem;
 		text-decoration: none;
@@ -356,20 +272,14 @@
 	.logo-wrapper {
 		width: 72px;
 		height: 72px;
-		border-radius: 50%;
+		border-radius: var(--r);
 		overflow: hidden;
-		box-shadow:
-			0 0 0 3px rgba(152, 200, 22, 0.4),
-			0 0 24px rgba(152, 200, 22, 0.15),
-			0 8px 32px rgba(0, 0, 0, 0.3);
+		
 		flex-shrink: 0;
 		transition: box-shadow 0.3s ease, transform 0.3s ease;
 	}
 	.brand-block:hover .logo-wrapper {
-		box-shadow:
-			0 0 0 3px rgba(152, 200, 22, 0.6),
-			0 0 32px rgba(152, 200, 22, 0.25),
-			0 8px 32px rgba(0, 0, 0, 0.3);
+		
 		transform: scale(1.05);
 	}
 	.logo-img {
@@ -380,28 +290,26 @@
 	.brand-text {
 		display: flex;
 		flex-direction: column;
-		align-items: center;
 		line-height: 1;
 	}
 	.brand-name {
-		font-family: 'Space Grotesk', system-ui, sans-serif;
+		font-family: 'Saira NDS', system-ui, sans-serif;
 		font-size: 1.35rem;
 		font-weight: 700;
 		color: #ffffff;
 		letter-spacing: -0.01em;
 	}
 	.brand-sub {
-		font-family: 'Space Grotesk', system-ui, sans-serif;
-		font-size: 0.7rem;
+		font-family: 'Saira NDS', system-ui, sans-serif;
+		font-size: 1rem;
 		font-weight: 600;
-		color: #98c816;
-		text-transform: uppercase;
-		letter-spacing: 0.25em;
+		color: rgb(var(--lime));
+		
 		margin-top: 0.25rem;
 	}
 	.brand-tagline {
-		color: rgba(255, 255, 255, 0.5);
-		font-size: 0.8rem;
+		color: rgba(255, 255, 255, 0.72);
+		font-size: 0.95rem;
 		line-height: 1.6;
 		max-width: 280px;
 		margin-bottom: 1.5rem;
@@ -435,42 +343,32 @@
 	/* Brand colors */
 	.social-linkedin {
 		background: #0077b5;
-		box-shadow: 0 4px 14px rgba(0, 119, 181, 0.35);
 	}
 	.social-linkedin:hover {
-		box-shadow: 0 6px 20px rgba(0, 119, 181, 0.55);
 	}
 
 	.social-facebook {
 		background: #1877f2;
-		box-shadow: 0 4px 14px rgba(24, 119, 242, 0.35);
 	}
 	.social-facebook:hover {
-		box-shadow: 0 6px 20px rgba(24, 119, 242, 0.55);
 	}
 
 	.social-instagram {
 		background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-		box-shadow: 0 4px 14px rgba(225, 48, 108, 0.35);
 	}
 	.social-instagram:hover {
-		box-shadow: 0 6px 20px rgba(225, 48, 108, 0.55);
 	}
 
 	.social-tiktok {
-		background: #111111;
-		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+		background: #2c3226;
 	}
 	.social-tiktok:hover {
-		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
 	}
 
 	.social-whatsapp {
 		background: #25d366;
-		box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
 	}
 	.social-whatsapp:hover {
-		box-shadow: 0 6px 20px rgba(37, 211, 102, 0.55);
 	}
 
 	/* ─── Email ─── */
@@ -478,13 +376,13 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		color: rgba(255, 255, 255, 0.5);
-		font-size: 0.8rem;
+		color: rgba(255, 255, 255, 0.72);
+		font-size: 0.95rem;
 		text-decoration: none;
 		transition: color 0.25s ease;
 	}
 	.email-link:hover {
-		color: #98c816;
+		color: rgb(var(--lime));
 	}
 	.email-icon {
 		width: 16px;
@@ -498,7 +396,7 @@
 		background: rgba(0, 0, 0, 0.15);
 	}
 	.copyright-inner {
-		max-width: 72rem;
+		max-width: 80rem;
 		margin: 0 auto;
 		padding: 1.25rem 1.5rem;
 		display: flex;
@@ -508,12 +406,12 @@
 		text-align: center;
 	}
 	.copyright-inner p {
-		color: rgba(255, 255, 255, 0.35);
-		font-size: 0.75rem;
+		color: rgba(255, 255, 255, 0.66);
+		font-size: 0.88rem;
 		margin: 0;
 	}
 	.copyright-inner strong {
-		color: rgba(255, 255, 255, 0.55);
+		color: #fff;
 		font-weight: 600;
 	}
 
@@ -521,12 +419,6 @@
 		.copyright-inner {
 			flex-direction: row;
 			justify-content: space-between;
-		}
-		.wave-svg {
-			height: 120px;
-		}
-		.wave-container {
-			margin-top: -120px;
 		}
 	}
 </style>

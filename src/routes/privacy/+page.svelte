@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '$lib/components/PageHead.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
 </script>
@@ -8,22 +9,11 @@
 	description="Politique de confidentialité de Norbert Digital Service concernant l'utilisation de nos services et intégrations WhatsApp."
 />
 
-<div class="relative min-h-screen pt-32 pb-24 overflow-hidden">
-	<!-- Background accents -->
-	<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] pointer-events-none" style="background: radial-gradient(ellipse, rgba(152,200,22,0.18) 0%, transparent 65%);"></div>
-	<div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(rgba(152,200,22,0.07) 1px, transparent 1px); background-size: 36px 36px;"></div>
+<PageHead title="Politique de confidentialité" text="Dernière mise à jour : {new Date().toLocaleDateString('fr-FR')}" shape="page" />
+
+<div class="relative pt-14 pb-24">
 
 	<div class="max-w-3xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
-		<div class="mb-12">
-			<div class="badge-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full w-fit mb-6">
-				<span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-				<span class="text-[11px] font-semibold text-accent tracking-widest uppercase">Légal</span>
-			</div>
-			<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-5 leading-[1.08]">
-				Politique de <span class="text-accent">Confidentialité</span>
-			</h1>
-			<p class="text-sm text-muted">Dernière mise à jour : {new Date().toLocaleDateString('fr-FR')}</p>
-		</div>
 
 		<div class="content-card rounded-3xl p-8 md:p-10 text-ink/90 leading-relaxed space-y-8">
 			
@@ -77,7 +67,7 @@
 				<h2 class="text-xl font-bold text-ink mb-4">6. Nous contacter</h2>
 				<p>
 					Pour toute question concernant cette politique ou pour exercer vos droits de suppression de données, vous pouvez contacter notre Délégué à la Protection des Données (DPO) à l'adresse suivante :<br>
-					<a href="mailto:{site.email}" class="text-accent font-semibold hover:underline mt-2 inline-block">{site.email}</a>
+					<a href="mailto:{site.email}" class="text-accent-2 font-semibold hover:underline mt-2 inline-block">{site.email}</a>
 				</p>
 			</section>
 
@@ -109,6 +99,6 @@
 		text-decoration: underline;
 	}
 	.content-card h2 {
-		font-family: 'Space Grotesk', sans-serif;
+		font-family: 'Saira NDS', sans-serif;
 	}
 </style>

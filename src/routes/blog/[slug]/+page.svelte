@@ -53,8 +53,8 @@
 />
 
 <div class="relative min-h-screen pt-32 pb-24 overflow-hidden">
-	<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] pointer-events-none" style="background: radial-gradient(ellipse, rgba(152,200,22,0.14) 0%, transparent 65%);"></div>
-	<div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(rgba(152,200,22,0.06) 1px, transparent 1px); background-size: 36px 36px;"></div>
+	<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] pointer-events-none" style="background: radial-gradient(ellipse, rgba(172, 222, 38,0.14) 0%, transparent 65%);"></div>
+	<div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(rgba(172, 222, 38,0.06) 1px, transparent 1px); background-size: 36px 36px;"></div>
 
 	<div class="max-w-3xl mx-auto px-6 lg:px-8 relative z-10">
 
@@ -124,10 +124,10 @@
 
 		<!-- CTA Demander un devis -->
 		<div class="devis-card rounded-3xl p-8 md:p-10 mt-16 relative overflow-hidden">
-			<div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at 30% 50%, rgba(152,200,22,0.13) 0%, transparent 65%);"></div>
+			<div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at 30% 50%, rgba(172, 222, 38,0.13) 0%, transparent 65%);"></div>
 			<div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
 				<div class="flex items-start gap-4">
-					<div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, rgb(152,200,22), rgb(112,160,8)); box-shadow: 0 6px 18px rgba(120,175,10,0.35);">
+					<div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, rgb(172, 222, 38), rgb(112,160,8)); box-shadow: 0 6px 18px rgba(120,175,10,0.35);">
 						<FileText class="w-5 h-5 text-white" />
 					</div>
 					<div>
@@ -166,22 +166,22 @@
 		color: rgb(var(--muted));
 	}
 	.tag-pill {
-		background: rgba(152,200,22,0.10);
-		border: 1px solid rgba(152,200,22,0.22);
-		color: #8cba12;
+		background: rgba(172, 222, 38,0.10);
+		border: 1px solid rgba(172, 222, 38,0.22);
+		color: rgb(var(--accent-2));
 	}
 
 	/* Contenu prose */
 	.prose-content :global(h2) {
-		font-family: 'Space Grotesk', sans-serif;
+		font-family: 'Saira NDS', sans-serif;
 		font-size: 1.4rem;
 		font-weight: 700;
 		color: rgb(var(--ink));
 		margin: 2.5rem 0 0.75rem;
-		letter-spacing: -0.02em;
+		letter-spacing: -0.01em;
 	}
 	.prose-content :global(h3) {
-		font-family: 'Space Grotesk', sans-serif;
+		font-family: 'Saira NDS', sans-serif;
 		font-size: 1.1rem;
 		font-weight: 700;
 		color: rgb(var(--ink));
@@ -221,7 +221,7 @@
 	/* Images dans les paragraphes */
 	.prose-content :global(img) {
 		width: 100%;
-		border-radius: 1rem;
+		border-radius: var(--r);
 		margin: 1.5rem 0 0.5rem;
 		box-shadow: 0 8px 32px rgba(80,110,20,0.12);
 		display: block;
@@ -257,7 +257,7 @@
 		font-size: 0.875rem;
 	}
 	.prose-content :global(th) {
-		background: rgba(152,200,22,0.08);
+		background: rgba(172, 222, 38,0.08);
 		color: rgb(var(--ink));
 		font-weight: 600;
 		padding: 0.6rem 0.9rem;
@@ -270,10 +270,10 @@
 		border: 1px solid var(--glass-border);
 	}
 	.prose-content :global(code) {
-		background: rgba(152,200,22,0.08);
-		border: 1px solid rgba(152,200,22,0.20);
+		background: rgba(172, 222, 38,0.08);
+		border: 1px solid rgba(172, 222, 38,0.20);
 		padding: 0.15em 0.4em;
-		border-radius: 0.4em;
+		border-radius: var(--r-s);
 		font-size: 0.85em;
 		color: rgb(var(--ink));
 	}
@@ -285,14 +285,14 @@
 		font-style: italic;
 	}
 	.prose-content :global(a:not(:has(img))) {
-		color: #8cba12;
+		color: rgb(var(--accent-2));
 		text-decoration: underline;
-		text-decoration-color: rgba(152,200,22,0.4);
+		text-decoration-color: rgba(172, 222, 38,0.4);
 		text-underline-offset: 3px;
 		transition: text-decoration-color 0.2s;
 	}
 	.prose-content :global(a:not(:has(img)):hover) {
-		text-decoration-color: rgba(152,200,22,0.9);
+		text-decoration-color: rgba(172, 222, 38,0.9);
 	}
 
 	/* CTA devis */
@@ -300,11 +300,11 @@
 		background: var(--glass-bg);
 		backdrop-filter: blur(16px);
 		-webkit-backdrop-filter: blur(16px);
-		border: 1px solid rgba(152,200,22,0.22);
+		border: 1px solid rgba(172, 222, 38,0.22);
 		box-shadow: 0 8px 32px rgba(120,175,10,0.10), inset 0 1px 0 rgba(255,255,255,0.8);
 	}
 	.btn-devis {
-		background: linear-gradient(150deg, rgb(175,220,25), rgb(152,200,22), rgb(112,160,8));
+		background: rgb(var(--night));
 		box-shadow: 0 6px 20px rgba(120,175,10,0.40);
 		border-top: 1px solid rgba(255,255,255,0.25);
 		transition: opacity 0.2s, transform 0.2s;

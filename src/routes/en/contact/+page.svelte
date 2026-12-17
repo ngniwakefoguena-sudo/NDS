@@ -137,7 +137,7 @@
 	.grid { display: grid; gap: 3rem; align-items: start; }
 	@media (min-width: 1024px) { .grid { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; } }
 	.kicker { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--accent-2)); margin-bottom: 0.9rem; }
-	.title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; color: rgb(var(--ink)); margin: 0 0 1.2rem; }
+	.title { font-family: 'Saira NDS', sans-serif; font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; color: rgb(var(--ink)); margin: 0 0 1.2rem; }
 	.lead { font-size: 1.08rem; line-height: 1.7; color: rgb(var(--muted)); margin: 0 0 1.6rem; }
 	.points { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; gap: 0.7rem; color: rgb(var(--ink)); }
 	.points li { display: flex; align-items: center; gap: 0.6rem; }
@@ -145,22 +145,22 @@
 	.direct { display: grid; gap: 0.6rem; }
 	.direct a { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: rgb(var(--ink)); }
 	.direct a:hover { color: rgb(var(--accent-2)); }
-	.card { background: rgb(var(--mist)); border: 1px solid rgb(var(--line) / 0.08); border-radius: 1.5rem; padding: 1.8rem; box-shadow: 0 24px 60px rgba(40, 70, 10, 0.08); }
+	.card { background: rgb(var(--mist)); border: 1px solid rgb(var(--line) / 0.08); border-radius: var(--r); padding: 1.8rem; box-shadow: 0 24px 60px rgba(40, 70, 10, 0.08); }
 	form { display: grid; gap: 1rem; }
 	.row { display: grid; gap: 1rem; }
 	@media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
 	label { display: grid; gap: 0.4rem; font-size: 0.88rem; font-weight: 600; color: rgb(var(--ink)); }
-	input, select, textarea { width: 100%; padding: 0.8rem 0.95rem; border-radius: 0.9rem; border: 1px solid rgb(var(--line) / 0.14); background: rgb(var(--bg)); color: rgb(var(--ink)); font: inherit; font-weight: 400; }
+	input, select, textarea { width: 100%; padding: 0.8rem 0.95rem; border-radius: var(--r); border: 1px solid rgb(var(--line) / 0.14); background: rgb(var(--bg)); color: rgb(var(--ink)); font: inherit; font-weight: 400; }
 	input:focus, select:focus, textarea:focus { outline: 2px solid rgb(var(--accent)); outline-offset: 1px; }
 	.opt { font-weight: 400; color: rgb(var(--muted)); }
-	.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.95rem 1.5rem; border: 0; border-radius: 999px; background: rgb(var(--accent)); color: rgb(var(--night)); font-weight: 700; cursor: pointer; }
+	.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.95rem 1.5rem; border: 0; border-radius: var(--r); background: rgb(var(--accent)); color: rgb(var(--night)); font-weight: 700; cursor: pointer; }
 	.btn:disabled { opacity: 0.6; }
 	.err { color: #c0392b; font-size: 0.9rem; margin: 0; }
 	.legal { font-size: 0.8rem; color: rgb(var(--muted)); margin: 0; }
 	.legal a { text-decoration: underline; }
 	.done { display: grid; justify-items: center; gap: 0.6rem; text-align: center; padding: 2rem 0; color: rgb(var(--ink)); }
 	.done :global(svg) { color: rgb(var(--accent-2)); }
-	.done h2 { font-family: 'Space Grotesk', sans-serif; margin: 0; }
+	.done h2 { font-family: 'Saira NDS', sans-serif; margin: 0; }
 	.again { background: none; border: 0; text-decoration: underline; color: rgb(var(--muted)); cursor: pointer; }
-	.wa-big { background:#25D366 !important; color:#fff !important; font-weight:700; padding:.7rem 1rem; border-radius:999px; }
+	.wa-big { background:#25D366 !important; color:#fff !important; font-weight:700; padding:.7rem 1rem; border-radius: var(--r); }
 </style>

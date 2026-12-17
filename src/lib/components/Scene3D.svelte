@@ -20,7 +20,7 @@
 </div>
 
 <style>
-	.scene { position: relative; width: 100%; border-radius: 2rem; overflow: hidden; box-shadow: 0 30px 70px rgba(30, 50, 5, 0.18); }
+	.scene { position: relative; width: 100%; border-radius: var(--r); overflow: hidden; box-shadow: 0 30px 70px rgba(30, 50, 5, 0.18); }
 	img, video { display: block; width: 100%; height: 100%; object-fit: cover; }
 	video { position: absolute; inset: 0; }
 </style>

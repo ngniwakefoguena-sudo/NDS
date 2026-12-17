@@ -1,10 +1,11 @@
 <script lang="ts">
+	import PageHead from '$lib/components/PageHead.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { Lightbulb, Shield, Users } from 'lucide-svelte';
 	import { onMount } from 'svelte';
 
 	const values = [
-		{ icon: Lightbulb, title: 'Innovation', description: 'We use the latest technologies to build lasting solutions that set you apart.', iconBg: 'linear-gradient(135deg, rgb(152,200,22), rgb(112,160,8))' },
+		{ icon: Lightbulb, title: 'Innovation', description: 'We use the latest technologies to build lasting solutions that set you apart.', iconBg: 'linear-gradient(135deg, rgb(172, 222, 38), rgb(112,160,8))' },
 		{ icon: Shield, title: 'Reliability', description: 'Tested code, stable deployments, clear documentation. We deliver what we promise, on time.', iconBg: 'linear-gradient(135deg, #10b981, #06b6d4)' },
 		{ icon: Users, title: 'Closeness', description: 'One dedicated contact, regular check-ins and full transparency throughout every project, wherever you are.', iconBg: 'linear-gradient(135deg, #f59e0b, #ef4444)' },
 	];
@@ -55,34 +56,15 @@
 	description="Norbert Digital Service is an independent digital agency: multichannel marketing strategy, website development, AI and automation for businesses worldwide, 100% remote."
 />
 
-<div class="relative min-h-screen pt-32 pb-24 overflow-hidden" style="background: rgb(var(--bg));">
-	<div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 36px 36px;"></div>
+<PageHead title="A team passionate about digital" text="Founded by hands-on developers and designers, Norbert Digital Service helps businesses around the world with their digital transformation, fully remote." shape="nds">
+	<p class="more">Our mission: deliver innovative, reliable and scalable solutions that measurably improve our clients’ performance, without unnecessary jargon.</p>
+	<a class="b" href="/en/contact">Work with us</a>
+</PageHead>
+
+<div class="relative pt-16 pb-24">
 
 	<div class="max-w-5xl mx-auto px-6 lg:px-8 relative z-10">
 
-		<!-- Header -->
-		<div class="mb-20">
-			<div class="badge-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full border w-fit mb-6">
-				<span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-				<span class="text-[11px] font-semibold text-accent tracking-widest uppercase">Our story</span>
-			</div>
-			<div class="grid md:grid-cols-2 gap-12 items-start">
-				<div>
-					<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-6 leading-[1.08]">
-						A team passionate about
-						<span class="bg-clip-text text-transparent" style="background-image: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-2)));">digital</span>
-					</h1>
-					<a href="/en/contact" class="btn-pill inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-semibold text-white text-sm">
-						Work with us
-						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-					</a>
-				</div>
-				<div class="flex flex-col gap-4">
-					<p class="text-sm text-muted leading-relaxed">Founded by hands-on developers and designers, Norbert Digital Service helps businesses around the world with their digital transformation, fully remote.</p>
-					<p class="text-sm text-muted leading-relaxed">Our mission: deliver innovative, reliable and scalable solutions that measurably improve our clients’ performance, without unnecessary jargon.</p>
-				</div>
-			</div>
-		</div>
 
 		<!-- Stats -->
 		<div id="stats-section" class="stats-card mb-20 p-10 md:p-12 rounded-3xl">
@@ -165,7 +147,7 @@
 		box-shadow: 0 8px 32px rgba(0,0,0,0.04);
 	}
 	.btn-pill {
-		background: linear-gradient(135deg, #98C816, #70A008);
+		background: rgb(var(--night));
 		box-shadow: 0 4px 14px rgba(120,175,10,0.3);
 		border: none;
 		transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;

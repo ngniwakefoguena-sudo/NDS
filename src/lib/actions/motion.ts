@@ -68,3 +68,20 @@ export function countUp(node: HTMLElement, duration = 1400) {
 
 	return { destroy: () => { io.disconnect(); node.textContent = original; } };
 }
+
+/** Incline l'élément en 3D vers le pointeur (souris uniquement). Usage : <div use:tilt={8}> */
+export function tilt(node: HTMLElement, max = 8) {
+	if (reduced() || !window.matchMedia('(hover: hover)').matches) return {};
+	const move = (e: PointerEvent) => {
+		const r = node.getBoundingClientRect();
+		const x = (e.clientX - r.left) / r.width - 0.5;
+		const y = (e.clientY - r.top) / r.height - 0.5;
+		node.classList.add('tilting');
+		node.style.transform = `perspective(900px) rotateX(${-y * max}deg) rotateY(${x * max}deg) translateZ(14px)`;
+	};
+	const leave = () => { node.classList.remove('tilting'); node.style.transform = ''; };
+	node.classList.add('tilt');
+	node.addEventListener('pointermove', move);
+	node.addEventListener('pointerleave', leave);
+	return { destroy() { node.removeEventListener('pointermove', move); node.removeEventListener('pointerleave', leave); } };
+}

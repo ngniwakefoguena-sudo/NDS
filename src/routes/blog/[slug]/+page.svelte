@@ -256,6 +256,10 @@
 		margin-bottom: 1.5rem;
 		font-size: 0.875rem;
 	}
+	/* Téléphone : un tableau trop large défile au lieu d'être coupé */
+	@media (max-width: 640px) {
+		.prose-content :global(table) { display: block; overflow-x: auto; }
+	}
 	.prose-content :global(th) {
 		background: rgba(172, 222, 38,0.08);
 		color: rgb(var(--ink));

@@ -149,6 +149,7 @@ export const services: Service[] = [
 			],
 			pricing: { from: '3 000 €', text: ['Une première version d\'application (MVP) démarre à 3 000 €. Elle contient les écrans essentiels, fonctionne sur iOS et Android grâce à Flutter et peut être publiée sur l\'App Store et Google Play.', 'Le prix évolue selon le nombre d\'écrans, les comptes utilisateurs, le paiement, la géolocalisation, les notifications et le back-office d\'administration. Commencer par un MVP permet de tester votre idée auprès de vrais utilisateurs avant d\'investir davantage.', 'Le planning est défini au cadrage, étape par étape (maquettes, développement, tests, publication). Vous recevez un devis gratuit et détaillé sous 24 h.'] },
 			articles: [
+				'publier-une-application-sur-google-play-et-app-store-prix-etapes-delais',
 				'combien-coute-vraiment-une-application-mobile-en-2026-le-vrai-prix-selon-votre-besoin',
 				'application-mobile-ou-site-web-responsive-pwa-comment-choisir-le-bon-format-pour-votre-projet',
 				'comment-rediger-un-cahier-des-charges-pour-votre-site-web-ou-application-modele-et-checklist',

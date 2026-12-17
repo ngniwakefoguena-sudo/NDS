@@ -1,10 +1,11 @@
 <script lang="ts">
+	import PageHead from '$lib/components/PageHead.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { Lightbulb, Shield, Users } from 'lucide-svelte';
 	import { onMount } from 'svelte';
 
 	const values = [
-		{ icon: Lightbulb, title: 'Innovation', description: 'Nous adoptons les technologies les plus récentes pour construire des solutions durables et différenciantes.', iconBg: 'linear-gradient(135deg, rgb(152,200,22), rgb(112,160,8))' },
+		{ icon: Lightbulb, title: 'Innovation', description: 'Nous adoptons les technologies les plus récentes pour construire des solutions durables et différenciantes.', iconBg: 'linear-gradient(135deg, rgb(172, 222, 38), rgb(112,160,8))' },
 		{ icon: Shield, title: 'Fiabilité', description: 'Code testé, déploiements stables, documentation soignée. On livre ce qu\'on promet, dans les délais.', iconBg: 'linear-gradient(135deg, #10b981, #06b6d4)' },
 		{ icon: Users, title: 'Proximité', description: 'Un interlocuteur dédié, des points réguliers, une vraie transparence tout au long de chaque projet.', iconBg: 'linear-gradient(135deg, #f59e0b, #ef4444)' },
 	];
@@ -55,34 +56,15 @@
 	description="Norbert Digital Service, agence digitale indépendante : stratégie marketing multicanale, création de sites web, IA et automatisation pour les entreprises du monde entier, à distance."
 />
 
-<div class="relative min-h-screen pt-32 pb-24 overflow-hidden" style="background: rgb(var(--bg));">
-	<div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 36px 36px;"></div>
+<PageHead title="Une équipe passionnée par le digital" text="Fondée par des développeurs et designers issus du terrain, Norbert Digital Service accompagne les entreprises dans leur transformation numérique." shape="nds">
+	<p class="more">Notre mission : livrer des solutions innovantes, fiables et évolutives qui améliorent concrètement la performance de nos clients, sans jargon inutile.</p>
+	<a class="b" href="/contact">Travailler avec nous</a>
+</PageHead>
+
+<div class="relative pt-16 pb-24">
 
 	<div class="max-w-5xl mx-auto px-6 lg:px-8 relative z-10">
 
-		<!-- Header -->
-		<div class="mb-20">
-			<div class="badge-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full border w-fit mb-6">
-				<span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-				<span class="text-[11px] font-semibold text-accent tracking-widest uppercase">Notre histoire</span>
-			</div>
-			<div class="grid md:grid-cols-2 gap-12 items-start">
-				<div>
-					<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-6 leading-[1.08]">
-						Une équipe passionnée par le
-						<span class="bg-clip-text text-transparent" style="background-image: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-2)));">digital</span>
-					</h1>
-					<a href="/contact" class="btn-pill inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-semibold text-white text-sm">
-						Travailler avec nous
-						<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-					</a>
-				</div>
-				<div class="flex flex-col gap-4">
-					<p class="text-sm text-muted leading-relaxed">Fondée par des développeurs et designers issus du terrain, Norbert Digital Service accompagne les entreprises dans leur transformation numérique.</p>
-					<p class="text-sm text-muted leading-relaxed">Notre mission : livrer des solutions innovantes, fiables et évolutives qui améliorent concrètement la performance de nos clients, sans jargon inutile.</p>
-				</div>
-			</div>
-		</div>
 
 		<!-- Stats -->
 		<div id="stats-section" class="stats-card mb-20 p-10 md:p-12 rounded-3xl">
@@ -165,7 +147,7 @@
 		box-shadow: 0 8px 32px rgba(0,0,0,0.04);
 	}
 	.btn-pill {
-		background: linear-gradient(135deg, #98C816, #70A008);
+		background: rgb(var(--night));
 		box-shadow: 0 4px 14px rgba(120,175,10,0.3);
 		border: none;
 		transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;

@@ -8,12 +8,11 @@
 	<div class="topbar-inner">
 		<div class="topbar-left">
 			<span class="topbar-item">
-				<svg class="topbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-				{en ? 'Ads · SEO/GEO · Design' : 'Ads SEO/GEO Créa'}
+				{en ? 'Ads, SEO/GEO and design' : 'Publicité, SEO/GEO et création'}
 			</span>
-			<span class="topbar-separator">★</span>
+			
 			<span class="topbar-item topbar-highlight">{en ? 'Free quote within 24h' : 'Devis gratuit sous 24h'}</span>
-			<span class="topbar-separator">🌍</span>
+			
 			<span class="topbar-item">{en ? '30+ clients served' : '+30 clients accompagnés'}</span>
 		</div>
 		<div class="topbar-right">
@@ -27,10 +26,10 @@
 
 <style>
 	.topbar {
-		background: #000000;
+		background: rgb(var(--night));
 		color: rgba(255, 255, 255, 0.75);
-		font-size: 12px;
-		font-family: 'Inter', system-ui, sans-serif;
+		font-size: 13px;
+		font-family: 'Instrument Sans', system-ui, sans-serif;
 		height: 36px;
 		position: fixed;
 		top: 0;
@@ -54,7 +53,7 @@
 	.topbar-left {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 1.4rem;
 		overflow-x: auto;
 		white-space: nowrap;
 		scrollbar-width: none;
@@ -70,7 +69,7 @@
 	}
 
 	.topbar-highlight {
-		color: #f5c542;
+		color: rgb(var(--lime));
 		font-weight: 600;
 	}
 

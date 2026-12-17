@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '$lib/components/PageHead.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
 	import { ArrowUpRight } from 'lucide-svelte';
@@ -16,7 +17,7 @@
 	let active = $state('tous');
 
 	const catColors: Record<string, { bg: string; border: string; text: string }> = {
-		fullstack: { bg: 'rgba(152,200,22,0.10)', border: 'rgba(152,200,22,0.22)', text: '#8cba12' },
+		fullstack: { bg: 'rgba(172, 222, 38,0.10)', border: 'rgba(172, 222, 38,0.22)', text: 'rgb(var(--accent-2))' },
 		mobile:    { bg: 'rgba(6,182,212,0.10)',  border: 'rgba(6,182,212,0.22)',  text: '#0891b2' },
 		ai:        { bg: 'rgba(168,85,247,0.10)', border: 'rgba(168,85,247,0.22)', text: '#9333ea' },
 		data:      { bg: 'rgba(16,185,129,0.10)', border: 'rgba(16,185,129,0.22)', text: '#059669' },
@@ -43,34 +44,22 @@
 	}}
 />
 
-<div class="relative min-h-screen pt-32 pb-24 overflow-hidden">
-	<div class="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none" style="background: radial-gradient(circle, rgba(152,200,22,0.15) 0%, transparent 65%);"></div>
-	<div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(rgba(152,200,22,0.07) 1px, transparent 1px); background-size: 36px 36px;"></div>
+<PageHead title="Our work" text="Real projects, delivered for real businesses, from startups to large companies." shape="site" />
+
+<div class="relative pt-14 pb-24">
 
 	<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
 
-		<div class="text-center mb-14">
-			<div class="badge-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full w-fit mb-6">
-				<span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-				<span class="text-[11px] font-semibold text-accent tracking-widest uppercase">Portfolio</span>
-			</div>
-			<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-5">
-				Our <span class="bg-clip-text text-transparent" style="background-image: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-2)));">Work</span>
-			</h1>
-			<p class="text-base text-muted max-w-xl mx-auto leading-relaxed">
-				Real projects, delivered for real businesses, from startups to large companies.
-			</p>
-			<p class="text-sm text-muted max-w-2xl mx-auto leading-relaxed mt-4">
+		<p class="text-base text-muted max-w-2xl leading-relaxed mb-10">
 				Business websites and web platforms, iOS and Android apps, AI assistants, automations and data collection:
 				each project shows the need, the technologies used and our role. See also our
 				<a href="/en/services/website-development" class="underline text-ink">website development</a>,
 				<a href="/en/services/mobile-app-development" class="underline text-ink">mobile app development</a> and
 				<a href="/en/services/artificial-intelligence" class="underline text-ink">AI development</a> services.
 			</p>
-		</div>
 
 		<!-- Filter tabs -->
-		<div class="flex items-center justify-center gap-2 mb-12 flex-wrap">
+		<div class="flex items-center gap-2 mb-12 flex-wrap">
 			{#each categories as cat}
 				<button
 					onclick={() => (active = cat.key)}
@@ -100,7 +89,7 @@
 									class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
 								/>
 							{:else}
-								<div class="w-full h-full flex items-center justify-center" style="background: rgba(152,200,22,0.06);">
+								<div class="w-full h-full flex items-center justify-center" style="background: rgba(172, 222, 38,0.06);">
 									<span class="text-5xl opacity-25">🖥</span>
 								</div>
 							{/if}
@@ -124,10 +113,10 @@
 								{/each}
 							</div>
 							<div class="project-footer flex items-center justify-between pt-3">
-								<span class="text-xs font-semibold text-accent">View project &rarr;</span>
+								<span class="text-xs font-semibold text-accent-2">View project &rarr;</span>
 								<div class="w-7 h-7 rounded-full flex items-center justify-center transition-all group-hover:scale-110"
-									style="background: rgba(152,200,22,0.12); border: 1px solid rgba(152,200,22,0.22);">
-									<ArrowUpRight class="w-3.5 h-3.5 text-accent" />
+									style="background: rgba(172, 222, 38,0.12); border: 1px solid rgba(172, 222, 38,0.22);">
+									<ArrowUpRight class="w-3.5 h-3.5 text-accent-2" />
 								</div>
 							</div>
 						</div>
@@ -156,7 +145,7 @@
 		box-shadow: 0 4px 14px rgba(80,110,20,0.09), inset 0 1px 0 rgba(255,255,255,1);
 	}
 	.active-tab {
-		background: linear-gradient(150deg, rgb(175,220,25), rgb(152,200,22), rgb(112,160,8));
+		background: rgb(var(--night));
 		color: white;
 		box-shadow: 0 6px 20px rgba(120,175,10,0.38), 0 2px 6px rgba(120,175,10,0.18);
 		border-top: 1px solid rgba(255,255,255,0.25);
@@ -182,7 +171,7 @@
 	}
 	.project-footer { border-top: 1px solid var(--glass-border-xs); }
 	.btn-pill {
-		background: linear-gradient(150deg, rgb(175,220,25), rgb(152,200,22), rgb(112,160,8));
+		background: rgb(var(--night));
 		box-shadow: 0 8px 28px rgba(120,175,10,0.42), 0 2px 8px rgba(120,175,10,0.18);
 		border-top: 1px solid rgba(255,255,255,0.25);
 		transition: opacity 0.2s, transform 0.2s;

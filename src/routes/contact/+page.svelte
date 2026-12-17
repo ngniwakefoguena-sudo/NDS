@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '$lib/components/PageHead.svelte';
 	import FollowUs from '$lib/components/FollowUs.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { Send, Mail, Clock, CircleCheck, Phone, CalendarDays } from 'lucide-svelte';
@@ -183,25 +184,12 @@
 	description="Demandez un devis gratuit pour votre site internet, application mobile, chatbot IA ou automatisation. Accompagnement à distance partout dans le monde, réponse sous 24h par formulaire, téléphone ou WhatsApp."
 />
 
-<div class="relative min-h-screen pt-32 pb-24 overflow-hidden">
-	<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] pointer-events-none" style="background: radial-gradient(ellipse, rgba(152,200,22,0.18) 0%, transparent 65%);"></div>
-	<div class="absolute inset-0 pointer-events-none" style="background-image: radial-gradient(rgba(152,200,22,0.07) 1px, transparent 1px); background-size: 36px 36px;"></div>
+<PageHead title="Prêt à lancer votre projet ?" text="Décrivez votre besoin, nous vous répondons sous 24h avec une proposition adaptée." shape="envelope" />
+
+<div class="relative pt-14 pb-24">
 
 	<div class="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 relative z-10">
 
-		<div class="text-center mb-14">
-			<div class="badge-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full w-fit mb-6">
-				<span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-				<span class="text-[11px] font-semibold text-accent tracking-widest uppercase">Contactez-nous</span>
-			</div>
-			<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-5 leading-[1.08]">
-				Prêt à lancer votre
-				<span class="bg-clip-text text-transparent" style="background-image: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-2)));">projet ?</span>
-			</h1>
-			<p class="text-base text-muted max-w-lg mx-auto leading-relaxed">
-				Décrivez votre besoin, nous vous répondons sous 24h avec une proposition adaptée.
-			</p>
-		</div>
 
 		<div class="grid lg:grid-cols-3 gap-8 items-start">
 
@@ -232,12 +220,12 @@
 				</div>
 
 				<div class="info-card rounded-2xl p-5 flex items-start gap-4">
-					<div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(152,200,22,0.12); border: 1px solid rgba(152,200,22,0.22);">
-						<Mail class="w-4 h-4 text-accent" />
+					<div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(172, 222, 38,0.12); border: 1px solid rgba(172, 222, 38,0.22);">
+						<Mail class="w-4 h-4 text-accent-2" />
 					</div>
 					<div>
 						<p class="text-xs font-semibold text-ink mb-0.5">Email direct</p>
-						<a href="mailto:{site.email}" class="text-xs text-muted hover:text-accent transition-colors">{site.email}</a>
+						<a href="mailto:{site.email}" class="text-xs text-muted hover:text-accent-2 transition-colors">{site.email}</a>
 					</div>
 				</div>
 
@@ -264,12 +252,12 @@
 
 			<!-- Formulaire -->
 			<div class="lg:col-span-2 form-card rounded-3xl p-7 md:p-9 relative overflow-hidden">
-				<div class="absolute -top-20 -right-20 w-56 h-56 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(152,200,22,0.10) 0%, transparent 70%);"></div>
+				<div class="absolute -top-20 -right-20 w-56 h-56 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(172, 222, 38,0.10) 0%, transparent 70%);"></div>
 
 				{#if success}
 					<div class="relative z-10 flex flex-col items-center justify-center gap-4 py-12 text-center">
-						<div class="w-14 h-14 rounded-full flex items-center justify-center" style="background: rgba(152,200,22,0.12); border: 1px solid rgba(152,200,22,0.30);">
-							<CircleCheck class="w-7 h-7 text-accent" />
+						<div class="w-14 h-14 rounded-full flex items-center justify-center" style="background: rgba(172, 222, 38,0.12); border: 1px solid rgba(172, 222, 38,0.30);">
+							<CircleCheck class="w-7 h-7 text-accent-2" />
 						</div>
 						<h2 class="text-lg font-bold text-ink">Message envoyé !</h2>
 						<p class="text-sm text-muted max-w-xs">Nous reviendrons vers vous sous 24h ouvrées avec une proposition adaptée à votre besoin.</p>
@@ -287,7 +275,7 @@
 						<p class="text-xs text-muted">Pour une réponse encore plus rapide.</p>
 						<button
 							onclick={() => (success = false)}
-							class="mt-2 text-xs font-semibold text-accent underline underline-offset-2"
+							class="mt-2 text-xs font-semibold text-accent-2 underline underline-offset-2"
 						>Envoyer un autre message</button>
 					</div>
 				{:else}
@@ -383,7 +371,7 @@
 								class="reunion-toggle w-full flex items-center justify-between px-4 py-3 text-sm font-semibold transition-colors"
 							>
 								<span class="flex items-center gap-2">
-									<CalendarDays class="w-4 h-4 text-accent" />
+									<CalendarDays class="w-4 h-4 text-accent-2" />
 									Programmer une réunion <span class="text-muted font-normal text-xs">(optionnel)</span>
 								</span>
 								<span class="toggle-chevron text-muted transition-transform {wantsMeeting ? 'rotate-180' : ''}">
@@ -497,7 +485,7 @@
 		background: transparent;
 	}
 	.reunion-toggle:hover {
-		background: rgba(152,200,22,0.05);
+		background: rgba(172, 222, 38,0.05);
 	}
 	.toggle-chevron {
 		display: inline-flex;
@@ -507,7 +495,7 @@
 		transform: rotate(180deg);
 	}
 	.btn-pill {
-		background: linear-gradient(150deg, rgb(175,220,25), rgb(152,200,22), rgb(112,160,8));
+		background: rgb(var(--night));
 		box-shadow: 0 8px 28px rgba(120,175,10,0.42), 0 2px 8px rgba(120,175,10,0.18);
 		border-top: 1px solid rgba(255,255,255,0.25);
 		transition: opacity 0.2s, transform 0.2s;

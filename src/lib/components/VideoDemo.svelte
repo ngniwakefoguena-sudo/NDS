@@ -57,11 +57,11 @@
 	.vd { padding: 4.5rem 0; background: rgb(var(--bg)); }
 	.vd-wrap { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem; text-align: center; }
 	.vd-kicker { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--accent-2)); margin-bottom: .8rem; }
-	.vd-title { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; margin: 0 0 .75rem; }
+	.vd-title { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -0.01em; margin: 0 0 .75rem; }
 	.vd-text { max-width: 620px; margin: 0 auto 1.75rem; opacity: .75; }
-	.vd-frame { border-radius: 22px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.45); background: #0c110d; aspect-ratio: 16 / 9; }
+	.vd-frame { border-radius: var(--r); overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.45); background: #0c110d; aspect-ratio: 16 / 9; }
 	.vertical .vd-frame { aspect-ratio: 9 / 16; max-width: 340px; margin: 0 auto; }
-	.vd-cta { display: inline-flex; align-items: center; margin-top: 1.5rem; padding: .85rem 1.5rem; border-radius: 999px; font-weight: 700; background: rgb(var(--accent)); color: #0c110d; transition: transform .2s; }
+	.vd-cta { display: inline-flex; align-items: center; margin-top: 1.5rem; padding: .85rem 1.5rem; border-radius: var(--r); font-weight: 700; background: rgb(var(--accent)); color: #0c110d; transition: transform .2s; }
 	.vd-cta:hover { transform: translateY(-2px); }
 	video { width: 100%; height: 100%; display: block; object-fit: cover; }
 </style>

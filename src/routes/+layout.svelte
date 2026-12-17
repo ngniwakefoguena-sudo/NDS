@@ -1,6 +1,5 @@
 <script lang="ts">
 	import QuickContact from '$lib/components/QuickContact.svelte';
-	import TechBackground from '$lib/components/TechBackground.svelte';
 
 	import '../app.css';
 	import Navbar from '$lib/components/Navbar.svelte';
@@ -179,12 +178,10 @@
 </svelte:head>
 
 
-<TechBackground />
-
 <div class="min-h-screen flex flex-col">
 	<TopBar />
 	<Navbar />
-	<main class="flex-grow">
+	<main class="flex-grow" style="overflow-x: clip">
 		{@render children()}
 	</main>
 	<Footer />

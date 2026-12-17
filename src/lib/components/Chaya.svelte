@@ -315,7 +315,7 @@
 </div>
 
 <style>
-	.chaya { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; font-family: 'Inter', system-ui, sans-serif; }
+	.chaya { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60; font-family: 'Instrument Sans', system-ui, sans-serif; }
 
 	.launcher {
 		position: relative;
@@ -346,7 +346,7 @@
 		font-size: 0.65rem;
 		font-weight: 700;
 		padding: 0.15rem 0.45rem;
-		border-radius: 999px;
+		border-radius: var(--r);
 		background: rgb(var(--night));
 		color: rgb(var(--accent));
 	}
@@ -383,7 +383,7 @@
 		height: min(36rem, calc(100vh - 8rem));
 		display: flex;
 		flex-direction: column;
-		border-radius: 1.4rem;
+		border-radius: var(--r);
 		overflow: hidden;
 		background: rgb(var(--bg));
 		border: 1px solid rgb(var(--line) / 0.08);
@@ -408,10 +408,10 @@
 		flex-shrink: 0;
 	}
 	.who { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-	.who strong { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; }
+	.who strong { font-family: 'Saira NDS', sans-serif; font-size: 1rem; }
 	.who span { font-size: 0.72rem; color: rgba(255, 255, 255, 0.65); display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.online { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; display: inline-block; flex-shrink: 0; }
-	.reset { color: rgba(255, 255, 255, 0.7); padding: 0.4rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); display: grid; place-items: center; }
+	.reset { color: rgba(255, 255, 255, 0.7); padding: 0.4rem; border-radius: var(--r); border: 1px solid rgba(255, 255, 255, 0.2); display: grid; place-items: center; }
 	.reset:hover { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
 	.close { color: rgba(255, 255, 255, 0.8); padding: 0.25rem; }
 	.close:hover { color: #fff; }
@@ -430,7 +430,7 @@
 	.bubble {
 		max-width: 85%;
 		padding: 0.65rem 0.9rem;
-		border-radius: 1rem;
+		border-radius: var(--r);
 		font-size: 0.88rem;
 		line-height: 1.5;
 		word-wrap: break-word;
@@ -451,7 +451,7 @@
 	.chips button {
 		font-size: 0.8rem;
 		padding: 0.45rem 0.8rem;
-		border-radius: 999px;
+		border-radius: var(--r);
 		background: rgb(var(--bg));
 		border: 1px solid rgb(var(--accent) / 0.5);
 		color: rgb(var(--ink));
@@ -472,7 +472,7 @@
 		resize: none;
 		max-height: 7rem;
 		padding: 0.6rem 0.8rem;
-		border-radius: 0.9rem;
+		border-radius: var(--r);
 		border: 1px solid rgb(var(--line) / 0.12);
 		background: rgb(var(--mist));
 		color: rgb(var(--ink));

@@ -30,11 +30,11 @@
 </aside>
 
 <style>
-	.follow { margin: 3rem auto; max-width: 48rem; padding: 1.75rem 1.5rem; border-radius: 20px; text-align: center; border: 1px solid rgb(var(--accent) / 0.3); background: linear-gradient(135deg, rgb(var(--accent) / 0.1), rgb(var(--accent-2) / 0.06)); }
-	.follow-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--accent-2)); }
-	.follow-title { font-size: 1.5rem; font-weight: 800; margin: 0.35rem 0; color: rgb(var(--ink)); }
+	.follow { margin: 3rem auto; max-width: 48rem; padding: 1.75rem 1.5rem; border-radius: var(--r); text-align: center; border: 2px solid rgb(var(--ink) / 0.16); background: rgb(var(--surface-2)); }
+	.follow-kicker { font-size: 0.95rem; font-weight: 600; color: rgb(var(--accent-2)); }
+	.follow-title { font-size: 2rem; font-weight: 700; line-height: 1.1; margin: 0.35rem 0; color: rgb(var(--ink)); }
 	.follow-text { opacity: 0.8; margin: 0 auto 1.2rem; max-width: 34rem; line-height: 1.55; }
 	.follow-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
-	.follow-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.15rem; border-radius: 999px; background: var(--c); color: #fff; font-weight: 700; font-size: 0.92rem; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 6px 18px color-mix(in srgb, var(--c) 35%, transparent); }
+	.follow-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.15rem; border-radius: var(--r); background: var(--c); color: #fff; font-weight: 700; font-size: 0.92rem; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
 	.follow-btn:hover { transform: translateY(-2px); }
 </style>

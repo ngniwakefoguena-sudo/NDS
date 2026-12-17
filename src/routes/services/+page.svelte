@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageHead from '$lib/components/PageHead.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import ServiceList from '$lib/components/ServiceList.svelte';
 	import { servicePages, process } from '$lib/data/services';
@@ -22,15 +23,7 @@
 	}}
 />
 
-<section class="head">
-	<div class="wrap">
-		<h1 class="title">Nos services digitaux</h1>
-		<p class="lead">
-			De la stratégie à la mise en ligne : site web, application mobile, intelligence artificielle, automatisation et
-			marketing. Choisissez un service pour découvrir ce qu’il comprend, pour qui il est fait et comment on travaille.
-		</p>
-	</div>
-</section>
+<PageHead title="Nos services digitaux" text="De la stratégie à la mise en ligne : site web, application mobile, intelligence artificielle, automatisation et marketing. Choisissez un service pour découvrir ce qu’il comprend, pour qui il est fait et comment on travaille." shape="nodes" />
 
 <section class="list">
 	<div class="wrap">
@@ -66,10 +59,10 @@
 	.head { padding: 9rem 0 3rem; background: rgb(var(--bg)); }
 	@media (max-width: 767px) { .head { padding-top: 7rem; } }
 	.title {
-		font-family: 'Space Grotesk', sans-serif;
+		font-family: 'Saira NDS', sans-serif;
 		font-size: clamp(2.6rem, 8vw, 5.5rem);
 		font-weight: 700;
-		letter-spacing: -0.04em;
+		letter-spacing: -0.01em;
 		line-height: 0.95;
 		color: rgb(var(--ink));
 		margin: 0 0 1.5rem;
@@ -89,10 +82,10 @@
 
 	.method { background: rgb(var(--mist)); padding: 5rem 0 9rem; }
 	.h2 {
-		font-family: 'Space Grotesk', sans-serif;
+		font-family: 'Saira NDS', sans-serif;
 		font-size: clamp(1.8rem, 4vw, 2.8rem);
 		font-weight: 700;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.01em;
 		color: rgb(var(--ink));
 		margin: 0 0 2.5rem;
 	}
@@ -107,10 +100,10 @@
 		place-items: center;
 		background: rgb(var(--accent));
 		color: rgb(var(--night));
-		font-family: 'Space Grotesk', sans-serif;
+		font-family: 'Saira NDS', sans-serif;
 		font-weight: 700;
 	}
-	.steps h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0.4rem 0 0.35rem; }
+	.steps h3 { font-family: 'Saira NDS', sans-serif; font-size: 1.1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0.4rem 0 0.35rem; }
 	.steps p { font-size: 0.93rem; color: rgb(var(--muted)); line-height: 1.6; margin: 0; }
 	.end {
 		margin-top: 3.5rem;
@@ -128,7 +121,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.9rem 1.5rem;
-		border-radius: 999px;
+		border-radius: var(--r);
 		background: rgb(var(--accent));
 		color: rgb(var(--night));
 		font-weight: 600;

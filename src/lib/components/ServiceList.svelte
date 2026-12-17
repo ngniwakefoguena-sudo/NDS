@@ -50,7 +50,7 @@
 	.svc-icon {
 		width: 3rem;
 		height: 3rem;
-		border-radius: 0.9rem;
+		border-radius: var(--r);
 		display: grid;
 		place-items: center;
 		background: rgb(var(--accent) / 0.14);
@@ -63,10 +63,10 @@
 		.svc-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
 	}
 	.svc-title {
-		font-family: 'Space Grotesk', sans-serif;
+		font-family: 'Saira NDS', sans-serif;
 		font-size: clamp(1.15rem, 2.2vw, 1.6rem);
 		font-weight: 600;
-		letter-spacing: -0.02em;
+		letter-spacing: -0.01em;
 		color: rgb(var(--ink));
 		line-height: 1.2;
 	}

@@ -51,22 +51,22 @@
 	.err { background: rgb(var(--mist)); padding: 9rem 1.25rem 9rem; }
 	.inner { max-width: 40rem; margin: 0 auto; text-align: center; }
 	.code {
-		font-family: 'Space Grotesk', sans-serif;
+		font-family: 'Saira NDS', sans-serif;
 		font-size: clamp(4rem, 14vw, 7rem);
 		font-weight: 700;
 		line-height: 1;
-		letter-spacing: -0.05em;
+		letter-spacing: -0.01em;
 		color: rgb(var(--accent));
 		margin: 0 0 1rem;
 	}
-	h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); color: rgb(var(--ink)); margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+	h1 { font-family: 'Saira NDS', sans-serif; font-size: clamp(1.4rem, 3vw, 2rem); color: rgb(var(--ink)); margin: 0 0 0.75rem; letter-spacing: -0.01em; }
 	.lead { color: rgb(var(--muted)); line-height: 1.6; margin: 0 0 1.75rem; }
 	.ctas { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 2rem; }
-	.btn, .btn-line { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1.3rem; border-radius: 999px; font-weight: 600; font-size: 0.93rem; }
+	.btn, .btn-line { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.75rem 1.3rem; border-radius: var(--r); font-weight: 600; font-size: 0.93rem; }
 	.btn { background: rgb(var(--ink)); color: rgb(var(--bg)); }
 	.btn:hover { background: rgb(var(--accent-2)); }
 	.btn-line { border: 1px solid rgb(var(--line) / 0.15); color: rgb(var(--ink)); background: rgb(var(--bg)); }
 	.links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
-	.links a { display: inline-block; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid rgb(var(--line) / 0.12); font-size: 0.85rem; color: rgb(var(--ink)); background: rgb(var(--bg)); }
+	.links a { display: inline-block; padding: 0.4rem 0.9rem; border-radius: var(--r); border: 1px solid rgb(var(--line) / 0.12); font-size: 0.85rem; color: rgb(var(--ink)); background: rgb(var(--bg)); }
 	.links a:hover { border-color: rgb(var(--accent)); }
 </style>

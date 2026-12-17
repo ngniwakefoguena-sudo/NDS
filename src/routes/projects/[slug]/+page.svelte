@@ -7,7 +7,7 @@
 	let { data }: { data: PageData } = $props();
 
 	const catColors: Record<string, { bg: string; border: string; text: string; gradient: string }> = {
-		fullstack: { bg: 'rgba(140,186,18,0.12)', border: 'rgba(140,186,18,0.25)', text: '#8cba12', gradient: 'linear-gradient(135deg, #8cba12, #a5d610)' },
+		fullstack: { bg: 'rgba(140,186,18,0.12)', border: 'rgba(140,186,18,0.25)', text: 'rgb(var(--accent-2))', gradient: 'linear-gradient(135deg, rgb(var(--accent-2)), #a5d610)' },
 		mobile:    { bg: 'rgba(8,145,178,0.12)',  border: 'rgba(8,145,178,0.25)',  text: '#0891b2', gradient: 'linear-gradient(135deg, #0891b2, #22d3ee)' },
 		ai:        { bg: 'rgba(147,51,234,0.12)', border: 'rgba(147,51,234,0.25)', text: '#9333ea', gradient: 'linear-gradient(135deg, #9333ea, #c084fc)' },
 		cat_data:  { bg: 'rgba(5,150,105,0.12)',  border: 'rgba(5,150,105,0.25)',  text: '#059669', gradient: 'linear-gradient(135deg, #059669, #34d399)' },
@@ -295,12 +295,7 @@
 	.hero-overlay {
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(
-			to top,
-			rgba(0, 0, 0, 0.75) 0%,
-			rgba(0, 0, 0, 0.35) 40%,
-			rgba(0, 0, 0, 0.15) 100%
-		);
+		background: linear-gradient(180deg, rgb(var(--night) / 0.35), rgb(var(--night) / 0.96) 88%);
 		z-index: 1;
 	}
 
@@ -313,7 +308,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.5rem 1rem;
-		border-radius: 9999px;
+		border-radius: var(--r);
 		background: rgba(255, 255, 255, 0.15);
 		backdrop-filter: blur(12px);
 		-webkit-backdrop-filter: blur(12px);
@@ -350,7 +345,7 @@
 	.hero-badge {
 		display: inline-block;
 		padding: 0.3rem 0.85rem;
-		border-radius: 9999px;
+		border-radius: var(--r);
 		font-size: 0.6875rem;
 		font-weight: 700;
 		text-transform: uppercase;
@@ -364,9 +359,9 @@
 		font-weight: 800;
 		color: #fff;
 		line-height: 1.2;
-		letter-spacing: -0.02em;
+		letter-spacing: -0.01em;
 		margin: 0 0 0.5rem;
-		font-family: 'Space Grotesk', system-ui, sans-serif;
+		font-family: 'Saira NDS', system-ui, sans-serif;
 	}
 	@media (min-width: 768px) {
 		.hero-title { font-size: 2.5rem; }
@@ -432,7 +427,7 @@
 	.card {
 		background: rgb(var(--surface));
 		border: 1px solid rgba(0, 0, 0, 0.06);
-		border-radius: 1rem;
+		border-radius: var(--r);
 		padding: 1.75rem;
 		transition: box-shadow 0.3s ease, transform 0.3s ease;
 		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -499,7 +494,7 @@
 		display: inline-flex;
 		align-items: center;
 		padding: 0.375rem 0.875rem;
-		border-radius: 9999px;
+		border-radius: var(--r);
 		font-size: 0.8125rem;
 		font-weight: 600;
 		border: 1px solid;
@@ -515,7 +510,7 @@
 		display: inline-flex;
 		align-items: center;
 		padding: 0.3rem 0.75rem;
-		border-radius: 9999px;
+		border-radius: var(--r);
 		font-size: 0.75rem;
 		font-weight: 500;
 		background: rgba(0, 0, 0, 0.04);
@@ -539,7 +534,7 @@
 		justify-content: center;
 		gap: 0.5rem;
 		padding: 0.75rem 1.25rem;
-		border-radius: 0.75rem;
+		border-radius: var(--r-s);
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: #fff;
@@ -557,7 +552,7 @@
 	.cta-sidebar-card {
 		background: rgb(var(--surface));
 		border: 1px solid rgba(0, 0, 0, 0.06);
-		border-radius: 1rem;
+		border-radius: var(--r);
 		padding: 1.75rem;
 		text-align: center;
 		transition: box-shadow 0.3s, transform 0.3s;
@@ -573,7 +568,7 @@
 		justify-content: center;
 		width: 3rem;
 		height: 3rem;
-		border-radius: 0.75rem;
+		border-radius: var(--r-s);
 		margin-bottom: 1rem;
 	}
 	.cta-sidebar-text {
@@ -585,7 +580,7 @@
 	.cta-sidebar-btn {
 		display: block;
 		padding: 0.75rem 1.25rem;
-		border-radius: 0.75rem;
+		border-radius: var(--r-s);
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: #fff;
@@ -608,7 +603,7 @@
 	.cta-bottom-inner {
 		background: rgb(var(--surface));
 		border: 1px solid rgba(0, 0, 0, 0.06);
-		border-radius: 1.25rem;
+		border-radius: var(--r);
 		padding: 3rem 2rem;
 		text-align: center;
 		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -618,8 +613,8 @@
 		font-weight: 800;
 		color: rgb(var(--ink));
 		margin: 0 0 0.75rem;
-		letter-spacing: -0.02em;
-		font-family: 'Space Grotesk', system-ui, sans-serif;
+		letter-spacing: -0.01em;
+		font-family: 'Saira NDS', system-ui, sans-serif;
 	}
 	@media (min-width: 768px) {
 		.cta-bottom-title { font-size: 1.75rem; }
@@ -648,7 +643,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 0.8rem 2rem;
-		border-radius: 0.75rem;
+		border-radius: var(--r-s);
 		font-size: 0.9375rem;
 		font-weight: 700;
 		color: #fff;
@@ -666,7 +661,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.8rem 1.5rem;
-		border-radius: 0.75rem;
+		border-radius: var(--r-s);
 		font-size: 0.875rem;
 		font-weight: 600;
 		color: rgb(var(--muted));

@@ -7,8 +7,6 @@
 	let isDark = $state(false);
 	let menuOpen = $state(false);
 	let scrolled = $state(false);
-	// L'accueil a désormais un haut de page clair : texte sombre partout
-	const heroMode = false;
 
 	onMount(() => {
 		isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -62,30 +60,28 @@
 
 <nav
 	class="fixed left-0 w-full z-50 transition-all duration-300 nav-bar"
-	style={scrolled
-		? 'background: var(--glass-bg-strong); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid var(--glass-border); box-shadow: 0 4px 24px rgba(80,110,20,0.09);'
-		: 'background: transparent;'}
+	class:scrolled
 >
 	<div class="max-w-7xl mx-auto px-6 lg:px-8 h-[68px] flex items-center justify-between">
 
 		<!-- Logo -->
 		<a href={en ? '/en' : '/'} class="flex items-center gap-2.5">
 			<div class="logo-ring w-9 h-9 rounded-full overflow-hidden flex-shrink-0">
-				<img src="/images/logo-sm.webp" alt="" fetchpriority="high" class="w-full h-full object-cover" width="80" height="80" />
+				<img src="/images/logo-mark.webp" alt="" fetchpriority="high" class="w-full h-full object-cover" width="80" height="80" />
 			</div>
-			<div class="flex flex-col leading-none" style="font-family: 'Space Grotesk', sans-serif;">
-			<span class="text-[15px] font-bold tracking-tight transition-colors duration-300" style="{heroMode ? 'color: #ffffff;' : 'color: rgb(var(--ink));'}">Norbert</span>
-				<span class="text-[11px] font-semibold tracking-widest uppercase transition-colors duration-300" style="{heroMode ? 'color: rgba(255,255,255,0.65);' : 'color: rgb(var(--muted));'}">Digital Service</span>
+			<div class="flex flex-col leading-none" style="font-family: 'Saira NDS', sans-serif;">
+			<span class="text-[18px] font-bold">Norbert</span>
+				<span class="text-[13px] font-medium">Digital Service</span>
 			</div>
 		</a>
 
 		<!-- Desktop links -->
 		<div class="hidden xl:flex items-center gap-5">
 			{#each links as link}
-				<a href={link.href} class="text-[14px] font-medium whitespace-nowrap transition-colors duration-200" style="font-family: 'Space Grotesk', sans-serif; {heroMode ? 'color: rgba(255,255,255,0.85);' : 'color: rgb(var(--muted));'}" onmouseenter={(e) => e.currentTarget.style.color = heroMode ? '#ffffff' : 'rgb(var(--ink))'} onmouseleave={(e) => e.currentTarget.style.color = heroMode ? 'rgba(255,255,255,0.85)' : 'rgb(var(--muted))'}>{link.label}</a>
+				<a href={link.href} class="text-[14px] font-medium whitespace-nowrap nav-link" aria-current={page.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>
 			{/each}
 
-			<div class="h-4 w-px" style="background: var(--glass-border);"></div>
+			
 
 			<!-- WhatsApp -->
 			<a
@@ -103,8 +99,7 @@
 
 			<button
 				onclick={toggleTheme}
-				class="p-1.5 rounded-lg transition-colors text-muted hover:text-ink"
-				style="background: var(--glass-bg); border: 1px solid var(--glass-border);"
+				class="p-1.5 rounded-lg transition-colors "
 				aria-label={en ? 'Toggle theme' : 'Basculer le thème'}
 			>
 				{#if isDark}
@@ -123,15 +118,14 @@
 
 			<a
 				href={contactHref}
-				class="px-5 py-2 rounded-lg text-[14px] font-semibold text-white whitespace-nowrap transition-opacity hover:opacity-85"
-				style="background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-2))); box-shadow: 0 6px 20px rgba(120,175,10,0.40);"
+				class="b nav-cta"
 			>
 				{cta}
 			</a>
 		</div>
 
 		<!-- Mobile burger -->
-		<button class="xl:hidden p-2 transition-colors" style="{heroMode ? 'color: #ffffff;' : 'color: rgb(var(--muted));'}" onclick={() => (menuOpen = !menuOpen)} aria-label={menuOpen ? (en ? "Close menu" : "Fermer le menu") : (en ? "Open menu" : "Ouvrir le menu")}>
+		<button class="xl:hidden p-2 transition-colors" onclick={() => (menuOpen = !menuOpen)} aria-label={menuOpen ? (en ? "Close menu" : "Fermer le menu") : (en ? "Open menu" : "Ouvrir le menu")}>
 			{#if menuOpen}<X class="w-6 h-6" />{:else}<Menu class="w-6 h-6" />{/if}
 		</button>
 	</div>
@@ -140,13 +134,13 @@
 	{#if menuOpen}
 		<div
 			class="xl:hidden absolute left-0 w-full flex flex-col gap-1 p-4 mobile-menu"
-			style="background: rgb(var(--surface)); border-bottom: 1px solid var(--glass-border); box-shadow: 0 8px 32px rgba(80,110,20,0.15);"
+			
 		>
 			{#each links as link}
 				<a
 					href={link.href}
 					onclick={() => (menuOpen = false)}
-					class="px-4 py-2.5 rounded-xl text-[14px] font-medium text-muted hover:text-ink transition-all"
+					class="m-link"
 				>{link.label}</a>
 			{/each}
 			<div class="h-px my-2" style="background: var(--glass-border);"></div>
@@ -172,33 +166,26 @@
 			<a
 				href={contactHref}
 				onclick={() => (menuOpen = false)}
-				class="mt-2 text-center py-2.5 rounded-lg text-[14px] font-semibold text-white"
-				style="background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-2)));"
+				class="b lime mt-2"
 			>{cta}</a>
 		</div>
 	{/if}
+	<span class="scan-line" aria-hidden="true"></span>
 </nav>
 
 <style>
-	.nav-bar {
-		top: 36px;
-	}
-	.mobile-menu {
-		top: 68px;
-	}
-	.lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.2rem; height: 2rem; padding: 0 0.6rem; border-radius: 0.5rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: rgb(var(--ink)); background: var(--glass-bg); border: 1px solid var(--glass-border); transition: border-color 0.2s; }
-	.lang-switch:hover { border-color: rgb(var(--accent)); }
-	.logo-ring {
-		box-shadow: 0 0 0 2px rgba(152,200,22,0.45), 0 4px 14px rgba(80,110,20,0.20);
-	}
-	.wa-btn {
-		background: rgba(37, 211, 102, 0.10);
-		border: 1px solid rgba(37, 211, 102, 0.25);
-		color: #16a34a;
-		transition: background 0.2s, transform 0.2s;
-	}
-	.wa-btn:hover {
-		background: rgba(37, 211, 102, 0.18);
-		transform: translateY(-1px);
-	}
+	.nav-bar { top: 36px; color: #f2f5ec; background: rgb(var(--night) / 0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgb(242 245 236 / 0.14); }
+	.scrolled, .nav-bar:has(.mobile-menu) { background: rgb(var(--night) / 0.94); }
+	.nav-link { font-size: 0.95rem; font-weight: 550; padding: 0.35rem 0; position: relative; }
+	.nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(var(--lime)); box-shadow: 0 0 12px rgb(var(--lime)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+	.nav-link:hover::after, .nav-link[aria-current]::after { transform: scaleX(1); }
+	.nav-cta { padding: 0.55rem 1rem; font-size: 0.95rem; box-shadow: none; white-space: nowrap; }
+	.nav-cta:hover { box-shadow: none; }
+	.mobile-menu { top: 68px; background: rgb(var(--night)); box-shadow: 0 1px 0 rgb(242 245 236 / 0.2); max-height: calc(100dvh - 104px); overflow-y: auto; transform-origin: top; animation: fold 0.45s cubic-bezier(0.2, 0.9, 0.25, 1); }
+	@keyframes fold { from { transform: perspective(900px) rotateX(-70deg); opacity: 0; } }
+	.m-link { font-family: 'Saira NDS', sans-serif; font-size: 1.5rem; font-weight: 650; line-height: 1.1; padding: 0.55rem 1rem; }
+	.lang-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; height: 2.1rem; padding: 0 0.6rem; border-radius: var(--r); font-size: 0.85rem; font-weight: 650; box-shadow: inset 0 0 0 2px currentColor; }
+	.logo-ring { border-radius: var(--r); }
+	.wa-btn { font-weight: 600; }
+	.wa-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
 </style>

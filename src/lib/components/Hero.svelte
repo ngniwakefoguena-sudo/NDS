@@ -2,17 +2,20 @@
 	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { ArrowRight, TrendingUp, Bot, Star, Rocket } from 'lucide-svelte';
+	import { ArrowRight, TrendingUp, Star, Rocket } from 'lucide-svelte';
 	import { countUp } from '$lib/actions/motion';
+	import { playInView } from '$lib/actions/playInView';
 
 	/* Le mot qui change dans le titre : ce que l'agence crée pour le client */
 	const words = ['site web', 'application mobile', 'automatisation', 'assistant IA', 'stratégie SEO'];
 	let index = $state(0);
 	let reduced = $state(false);
+	let motion = $state(false);
 
 	onMount(() => {
 		reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (reduced) return;
+		motion = true;
 		const timer = setInterval(() => (index = (index + 1) % words.length), 2600);
 		return () => clearInterval(timer);
 	});
@@ -58,15 +61,15 @@
 		<!-- Visuel : photo + cartes flottantes -->
 		<div class="visual" aria-hidden="true">
 			<div class="photo">
-				<img src="/images/hero-bg.webp" alt="" width="1200" height="1200" fetchpriority="high" decoding="async" />
+				<img src="/videos/accueil-3d.webp" alt="" width="1200" height="960" fetchpriority="high" decoding="async" />
+				<!-- Animation 3D : chargée après la page, remplacée par l'image fixe si la personne a réduit les animations -->
+				{#if motion}
+					<video src="/videos/accueil-3d.mp4" use:playInView muted loop playsinline preload="none" tabindex="-1"></video>
+				{/if}
 			</div>
 			<div class="float f1">
 				<span class="ico"><TrendingUp class="w-4 h-4" /></span>
 				<div><strong use:countUp>+40%</strong><small>de croissance moyenne</small></div>
-			</div>
-			<div class="float f2">
-				<span class="ico dark"><Bot class="w-4 h-4" /></span>
-				<div><strong>Réponse en 1 min</strong><small>grâce à l’IA, même la nuit</small></div>
 			</div>
 			<div class="float f3">
 				<span class="ico"><Rocket class="w-4 h-4" /></span>
@@ -236,9 +239,12 @@
 		content: '';
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(180deg, transparent 55%, rgb(var(--night) / 0.35));
+		box-shadow: inset 0 0 0 1px rgb(var(--night) / 0.06);
+		border-radius: inherit;
 	}
 	.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transform: scale(1.08); animation: zoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
+
+	.photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 	.float {
 		position: absolute;
@@ -267,9 +273,7 @@
 		color: rgb(var(--night));
 		flex-shrink: 0;
 	}
-	.ico.dark { background: rgb(var(--night)); color: rgb(var(--accent)); }
-	.f1 { left: 0; top: 12%; animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s both, bob 6s ease-in-out 1.4s infinite; }
-	.f2 { right: 0; top: 46%; animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s both, bob 7s ease-in-out 1.6s infinite reverse; }
+	.f1 { left: 0; top: 0; animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s both, bob 6s ease-in-out 1.4s infinite; }
 	.f3 { left: 8%; bottom: 0; animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s both, bob 6.5s ease-in-out 1.8s infinite; }
 
 	@media (max-width: 1023px) {
@@ -284,7 +288,6 @@
 		.float { padding: 0.55rem 0.75rem; }
 		.float strong { font-size: 0.9rem; }
 		.f1 { left: -0.25rem; }
-		.f2 { right: -0.25rem; }
 	}
 
 	@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }

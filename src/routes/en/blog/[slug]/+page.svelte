@@ -31,7 +31,7 @@
 			headline: data.post.title,
 			description: data.post.summary,
 			datePublished: data.post.date,
-			dateModified: data.post.updated ?? data.post.date,
+			dateModified: data.post.modified ?? data.post.date,
 			inLanguage: 'en-US',
 			image: data.post.cover ? (data.post.cover.startsWith('http') ? data.post.cover : `${site.url}${data.post.cover}`) : site.ogImage,
 			keywords: data.post.tags?.join(', '),
@@ -255,6 +255,10 @@
 		border-collapse: collapse;
 		margin-bottom: 1.5rem;
 		font-size: 0.875rem;
+	}
+	/* Téléphone : un tableau trop large défile au lieu d'être coupé */
+	@media (max-width: 640px) {
+		.prose-content :global(table) { display: block; overflow-x: auto; }
 	}
 	.prose-content :global(th) {
 		background: rgba(172, 222, 38,0.08);

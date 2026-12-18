@@ -11,6 +11,10 @@
 
 	onMount(() => {
 		isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+		const w = window as Window & { ndsReady?: boolean; ndsMenu?: boolean };
+		w.ndsReady = true;
+		if (w.ndsMenu) menuOpen = true; // touché avant la fin du chargement
+		document.querySelector<HTMLElement>('[data-menu]')?.style.removeProperty('opacity');
 
 		const onScroll = () => { scrolled = window.scrollY > 20; };
 		window.addEventListener('scroll', onScroll, { passive: true });
@@ -140,7 +144,7 @@
 		</div>
 
 		<!-- Mobile burger -->
-		<button class="xl:hidden p-2 transition-colors" onclick={() => (menuOpen = !menuOpen)} aria-label={menuOpen ? (en ? "Close menu" : "Fermer le menu") : (en ? "Open menu" : "Ouvrir le menu")}>
+		<button data-menu class="xl:hidden p-2 transition-colors" onclick={() => (menuOpen = !menuOpen)} aria-label={menuOpen ? (en ? "Close menu" : "Fermer le menu") : (en ? "Open menu" : "Ouvrir le menu")}>
 			{#if menuOpen}<X class="w-6 h-6" />{:else}<Menu class="w-6 h-6" />{/if}
 		</button>
 	</div>

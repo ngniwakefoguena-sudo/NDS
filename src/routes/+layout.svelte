@@ -6,8 +6,9 @@
 	import TopBar from '$lib/components/TopBar.svelte';
 	import { site } from '$lib/data/site';
 	import { onMount } from 'svelte';
-	import { beforeNavigate } from '$app/navigation';
-	import { updated } from '$app/state';
+	import { beforeNavigate, preloadCode } from '$app/navigation';
+	import { page } from '$app/state';
+	import { navigating, updated } from '$app/state';
 	import { trackContactClicks } from '$utils/track';
 
 	let { children } = $props();
@@ -28,6 +29,16 @@
 		else setTimeout(load, 1500);
 	});
 
+	// Une fois la page affichée, on prépare les pages du menu une par une : elles s'ouvrent aussitôt au toucher
+	onMount(() => {
+		const id = setTimeout(async () => {
+			const en = page.url.pathname.startsWith('/en');
+			for (const p of en ? ['/en/services', '/en/contact', '/en/projects', '/en/blog'] : ['/services', '/contact', '/projects', '/blog', '/services/creation-site-web'])
+				await preloadCode(p).catch(() => {});
+		}, 5000);
+		return () => clearTimeout(id);
+	});
+
 	const description = site.description;
 </script>
 
@@ -42,10 +53,8 @@
 	</script>
 
 	<!-- Favicon -->
-	<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
-	<link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
-	<link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
-	<link rel="shortcut icon" href="/favicon.png" />
+	<link rel="icon" type="image/png" sizes="64x64" href="/icone-64.png" />
+	<link rel="apple-touch-icon" sizes="180x180" href="/icone-180.png" />
 
 	<!-- SEO de base : titre, description, canonical et Open Graph sont gérés page par page par <Seo /> -->
 	<meta name="author" content={site.name} />
@@ -184,6 +193,9 @@
 </svelte:head>
 
 
+<!-- Réponse immédiate au toucher : la barre avance pendant que la page suivante arrive -->
+{#if navigating.to}<div class="nav-load" aria-hidden="true"></div>{/if}
+
 <div class="min-h-screen flex flex-col">
 	<TopBar />
 	<Navbar />
@@ -194,3 +206,8 @@
 </div>
 
 {#if ChayaComp}<ChayaComp />{/if}
+
+<style>
+	.nav-load { position: fixed; inset: 0 0 auto; height: 4px; z-index: 100; background: rgb(var(--lime)); transform-origin: left; animation: load 8s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+	@keyframes load { from { transform: scaleX(0.08); } to { transform: scaleX(0.95); } }
+</style>

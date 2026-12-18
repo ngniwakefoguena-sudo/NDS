@@ -40,7 +40,7 @@
 
 	onMount(() => {
 		const observer = new IntersectionObserver((entries) => {
-			if (entries[0].isIntersecting) {
+			if (entries.some((e) => e.isIntersecting)) {
 				statsVisible = true;
 				observer.disconnect();
 			}

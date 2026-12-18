@@ -40,8 +40,9 @@
 				scene = mount(canvas, sceneName ?? name, { step, en, start: scenes3d[name], auto: anim.on, touch, onready: () => (ready = true) });
 			} catch { failed = true; } // pas de 3D possible : l'image reste
 		};
-		const io = new IntersectionObserver(([e]) => {
-			if (!e.isIntersecting) return;
+		const io = new IntersectionObserver((es) => {
+			// Plusieurs changements peuvent arriver ensemble (défilement rapide) : on les regarde tous, pas seulement le premier
+			if (!es.some((e) => e.isIntersecting)) return;
 			io.disconnect();
 			const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1200 }) : setTimeout(start, 200));
 			if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });

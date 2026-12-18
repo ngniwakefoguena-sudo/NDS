@@ -34,4 +34,16 @@ function gitDates(): Plugin {
 	};
 }
 
-export default defineConfig({ plugins: [gitDates(), tailwindcss(), sveltekit()] });
+/**
+ * Chaque page ne télécharge que son propre code (trois fois moins qu'avant). Les petits morceaux partagés sont regroupés
+ * en deux fichiers : peu de fichiers par page, car le moteur de rendu de Google a un budget limité.
+ */
+const groupes = [
+	{ name: 'socle', test: /node_modules[\\/]/, priority: 20 },
+	{ name: 'commun', test: /[\\/]src[\\/]lib[\\/]/, minShareCount: 12, priority: 10 }
+];
+
+export default defineConfig({
+	plugins: [gitDates(), tailwindcss(), sveltekit()],
+	environments: { client: { build: { rolldownOptions: { output: { codeSplitting: { groups: groupes } } } } } }
+});

@@ -16,7 +16,7 @@
 	const image = $derived(`3d-parcours-${lang === 'en' ? 'en-' : ''}${step + 1}` as VisualName);
 
 	$effect(() => {
-		const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.35 });
+		const io = new IntersectionObserver((es) => (seen = es[es.length - 1].isIntersecting), { threshold: 0.35 });
 		io.observe(root);
 		return () => io.disconnect();
 	});
@@ -35,7 +35,7 @@
 			<h2 id="parcours-title">{t.title}</h2>
 			<p>{t.text}</p>
 		</div>
-		<div class="stage3d"><Stage name={image} scene="3d-parcours" {step} en={lang === 'en'} sizes="(min-width: 1000px) 50vw, 100vw" /></div>
+		<div class="stage3d"><Stage name={image} scene="3d-parcours" {step} en={lang === 'en'} sizes="(min-width: 1000px) 50vw, 70vw" /></div>
 		<div class="side">
 			<div class="times" role="group" aria-label={t.pick}>
 				{#each t.items as m, i (m.time)}

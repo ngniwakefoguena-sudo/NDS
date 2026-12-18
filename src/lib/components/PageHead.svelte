@@ -14,7 +14,7 @@
 			{#if text}<p>{text}</p>{/if}
 			{@render children?.()}
 		</div>
-		<div class="img"><Stage name={image} eager sizes="(min-width: 900px) 46vw, 92vw" /></div>
+		<div class="img"><Stage name={image} eager sizes="(min-width: 900px) 46vw, 66vw" /></div>
 	</div>
 </header>
 

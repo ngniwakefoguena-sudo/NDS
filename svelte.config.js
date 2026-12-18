@@ -18,7 +18,7 @@ const config = {
 		inlineStyleThreshold: 12000,
 		// Un seul fichier JavaScript au lieu d'une trentaine : le moteur de rendu de Google a un budget de fichiers limité,
 		// et un seul fichier non chargé faisait afficher la page d'erreur (avec « noindex ») à la place de l'article.
-		output: { bundleStrategy: 'single' },
+		output: { bundleStrategy: 'split' },
 		prerender: {
 			crawl: true,
 			handleUnseenRoutes: 'ignore',

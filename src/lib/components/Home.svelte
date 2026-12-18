@@ -100,7 +100,7 @@
 
 <section class="cta on-lime" aria-labelledby="cta-title">
 	<div class="in">
-		<div class="obj"><Pic name="contact" sizes="(min-width: 900px) 42vw, 92vw" /></div>
+		<div class="obj"><Pic name="3d-code" sizes="(min-width: 900px) 42vw, 92vw" /></div>
 		<div class="txt">
 			<h2 id="cta-title">{t.cta.title}</h2>
 			<p>{t.cta.text}</p>
@@ -118,13 +118,13 @@
 
 <style>
 	.in { max-width: 84rem; margin: 0 auto; padding: 0 1.25rem; }
-	h2 { font-size: clamp(1.9rem, 3.8vw, 3.3rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+	h2 { font-size: clamp(1.4rem, 2vw, 1.85rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
 	.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
 
 	.prod { padding: 4.5rem 0; background: rgb(var(--bg)); color: rgb(var(--ink)); overflow: hidden; }
 	.prod.ink { background: rgb(var(--night)); color: #f2f5ec; --ink: 242 245 236; }
 	.duo { display: grid; gap: 2.5rem; align-items: center; }
-	.prod p { margin: 1.2rem 0 0; font-size: 1.08rem; line-height: 1.6; max-width: 34rem; opacity: 0.85; }
+	.prod p { margin: 1.2rem 0 0; font-size: 1rem; line-height: 1.6; max-width: 34rem; opacity: 0.85; }
 	.prod ul { list-style: none; margin: 1.5rem 0 0; padding: 0; font-weight: 600; }
 	.prod li { padding: 0.8rem 0; border-top: 1px solid rgb(var(--ink) / 0.2); }
 	.prod li:last-child { border-bottom: 1px solid rgb(var(--ink) / 0.2); }
@@ -142,14 +142,14 @@
 	.guides { background: rgb(var(--bg)); padding: 4.5rem 0; }
 	.guides ul { list-style: none; margin: 0; padding: 0; display: grid; column-gap: 3rem; }
 	.guides li { border-top: 1px solid rgb(var(--ink) / 0.2); }
-	.guides a:not(.more) { display: block; padding: 1.15rem 0; font-weight: 600; font-size: 1.05rem; line-height: 1.4; transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1), color 0.3s; }
+	.guides a:not(.more) { display: block; padding: 1.15rem 0; font-weight: 600; font-size: 1rem; line-height: 1.4; transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1), color 0.3s; }
 	.guides a:not(.more):hover { transform: translateX(10px); color: rgb(var(--accent-2)); }
 
 	.cta { background: rgb(var(--bg)); padding: 0 0.6rem; }
 	.cta .in { background: rgb(var(--lime)); color: rgb(var(--night)); border-radius: 32px; padding: 0.6rem; display: grid; align-items: center; }
 	.obj { border-radius: 26px; overflow: hidden; aspect-ratio: 5 / 4; }
 	.txt { padding: 2rem 1rem 1.6rem; }
-	.txt p { margin: 1rem 0 0; font-size: 1.08rem; line-height: 1.55; max-width: 34rem; }
+	.txt p { margin: 1rem 0 0; font-size: 1rem; line-height: 1.55; max-width: 34rem; }
 	.follow-wrap { background: rgb(var(--bg)); padding: 1px 1.25rem; }
 	@media (max-width: 480px) { .btns .b { flex: 1 1 100%; } }
 

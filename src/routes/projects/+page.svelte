@@ -44,7 +44,7 @@
 	}}
 />
 
-<PageHead title="Nos réalisations web, mobile et IA" text="Des projets concrets, livrés pour de vraies entreprises, de la startup au grand compte." image="site" />
+<PageHead title="Nos réalisations web, mobile et IA" text="Des projets concrets, livrés pour de vraies entreprises, de la startup au grand compte." image="3d-projets" />
 
 <div class="relative pt-14 pb-24">
 
@@ -97,7 +97,7 @@
 
 						<div class="p-6 flex flex-col gap-4 flex-1">
 							<div class="flex items-start justify-between gap-3">
-								<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide flex-shrink-0" style="background: {c.bg}; border: 1px solid {c.border}; color: {c.text};">{project.category}</span>
+								<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wide flex-shrink-0" style="background: {c.bg}; border: 1px solid {c.border}; color: {c.text};">{project.category}</span>
 								<span class="text-xs text-muted">{project.year}</span>
 							</div>
 							<div class="flex-1">
@@ -109,7 +109,7 @@
 							{/if}
 							<div class="flex flex-wrap gap-1.5">
 								{#each project.stack as tech}
-									<span class="tech-pill px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-muted">{tech}</span>
+									<span class="tech-pill px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-muted">{tech}</span>
 								{/each}
 							</div>
 							<div class="project-footer flex items-center justify-between pt-3">

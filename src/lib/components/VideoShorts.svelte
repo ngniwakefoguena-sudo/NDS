@@ -38,7 +38,7 @@
 	.vs-wrap { max-width: 84rem; margin: 0 auto; padding: 0 1.25rem; }
 	@media (min-width: 768px) { .vs-wrap { padding: 0 2rem; } }
 	.vs-head { max-width: 46rem; margin: 0 0 2.75rem; }
-	.vs-title { font-size: clamp(1.9rem, 3.8vw, 3.3rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 .75rem; }
+	.vs-title { font-size: clamp(1.4rem, 2vw, 1.85rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 .75rem; }
 	.vs-text { opacity: .75; margin: 0; }
 	.vs-grid {
 		display: grid; gap: 1.25rem;
@@ -51,7 +51,7 @@
 	.vs-card { display: flex; flex-direction: column; }
 	.vs-frame { border-radius: var(--r); overflow: hidden; background: #0c110d; aspect-ratio: 9 / 16;  }
 	.vs-label { margin-top: .9rem; font-size: .92rem; font-weight: 600; color: rgb(var(--accent-2)); }
-	.vs-card-title { font-size: 1.1rem; font-weight: 650; line-height: 1.3; margin: .3rem 0 .5rem; }
+	.vs-card-title { font-size: 1rem; font-weight: 650; line-height: 1.3; margin: .3rem 0 .5rem; }
 	.vs-link { margin-top: auto; display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
 
 	@media (min-width: 1100px) { .vs-grid { grid-template-columns: repeat(5, 1fr); } }

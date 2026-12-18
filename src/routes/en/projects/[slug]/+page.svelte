@@ -354,7 +354,7 @@
 		font-family: 'Sora', system-ui, sans-serif;
 	}
 	@media (min-width: 768px) {
-		.hero-title { font-size: 2.5rem; }
+		.hero-title { font-size: 1.9rem; }
 	}
 
 	.hero-tagline {

@@ -88,7 +88,7 @@
 				{/each}
 			</div>
 
-			<h1 class="text-3xl md:text-4xl font-bold text-ink mb-5 leading-[1.1] tracking-tight">{data.post.title}</h1>
+			<h1 class="text-2xl md:text-3xl font-bold text-ink mb-5 leading-[1.1] tracking-tight">{data.post.title}</h1>
 			<p class="text-base text-muted leading-relaxed mb-10 border-l-2 pl-4" style="border-color: rgb(var(--accent));">{data.post.summary}</p>
 
 			<div class="prose-content">
@@ -182,7 +182,7 @@
 	}
 	.prose-content :global(h3) {
 		font-family: 'Sora', sans-serif;
-		font-size: 1.1rem;
+		font-size: 1rem;
 		font-weight: 700;
 		color: rgb(var(--ink));
 		margin: 1.8rem 0 0.5rem;

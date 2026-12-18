@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { paysVisual } from '$lib/data/images';
 	import PageHead from '$lib/components/PageHead.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
@@ -61,7 +62,7 @@
 	{jsonLd}
 />
 
-<PageHead title={`Agence web ${p.au} : votre site internet qui attire des clients`} text={`Création de site internet, application mobile, chatbot WhatsApp et référencement Google pour les entreprises de ${p.villes.slice(0, -1).join(', ')} et ${p.villes[p.villes.length - 1]}. Devis gratuit sous 24h.`} image="equipe">
+<PageHead title={`Agence web ${p.au} : votre site internet qui attire des clients`} text={`Création de site internet, application mobile, chatbot WhatsApp et référencement Google pour les entreprises de ${p.villes.slice(0, -1).join(', ')} et ${p.villes[p.villes.length - 1]}. Devis gratuit sous 24h.`} image={paysVisual[p.slug]}>
 	<div class="ctas">
 			<a href="/contact#formulaire" class="b">Demander un devis gratuit</a>
 			<a href={`https://wa.me/237659324756?text=${encodeURIComponent(`Bonjour Norbert, je souhaite un devis pour un projet ${p.au}.`)}`} target="_blank" rel="noopener" class="b line">Écrire sur WhatsApp</a>
@@ -147,7 +148,7 @@
 	.sec.mist { background: rgb(var(--mist)); }
 	@media (max-width: 767px) { .sec { padding: 3.75rem 0; } }
 	.kicker { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--accent-2)); margin-bottom: 0.9rem; }
-	.h2 { font-family: 'Sora', sans-serif; font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; color: rgb(var(--ink)); margin: 0 0 1rem; max-width: 26ch; }
+	.h2 { font-family: 'Sora', sans-serif; font-size: clamp(1.4rem, 2vw, 1.85rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; color: rgb(var(--ink)); margin: 0 0 1rem; max-width: 26ch; }
 	.sec-head { margin-bottom: 2.5rem; }
 	.sub { max-width: 46rem; color: rgb(var(--muted)); line-height: 1.7; margin: 0; }
 	h3 { font-family: 'Sora', sans-serif; }
@@ -156,9 +157,9 @@
 	@media (max-width: 767px) { .hero { padding: 7rem 0 3.75rem; } }
 	.glow { position: absolute; width: 46rem; height: 46rem; right: -12rem; top: -14rem; border-radius: 50%; background: radial-gradient(circle, rgb(var(--accent) / 0.3), transparent 65%); pointer-events: none; }
 	.hero .wrap { position: relative; }
-	.title { font-family: 'Sora', sans-serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; color: rgb(var(--ink)); margin: 0.4rem 0 1.4rem; max-width: 20ch; }
+	.title { font-family: 'Sora', sans-serif; font-size: clamp(1.65rem, 2.5vw, 2.4rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; color: rgb(var(--ink)); margin: 0.4rem 0 1.4rem; max-width: 20ch; }
 	.hl { background: linear-gradient(120deg, rgb(var(--accent-2)), rgb(var(--accent))); -webkit-background-clip: text; background-clip: text; color: transparent; }
-	.lead { max-width: 44rem; font-size: 1.08rem; line-height: 1.7; color: rgb(var(--muted)); margin: 0; }
+	.lead { max-width: 44rem; font-size: 1rem; line-height: 1.7; color: rgb(var(--muted)); margin: 0; }
 
 	.ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 	.ctas.center { justify-content: center; }
@@ -174,7 +175,7 @@
 	.card { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.6rem; border-radius: var(--r); background: rgb(var(--bg)); border: 1px solid rgb(var(--line) / 0.1); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
 	.card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgb(0 0 0 / 0.08); border-color: rgb(var(--accent) / 0.5); }
 	.ico { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--r); background: rgb(var(--accent) / 0.18); color: rgb(var(--ink)); }
-	.card h3 { margin: 0.4rem 0 0; font-size: 1.15rem; color: rgb(var(--ink)); }
+	.card h3 { margin: 0.4rem 0 0; font-size: 1rem; color: rgb(var(--ink)); }
 	.card p { margin: 0; color: rgb(var(--muted)); line-height: 1.6; font-size: 0.95rem; flex: 1; }
 	.more { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: 0.9rem; color: rgb(var(--accent-2)); }
 
@@ -198,7 +199,7 @@
 	.regions { display: grid; gap: 1.25rem; }
 	@media (min-width: 768px) { .regions { grid-template-columns: repeat(2, 1fr); } }
 	.region { padding: 1.5rem; border-radius: var(--r); background: rgb(var(--mist)); border: 1px solid rgb(var(--line) / 0.08); }
-	.region h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; font-size: 1.15rem; color: rgb(var(--ink)); }
+	.region h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; font-size: 1rem; color: rgb(var(--ink)); }
 	.region h3 :global(svg) { color: rgb(var(--accent-2)); }
 	.region p { margin: 0; color: rgb(var(--muted)); line-height: 1.7; }
 	.link { color: rgb(var(--accent-2)); font-weight: 600; text-decoration: underline; }

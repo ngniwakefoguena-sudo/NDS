@@ -178,7 +178,7 @@
 	@media (max-width: 767px) { .sec { padding: 3.75rem 0; } }
 	.h2 {
 		font-family: 'Sora', sans-serif;
-		font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+		font-size: clamp(1.4rem, 2vw, 1.85rem);
 		font-weight: 700;
 		letter-spacing: -0.01em;
 		line-height: 1.1;
@@ -196,7 +196,7 @@
 	.crumbs [aria-current] { color: rgb(var(--ink)); font-weight: 500; }
 	.title {
 		font-family: 'Sora', sans-serif;
-		font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+		font-size: clamp(1.65rem, 2.5vw, 2.4rem);
 		font-weight: 700;
 		letter-spacing: -0.01em;
 		line-height: 1.02;
@@ -207,7 +207,7 @@
 	}
 	.lead {
 		max-width: 42rem;
-		font-size: 1.05rem;
+		font-size: 1rem;
 		line-height: 1.7;
 		color: rgb(var(--muted));
 		margin: 0 0 1rem;
@@ -249,7 +249,7 @@
 		color: rgb(var(--night));
 		margin-bottom: 1.25rem;
 	}
-	.who-title { font-family: 'Sora', sans-serif; font-size: 1.15rem; font-weight: 600; color: rgb(var(--ink)); margin: 0 0 0.9rem; }
+	.who-title { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0 0 0.9rem; }
 	.who ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
 	.who li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.93rem; color: rgb(var(--ink)); line-height: 1.45; }
 	.who li :global(svg) { color: rgb(var(--accent-2)); margin-top: 0.15rem; }
@@ -275,7 +275,7 @@
 		color: rgb(var(--accent-2));
 		margin-bottom: 1rem;
 	}
-	.inc h3 { font-family: 'Sora', sans-serif; font-size: 1.05rem; font-weight: 600; color: rgb(var(--ink)); margin: 0 0 0.4rem; }
+	.inc h3 { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0 0 0.4rem; }
 	.inc p { font-size: 0.92rem; color: rgb(var(--muted)); line-height: 1.6; margin: 0; }
 	@media (max-width: 639px) {
 		.inc { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; padding: 1.15rem; }
@@ -312,7 +312,7 @@
 		font-family: 'Sora', sans-serif;
 		font-weight: 700;
 	}
-	.p-step h3 { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0 0 0.45rem; }
+	.p-step h3 { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0 0 0.45rem; }
 	.p-step p { font-size: 0.92rem; color: rgb(var(--muted)); line-height: 1.6; margin: 0; }
 	.techs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 3rem; font-size: 0.88rem; color: rgb(var(--muted)); }
 	.tech { padding: 0.3rem 0.8rem; border-radius: var(--r); background: rgb(var(--bg)); border: 1px solid rgb(var(--line) / 0.08); color: rgb(var(--ink)); font-weight: 500; }
@@ -332,7 +332,7 @@
 		padding: 1.4rem 0.25rem;
 	}
 	.faq summary::-webkit-details-marker { display: none; }
-	.faq summary h3 { font-family: 'Sora', sans-serif; font-size: 1.08rem; font-weight: 600; color: rgb(var(--ink)); margin: 0; }
+	.faq summary h3 { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0; }
 	.faq summary:hover h3 { color: rgb(var(--accent-2)); }
 	.faq-icon {
 		flex-shrink: 0;
@@ -356,7 +356,7 @@
 	.post-img { aspect-ratio: 3 / 2; border-radius: var(--r); overflow: hidden; background: rgb(var(--bg)); margin-bottom: 0.9rem; }
 	.post-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 	.post:hover .post-img img { transform: scale(1.05); }
-	.post h3 { font-family: 'Sora', sans-serif; font-size: 1.05rem; font-weight: 600; line-height: 1.35; color: rgb(var(--ink)); margin: 0; }
+	.post h3 { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.35; color: rgb(var(--ink)); margin: 0; }
 	.post:hover h3 { text-decoration: underline; text-decoration-color: rgb(var(--accent)); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 	/* ── Autres services ── */
@@ -387,7 +387,7 @@
 		background: radial-gradient(circle, rgba(172, 222, 38, 0.2), transparent 65%);
 	}
 	.cta-inner { position: relative; text-align: center; }
-	.cta-title { font-family: 'Sora', sans-serif; font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.9rem; }
+	.cta-title { font-family: 'Sora', sans-serif; font-size: clamp(1.4rem, 2vw, 1.85rem); font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.9rem; }
 	.cta-inner p { color: rgba(255, 255, 255, 0.7); max-width: 34rem; margin: 0 auto; line-height: 1.6; }
 
 	@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }

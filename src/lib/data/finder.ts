@@ -11,10 +11,10 @@ const fr: FinderGroup[] = [
 	{
 		id: 'creer', goal: 'Créer mon site ou mon application', text: 'Vous partez de zéro, ou votre site actuel ne vous convient plus.',
 		items: [
-			{ href: '/services/creation-site-web', image: 'site', name: 'Site internet', text: 'Un site vitrine ou une boutique en ligne qui vous apporte des clients.', price: 'Dès 1 500 €' },
+			{ href: '/services/creation-site-web', image: '3d-boutique', name: 'Site internet', text: 'Un site vitrine ou une boutique en ligne qui vous apporte des clients.', price: 'Dès 1 500 €' },
 			{ href: '/services/application-mobile', image: 'application', name: 'Application mobile', text: 'Votre application sur iPhone et Android, publiée sur les stores.', price: 'Dès 3 000 €' },
-			{ href: '/services/design-ui-ux', image: 'design', name: 'Design et maquettes', text: 'L’apparence et le parcours de votre site, validés avant de développer.', price: 'Sur devis' },
-			{ href: '/services/backend-api', image: 'backend', name: 'Backend et API', text: 'La partie technique qui relie vos outils, vos données et vos paiements.', price: 'Sur devis' }
+			{ href: '/services/design-ui-ux', image: '3d-design', name: 'Design et maquettes', text: 'L’apparence et le parcours de votre site, validés avant de développer.', price: 'Sur devis' },
+			{ href: '/services/backend-api', image: '3d-backend', name: 'Backend et API', text: 'La partie technique qui relie vos outils, vos données et vos paiements.', price: 'Sur devis' }
 		]
 	},
 	{
@@ -29,8 +29,8 @@ const fr: FinderGroup[] = [
 		items: [
 			{ href: '/services/intelligence-artificielle', image: 'ia', name: 'Agent IA et chatbot', text: 'Un assistant qui répond à vos clients sur votre site ou WhatsApp.', price: 'Dès 5 000 €' },
 			{ href: '/services/automatisation-n8n', image: 'automatisation', name: 'Automatisation', text: 'Relances, factures et rapports qui se font tout seuls.', price: 'Dès 5 000 €' },
-			{ href: '/services/data-engineering', image: 'data', name: 'Tableaux de bord', text: 'Tous vos chiffres au même endroit, toujours à jour.', price: 'Sur devis' },
-			{ href: '/services/formation', image: 'formation', name: 'Formation IA', text: 'Vos équipes apprennent à utiliser l’IA sur leurs vrais dossiers.', price: 'Sur devis' }
+			{ href: '/services/data-engineering', image: '3d-data', name: 'Tableaux de bord', text: 'Tous vos chiffres au même endroit, toujours à jour.', price: 'Sur devis' },
+			{ href: '/services/formation', image: '3d-formation', name: 'Formation IA', text: 'Vos équipes apprennent à utiliser l’IA sur leurs vrais dossiers.', price: 'Sur devis' }
 		]
 	},
 	{
@@ -46,10 +46,10 @@ const en: FinderGroup[] = [
 	{
 		id: 'build', goal: 'Build my website or app', text: 'You are starting from scratch, or your current site no longer works for you.',
 		items: [
-			{ href: '/en/services/website-development', image: 'site', name: 'Website', text: 'A business website or online store that brings you clients.', price: 'From €1,500' },
+			{ href: '/en/services/website-development', image: '3d-boutique', name: 'Website', text: 'A business website or online store that brings you clients.', price: 'From €1,500' },
 			{ href: '/en/services/mobile-app-development', image: 'application', name: 'Mobile app', text: 'Your app on iPhone and Android, published on both stores.', price: 'From €3,000' },
-			{ href: '/en/services/ui-ux-design', image: 'design', name: 'Design and mock-ups', text: 'The look and journey of your product, approved before development.', price: 'On quote' },
-			{ href: '/en/services/backend-api-development', image: 'backend', name: 'Backend and API', text: 'The technical layer connecting your tools, data and payments.', price: 'On quote' }
+			{ href: '/en/services/ui-ux-design', image: '3d-design', name: 'Design and mock-ups', text: 'The look and journey of your product, approved before development.', price: 'On quote' },
+			{ href: '/en/services/backend-api-development', image: '3d-backend', name: 'Backend and API', text: 'The technical layer connecting your tools, data and payments.', price: 'On quote' }
 		]
 	},
 	{
@@ -64,8 +64,8 @@ const en: FinderGroup[] = [
 		items: [
 			{ href: '/en/services/artificial-intelligence', image: 'ia', name: 'AI agent and chatbot', text: 'An assistant that answers your clients on your site or WhatsApp.', price: 'From €5,000' },
 			{ href: '/en/services/business-automation', image: 'automatisation', name: 'Automation', text: 'Follow-ups, invoices and reports that run on their own.', price: 'From €5,000' },
-			{ href: '/en/services/data-engineering', image: 'data', name: 'Dashboards', text: 'All your numbers in one place, always up to date.', price: 'On quote' },
-			{ href: '/en/services/ai-training', image: 'formation', name: 'AI training', text: 'Your team learns to use AI on its own real work.', price: 'On quote' }
+			{ href: '/en/services/data-engineering', image: '3d-data', name: 'Dashboards', text: 'All your numbers in one place, always up to date.', price: 'On quote' },
+			{ href: '/en/services/ai-training', image: '3d-formation', name: 'AI training', text: 'Your team learns to use AI on its own real work.', price: 'On quote' }
 		]
 	},
 	{

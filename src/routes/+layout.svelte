@@ -6,9 +6,16 @@
 	import TopBar from '$lib/components/TopBar.svelte';
 	import { site } from '$lib/data/site';
 	import { onMount } from 'svelte';
+	import { beforeNavigate } from '$app/navigation';
+	import { updated } from '$app/state';
 	import { trackContactClicks } from '$utils/track';
 
 	let { children } = $props();
+
+	// Nouvelle version en ligne : on recharge la page au prochain clic, pour ne jamais demander une image qui n'existe plus
+	beforeNavigate(({ willUnload, to }) => {
+		if (updated.current && !willUnload && to?.url) location.href = to.url.href;
+	});
 
 	// Mesure des clics WhatsApp / téléphone / e-mail (conversions dans Google Analytics)
 	onMount(() => trackContactClicks());

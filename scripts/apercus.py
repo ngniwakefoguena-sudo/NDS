@@ -7,19 +7,19 @@ FONT, TXT, LOGO = b64('fonts/sora.woff2'), b64('fonts/instrument.woff2'), b64('i
 FR, EN = 'Devis gratuit sous 24 h', 'Free quote within 24 hours'
 C = [
  ('accueil', 'Agence web et IA, partout dans le monde', 'site', FR), ('accueil-en', 'Web development company and AI agency', 'site', EN),
- ('services', 'Nos services web, mobile et IA', 'automatisation', FR), ('services-en', 'Our web, mobile and AI services', 'automatisation', EN),
- ('contact', 'Demandez votre devis gratuit', 'contact', 'Réponse sous 24 h'), ('estimation', 'Prix de votre site ou application en 1 minute', 'devis', 'Simulateur gratuit'),
- ('afrique', 'Création de site web et application en Afrique', 'equipe', 'Paiement Mobile Money, devis sous 24 h'),
- ('creation-site-web', 'Création de site internet professionnel', 'site', 'Dès 1 500 €, devis gratuit'), ('creation-site-web-en', 'Professional website development', 'site', 'From €1,500, free quote'),
+ ('services', 'Nos services web, mobile et IA', '3d-services', FR), ('services-en', 'Our web, mobile and AI services', '3d-services', EN),
+ ('contact', 'Demandez votre devis gratuit', '3d-contact', 'Réponse sous 24 h'), ('estimation', 'Prix de votre site ou application en 1 minute', '3d-devis', 'Simulateur gratuit'),
+ ('afrique', 'Création de site web et application en Afrique', '3d-afrique', 'Paiement Mobile Money, devis sous 24 h'),
+ ('creation-site-web', 'Création de site internet professionnel', '3d-boutique', 'Dès 1 500 €, devis gratuit'), ('creation-site-web-en', 'Professional website development', '3d-boutique', 'From €1,500, free quote'),
  ('application-mobile', 'Création d’application mobile iOS et Android', 'application', 'Dès 3 000 €, devis gratuit'), ('application-mobile-en', 'iOS and Android app development', 'application', 'From €3,000, free quote'),
  ('intelligence-artificielle', 'Agents IA et chatbots pour votre entreprise', 'ia', 'Dès 5 000 €, devis gratuit'), ('intelligence-artificielle-en', 'AI agents and chatbots for business', 'ia', 'From €5,000, free quote'),
  ('automatisation-n8n', 'Automatisation avec l’IA et n8n', 'automatisation', 'Dès 5 000 €, audit gratuit'), ('automatisation-n8n-en', 'AI automation with n8n', 'automatisation', 'From €5,000, free audit'),
  ('marketing-digital-seo', 'Référencement Google et visibilité IA', 'seo', 'Dès 5 000 €, devis gratuit'), ('marketing-digital-seo-en', 'Rank on Google and in AI search', 'seo', 'From €5,000, free quote'),
  ('generation-de-leads', 'Génération de leads B2B et B2C', 'leads', FR), ('generation-de-leads-en', 'B2B and B2C lead generation', 'leads', EN),
- ('data-engineering', 'Tableaux de bord sur mesure', 'data', FR), ('data-engineering-en', 'Custom business dashboards', 'data', EN),
- ('formation', 'Formation IA pour entreprise', 'formation', FR), ('formation-en', 'AI training for teams', 'formation', EN),
- ('design-ui-ux', 'Design UI/UX de sites et d’applications', 'design', FR), ('design-ui-ux-en', 'UI/UX design for websites and apps', 'design', EN),
- ('backend-api', 'Développement API et backend sur mesure', 'backend', FR), ('backend-api-en', 'Custom backend and API development', 'backend', EN),
+ ('data-engineering', 'Tableaux de bord sur mesure', '3d-data', FR), ('data-engineering-en', 'Custom business dashboards', '3d-data', EN),
+ ('formation', 'Formation IA pour entreprise', '3d-formation', FR), ('formation-en', 'AI training for teams', '3d-formation', EN),
+ ('design-ui-ux', 'Design UI/UX de sites et d’applications', '3d-design', FR), ('design-ui-ux-en', 'UI/UX design for websites and apps', '3d-design', EN),
+ ('backend-api', 'Développement API et backend sur mesure', '3d-backend', FR), ('backend-api-en', 'Custom backend and API development', '3d-backend', EN),
 ]
 H = '''<style>@font-face{font-family:S;src:url(data:font/woff2;base64,%s);font-weight:400 800;size-adjust:92%%}@font-face{font-family:I;src:url(data:font/woff2;base64,%s);font-weight:400 700}
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#0b0c0b;color:#f2f5ec;position:relative;overflow:hidden;font-family:I}

@@ -13,6 +13,47 @@
   to = "/admin/index.html"
   status = 200
 
+# Anciennes adresses des images et vidéos : un onglet resté ouvert ou Google peuvent encore les demander
+[[redirects]]
+  from = "/images/v/*"
+  to = "/images/nds/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/videos/presentation-auto.mp4"
+  to = "/videos/nds/presentation-auto.mp4"
+  status = 301
+
+[[redirects]]
+  from = "/videos/presentation-google.mp4"
+  to = "/videos/nds/presentation-google.mp4"
+  status = 301
+
+[[redirects]]
+  from = "/videos/presentation-site.mp4"
+  to = "/videos/nds/presentation-site.mp4"
+  status = 301
+
+[[redirects]]
+  from = "/videos/presentation-velume.mp4"
+  to = "/videos/nds/presentation-velume.mp4"
+  status = 301
+
+[[redirects]]
+  from = "/videos/presentation-vendia.mp4"
+  to = "/videos/nds/presentation-vendia.mp4"
+  status = 301
+
+[[redirects]]
+  from = "/videos/vendia-presentation.mp4"
+  to = "/videos/nds/vendia-presentation.mp4"
+  status = 301
+
+[[redirects]]
+  from = "/videos/velume-presentation.mp4"
+  to = "/videos/nds/velume-presentation.mp4"
+  status = 301
+
 # Anciennes adresses d'articles (signalées en 404 par la Search Console) → articles actuels
 [[redirects]]
   from = "/blog/agence-growth-hacking-paris-acc-l-rez-votre-croissance-en-2026"

@@ -189,8 +189,8 @@
 </nav>
 
 <style>
-	.nav-bar { top: 36px; color: #f2f5ec; background: rgb(var(--night) / 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgb(242 245 236 / 0.14); }
-	.scrolled, .nav-bar:has(.mobile-menu) { background: rgb(var(--night) / 0.94); }
+	.nav-bar { top: 36px; color: #f2f5ec; background: rgb(var(--night)); border-bottom: 1px solid rgb(242 245 236 / 0.14); }
+	.scrolled, .nav-bar:has(.mobile-menu) { background: rgb(var(--night)); }
 	.nav-link { font-size: 0.95rem; font-weight: 550; padding: 0.35rem 0; position: relative; }
 	.nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(var(--lime)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 	.nav-link:hover::after, .nav-link[aria-current]::after { transform: scaleX(1); }

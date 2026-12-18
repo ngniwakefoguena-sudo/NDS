@@ -12,6 +12,8 @@ const config = {
 	},
 	kit: { 
 		adapter: adapter(),
+		// Les onglets restés ouverts détectent une nouvelle mise en ligne (voir +layout.svelte).
+		version: { pollInterval: 120000 },
 		// Petites feuilles de style intégrées à la page : moins de fichiers à télécharger (utile sur les connexions lentes).
 		inlineStyleThreshold: 12000,
 		// Un seul fichier JavaScript au lieu d'une trentaine : le moteur de rendu de Google a un budget de fichiers limité,

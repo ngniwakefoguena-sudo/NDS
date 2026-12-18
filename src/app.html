@@ -6,9 +6,6 @@
 
 
 
-		<!-- Favicon — logo du site -->
-		<link rel="icon" type="image/jpeg" href="/images/logo.jpg" />
-		<link rel="apple-touch-icon" href="/images/logo.jpg" />
 
 		<!-- Validation Google Search Console -->
 		<meta name="google-site-verification" content="WtRapmS7FfmDEiIOWGqltyhtKdodFbKNKEEWGaxRYw4" />
@@ -24,6 +21,8 @@
 		<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 
 %sveltekit.head%
+		<!-- Menu touché avant la fin du chargement : on s'en souvient et il s'ouvre dès que possible (voir Navbar) -->
+		<script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-menu]');if(b&&!window.ndsReady){window.ndsMenu=!window.ndsMenu;b.style.opacity=window.ndsMenu?'.45':''}})</script>
 		<!-- Connexion instable : une image qui échoue est redemandée automatiquement -->
 		<script>try{if(localStorage.getItem('nds-anim')==='1')document.documentElement.dataset.anim='on'}catch(e){}</script>
 		<script>
@@ -37,9 +36,10 @@
 			/* Microsoft Clarity (cartes de clics, enregistrements anonymes) : renseigner l'ID du projet Clarity pour l'activer */
 			var CLARITY_ID='';
 			function loadClarity(){if(!CLARITY_ID)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",CLARITY_ID);}
-			/* Mesure d'audience : chargée au premier geste du visiteur, ou au bout de 4 secondes, pour que la page s'affiche d'abord */
-			(function(){var ok=0,ev=['pointerdown','pointermove','touchstart','scroll','keydown'];function go(){if(ok)return;ok=1;ev.forEach(function(e){removeEventListener(e,go)});loadGTM();loadClarity()}
-			ev.forEach(function(e){addEventListener(e,go,{passive:true})});addEventListener('load',function(){setTimeout(go,4000)})})();
+			/* Mesure d'audience : toujours après l'affichage complet, et 2,5 s après le premier geste (ou 5 s sans geste), pour ne jamais ralentir un toucher */
+			(function(){var ok=0,ev=['pointerdown','pointermove','touchstart','scroll','keydown'];function go(){if(ok)return;ok=1;ev.forEach(function(e){removeEventListener(e,soon)});loadGTM();loadClarity()}
+			function soon(){if(document.readyState!=='complete'){addEventListener('load',function(){setTimeout(go,2500)});return}setTimeout(go,2500)}
+			ev.forEach(function(e){addEventListener(e,soon,{passive:true,once:true})});addEventListener('load',function(){setTimeout(go,5000)})})();
 		</script>
 		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5QGRJJZJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 		<div style="display: contents">%sveltekit.body%</div>

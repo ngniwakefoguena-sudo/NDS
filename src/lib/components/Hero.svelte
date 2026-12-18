@@ -17,7 +17,7 @@
 	});
 	const en = $derived(!trust.startsWith('Noté'));
 	const set = [480, 900, 1200].map((w) => `/3d/p/accueil-${w}.webp ${w}w`).join(', ');
-	const sizes = '(min-width: 1200px) 56vw, 100vw';
+	const sizes = '(min-width: 1200px) 56vw, 66vw';
 </script>
 
 <svelte:head>

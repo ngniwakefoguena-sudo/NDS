@@ -27,15 +27,20 @@ function boot() {
 	env = p.fromScene(new RoomEnvironment(), 0.04).texture;
 }
 
-let last = 0, slow = 0, q = 1; // q : finesse de l'image, baissée si l'appareil peine
+// q : finesse de l'image ; half : une image sur deux. Réglés selon le temps de calcul réel, pas selon la cadence
+// (un iPhone en mode économie d'énergie limite la cadence à 30 images/s sans être à la peine).
+let last = 0, cost = 0, q = 1, half = false, n = 0;
 function loop(now) {
 	if (!live.size) { last = 0; return; }
 	requestAnimationFrame(loop);
-	const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016); last = now;
+	if (half && n++ % 2) return;
+	const dt = Math.min(0.06, last ? (now - last) / 1000 : 0.016); last = now;
 	if (document.hidden) return;
-	slow += ((dt > 0.034 ? 1 : 0) - slow) * 0.03;
-	if (slow > 0.6 && q > 0.5) { q -= 0.2; slow = 0.2; }
-	for (const s of live) if (s.visible) s.frame(dt);
+	const a = performance.now(); let any = false;
+	for (const s of live) if (s.visible) { s.frame(dt); any = true; }
+	if (!any) return;
+	cost += (performance.now() - a - cost) * 0.06;
+	if (cost > 11) { if (q > 0.7) q -= 0.2; else half = true; cost = 6; }
 }
 
 /** Affiche une scène dans un canvas. options : auto (bouge seule), still (temps figé, pour les images fixes) */
@@ -60,9 +65,9 @@ export function mount(canvas, name, { auto = true, still = null, start = 0, touc
 		if (w && h && (w !== W || h !== H)) { W = canvas.width = w; H = canvas.height = h; cam.aspect = w / h; cam.fov = w / h < 1.15 ? 32 * Math.min(1.5, 1.2 / (w / h)) : 32; cam.updateProjectionMatrix(); }
 	};
 	const inst = {
-		visible: false,
+		visible: false, go: false,
 		frame(dt) {
-			size(); if (!W) return;
+			if (!inst.go) return; size(); if (!W) return;
 			if (auto && still === null) t += dt;
 			if (!drag) { vy *= Math.pow(0.04, dt); yaw += vy * dt; yaw += (0 - yaw) * Math.min(1, dt * (Math.abs(vy) < 0.15 ? 0.6 : 0)); pitch += (0 - pitch) * Math.min(1, dt * 1.2); }
 			px += (tx - px) * Math.min(1, dt * 4); py += (ty - py) * Math.min(1, dt * 4);
@@ -82,6 +87,9 @@ export function mount(canvas, name, { auto = true, still = null, start = 0, touc
 	};
 	inst.ready = Promise.all([...cache.values()].map((x) => x.image?.complete ? 0 : new Promise((ok) => { const c = setInterval(() => x.image && (clearInterval(c), ok()), 40); setTimeout(() => { clearInterval(c); ok(); }, 6000); })));
 
+	// Préparation de la scène en arrière-plan : la page reste fluide pendant ce temps
+	inst.ready.then(() => R.compileAsync ? R.compileAsync(scene, cam) : 0).catch(() => {}).then(() => { inst.go = true; });
+
 	const down = (e) => { drag = { x: e.clientX, y: e.clientY }; vy = 0; canvas.setPointerCapture?.(e.pointerId); };
 	const move = (e) => {
 		const r = canvas.getBoundingClientRect();
@@ -93,7 +101,7 @@ export function mount(canvas, name, { auto = true, still = null, start = 0, touc
 	const out = () => { tx = ty = 0; };
 	const L = [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up], ['pointerleave', out]];
 	if (touch) L.forEach(([a, b]) => canvas.addEventListener(a, b));
-	const io = new IntersectionObserver(([e]) => { inst.visible = e.isIntersecting; }, { rootMargin: '80px' });
+	const io = new IntersectionObserver((es) => { inst.visible = es[es.length - 1].isIntersecting; }, { rootMargin: '80px' });
 	io.observe(canvas);
 	if (!live.size) requestAnimationFrame(loop);
 	live.add(inst);

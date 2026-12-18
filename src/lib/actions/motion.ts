@@ -54,7 +54,7 @@ export function countUp(node: HTMLElement, duration = 1400) {
 	render(0);
 
 	const io = new IntersectionObserver((entries) => {
-		if (!entries[0].isIntersecting) return;
+		if (!entries.some((e) => e.isIntersecting)) return;
 		io.disconnect();
 		const start = performance.now();
 		const tick = (now: number) => {

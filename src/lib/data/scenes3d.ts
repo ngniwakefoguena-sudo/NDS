@@ -1,0 +1,31 @@
+/** Scènes 3D animées (scene3d/scenes.js) et instant de départ, identique à celui de l'image fixe affichée avant. */
+export const ENGINE = '/3d/engine-1.js';
+export const scenes3d: Record<string, number> = {
+	"accueil": 2.4,
+	"3d-services": 2.6,
+	"3d-agence": 2.6,
+	"3d-projets": 2.6,
+	"3d-boutique": 2.6,
+	"application": 4.5,
+	"ia": 4.5,
+	"automatisation": 2.6,
+	"seo": 5,
+	"leads": 2.6,
+	"3d-data": 2.6,
+	"3d-formation": 2.6,
+	"3d-design": 2.6,
+	"3d-backend": 2.6,
+	"3d-monde": 2.6,
+	"3d-afrique": 2.6,
+	"3d-cm": 2.6,
+	"3d-ci": 2.6,
+	"3d-sn": 2.6,
+	"3d-ga": 2.6,
+	"3d-blog": 2.0,
+	"3d-contact": 3.6,
+	"3d-devis": 5,
+	"3d-securite": 2.6,
+	"3d-etapes": 2.3,
+	"3d-code": 0.5,
+	"equipe": 4
+};

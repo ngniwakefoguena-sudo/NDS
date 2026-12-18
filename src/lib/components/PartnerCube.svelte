@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { anim } from '$lib/anim.svelte';
 
 	/* Quatre partenaires, quatre faces : le cube tourne seul, à la souris, au doigt ou depuis la liste. */
 	let { title, text }: { title: string; text: string } = $props();
@@ -29,8 +30,7 @@
 	function up() { if (!held) return; held = false; turn = Math.round(turn - drag / 90); drag = 0; }
 
 	onMount(() => {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		const t = setInterval(() => idle && !document.hidden && turn++, 2800);
+		const t = setInterval(() => anim.on && idle && !document.hidden && turn++, 2800);
 		return () => clearInterval(t);
 	});
 </script>

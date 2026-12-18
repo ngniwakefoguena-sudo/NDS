@@ -25,6 +25,7 @@
 
 %sveltekit.head%
 		<!-- Connexion instable : une image qui échoue est redemandée automatiquement -->
+		<script>try{if(localStorage.getItem('nds-anim')==='1')document.documentElement.dataset.anim='on'}catch(e){}</script>
 		<script>
 			document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG')return;var n=+(i.dataset.r||0);if(n>2)return;i.dataset.r=n+1;var u=(i.currentSrc||i.src).split('?')[0];setTimeout(function(){var p=i.parentNode;if(p&&p.tagName==='PICTURE')p.querySelectorAll('source').forEach(function(s){s.remove()});i.removeAttribute('srcset');i.src=u+'?r='+Date.now()},400*(n+1))},true);
 		</script>

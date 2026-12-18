@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { anim } from '$lib/anim.svelte';
+	import Stage from './Stage.svelte';
 
 	/* Ouverture du site : grande image, texte par-dessus (ordinateur) ou au-dessus (téléphone). */
 	let { key, a, words, b, text, sr, primary, secondary, trust }: {
@@ -10,17 +12,16 @@
 	let i = $state(0);
 	let prev = $state(-1);
 	onMount(() => {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		const t = setInterval(() => { if (!document.hidden) { prev = i; i = (i + 1) % words.length; } }, 3000);
+		const t = setInterval(() => { if (anim.on && !document.hidden) { prev = i; i = (i + 1) % words.length; } }, 3000);
 		return () => clearInterval(t);
 	});
-	const small = '/images/nds/site-480.webp 480w, /images/nds/site-900.webp 900w, /images/nds/site-1400.webp 1400w';
-	const wide = '/images/nds/accueil-1200.webp 1200w, /images/nds/accueil-2000.webp 2000w';
+	const en = $derived(!trust.startsWith('Noté'));
+	const set = [480, 900, 1200].map((w) => `/3d/p/accueil-${w}.webp ${w}w`).join(', ');
+	const sizes = '(min-width: 1200px) 56vw, 100vw';
 </script>
 
 <svelte:head>
-	<link rel="preload" as="image" href="/images/nds/site-900.webp" imagesrcset={small} imagesizes="100vw" media="(max-width: 1199px)" fetchpriority="high" />
-	<link rel="preload" as="image" href="/images/nds/accueil-2000.webp" imagesrcset={wide} imagesizes="100vw" media="(min-width: 1200px)" fetchpriority="high" />
+	<link rel="preload" as="image" href="/3d/p/accueil-900.webp" imagesrcset={set} imagesizes={sizes} fetchpriority="high" />
 </svelte:head>
 
 <section class="hero">
@@ -41,10 +42,7 @@
 		</div>
 		<p class="trust">{trust}</p>
 	</div>
-	<picture>
-		<source media="(min-width: 1200px)" srcset={wide} sizes="100vw" width="2000" height="1125" />
-		<img src="/images/nds/site-900.webp" srcset={small} sizes="100vw" width="1400" height="1120" alt="" fetchpriority="high" />
-	</picture>
+	<div class="show"><Stage name="accueil" {sizes} eager {en} /></div>
 </section>
 
 <style>
@@ -61,18 +59,14 @@
 	.lead { font-size: 1rem; line-height: 1.6; max-width: 32rem; margin: 1.4rem 0 1.8rem; color: #d3d7cd; }
 	.go { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 	.trust { margin: 1.5rem 0 0; font-weight: 600; font-size: 0.95rem; }
-	picture { display: block; }
-	img { display: block; width: 100%; height: auto; }
+	.show { aspect-ratio: 5 / 4; width: 100%; max-width: 46rem; margin: 0.5rem auto 0; }
 	@media (max-width: 480px) { .go .b { flex: 1 1 100%; } }
-	@media (max-width: 1199px) { picture { margin-top: 0.5rem; -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%); } }
 	@media (min-width: 640px) and (max-width: 1199px) { h1 { font-size: 2.3rem; } }
 	@media (min-width: 1200px) {
-		.hero { min-height: min(100svh, 56vw); display: grid; align-items: center; padding-bottom: 3rem; }
-		.in { width: 100%; padding: 2rem; }
-		.in > * { max-width: min(30rem, 37vw); }
+		.hero { min-height: min(100svh, 56vw); display: grid; align-items: center; padding-bottom: 2rem; }
+		.in { width: 100%; padding: 2rem; pointer-events: none; }
+		.in > * { max-width: min(30rem, 37vw); pointer-events: auto; }
 		h1 { max-width: 46%; }
-		picture { position: absolute; inset: 0; }
-		picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--night)) 24%, transparent 46%); }
-		img { height: 100%; object-fit: cover; object-position: 88% 50%; }
+		.show { position: absolute; right: max(0rem, calc(50vw - 50rem)); top: calc(50% + 52px); transform: translateY(-50%); width: min(56vw, calc((100svh - 104px) * 1.25)); max-width: none; margin: 0; }
 	}
 </style>

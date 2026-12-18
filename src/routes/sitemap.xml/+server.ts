@@ -21,7 +21,7 @@ const data = {
 };
 
 const staticPages: { path: string; sources: string[] }[] = [
-	{ path: '/', sources: ['src/routes/+page.svelte', 'src/routes/+page.server.ts', data.home] },
+	{ path: '/', sources: ['src/routes/+page.svelte', 'src/routes/+page.server.ts', data.home, 'src/lib/data/parcours.ts'] },
 	{ path: '/agence-web', sources: ['src/routes/agence-web/', data.faq] },
 	{ path: '/agence-web-afrique', sources: ['src/routes/agence-web-afrique/', data.faq] },
 	...pays.map((c) => ({ path: `/agence-web-${c}`, sources: ['src/routes/agence-web-[pays]/', data.pays] })),
@@ -38,7 +38,7 @@ const staticPages: { path: string; sources: string[] }[] = [
 
 /** Fichiers sources d'une page anglaise. */
 function sourcesEn(path: string): string[] {
-	if (path === '/en') return ['src/routes/en/+page.svelte', data.home];
+	if (path === '/en') return ['src/routes/en/+page.svelte', data.home, 'src/lib/data/parcours.ts'];
 	if (path === '/en/services') return ['src/routes/en/services/+page.svelte', data.en];
 	if (path.startsWith('/en/services/')) return ['src/routes/en/services/[slug]/', data.en];
 	if (path === '/en/projects') return ['src/routes/en/projects/+page.svelte', 'content/projects/'];

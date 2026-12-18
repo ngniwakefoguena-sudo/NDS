@@ -39,7 +39,7 @@ function loop(now) {
 }
 
 /** Affiche une scène dans un canvas. options : auto (bouge seule), still (temps figé, pour les images fixes) */
-export function mount(canvas, name, { auto = true, still = null, start = 0, touch = true, onready = () => {} } = {}) {
+export function mount(canvas, name, { auto = true, still = null, start = 0, touch = true, step = 0, en = false, onready = () => {} } = {}) {
 	boot();
 	const make = scenes[name];
 	if (!make) throw new Error('scène inconnue : ' + name);
@@ -49,7 +49,7 @@ export function mount(canvas, name, { auto = true, still = null, start = 0, touc
 	const k = new THREE.DirectionalLight(0xffffff, 2.2); k.position.set(4, 6, 6); scene.add(k);
 	const l = new THREE.PointLight(0xb4e62e, 60, 30); l.position.set(-5, 2, 3); scene.add(l);
 	const l2 = new THREE.PointLight(0xb4e62e, 35, 30); l2.position.set(5, -2, -4); scene.add(l2);
-	const api = { cam: [0, 0.6, 9.5], look: [0, 0, 0], sway: 0.35, spin: 0 };
+	const api = { cam: [0, 0.6, 9.5], look: [0, 0, 0], sway: 0.35, spin: 0, step, en };
 	const update = make(root, api);
 	const g = canvas.getContext('2d');
 	let t = still ?? start, yaw = 0, vy = 0, pitch = 0, drag = null, px = 0, py = 0, tx = 0, ty = 0, W = 0, H = 0, first = true;
@@ -99,6 +99,7 @@ export function mount(canvas, name, { auto = true, still = null, start = 0, touc
 	live.add(inst);
 	return {
 		setAuto: (v) => { auto = v; },
+		setStep: (n) => { api.step = n; },
 		destroy() {
 			live.delete(inst); io.disconnect(); L.forEach(([a, b]) => canvas.removeEventListener(a, b));
 			scene.traverse((o) => { o.geometry?.dispose(); [].concat(o.material || []).forEach((m) => m.dispose()); });

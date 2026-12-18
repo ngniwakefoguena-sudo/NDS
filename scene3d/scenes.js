@@ -1,5 +1,6 @@
 /* Une scène par page. Chaque fonction construit les objets et renvoie update(t, dt), appelée à chaque image. */
-import { THREE, tex, M, LIME, mesh, group, slab, face, card, phone, laptop, ring, ball, box, draw, bubble, pay, globe, at, arc, ease, TAU } from './kit.js';
+import * as THREE from 'three';
+import { tex, M, LIME, mesh, group, slab, face, card, phone, laptop, ring, ball, box, draw, bubble, pay, globe, at, arc, ease, TAU } from './kit.js';
 const { sin, cos, PI, abs, floor, max, min } = Math;
 const pulse = (t, per, off = 0) => ((t + off) % per) / per;
 /** Change l'image d'un écran toutes les n secondes */

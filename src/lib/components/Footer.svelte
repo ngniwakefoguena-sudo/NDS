@@ -244,7 +244,7 @@
 	/* ─── Column Headings ─── */
 	.col-heading {
 		font-family: 'Sora', system-ui, sans-serif;
-		font-size: 1.1rem;
+		font-size: 1rem;
 		font-weight: 650;
 		color: rgb(var(--lime));
 		margin-bottom: 1rem;

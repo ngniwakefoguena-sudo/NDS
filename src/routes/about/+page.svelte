@@ -70,15 +70,15 @@
 		<div id="stats-section" class="stats-card mb-20 p-10 md:p-12 rounded-3xl">
 			<div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-center">
 				<div class="stat-item fade-up">
-					<p class="text-5xl md:text-6xl font-extrabold text-ink mb-3 tracking-tight">+{count1}</p>
+					<p class="text-3xl md:text-4xl font-extrabold text-ink mb-3 tracking-tight">+{count1}</p>
 					<p class="text-sm text-muted font-bold uppercase tracking-widest">Stratégies SEO</p>
 				</div>
 				<div class="stat-item fade-up" style="animation-delay: 0.1s;">
-					<p class="text-5xl md:text-6xl font-extrabold text-ink mb-3 tracking-tight">+{count2}</p>
+					<p class="text-3xl md:text-4xl font-extrabold text-ink mb-3 tracking-tight">+{count2}</p>
 					<p class="text-sm text-muted font-bold uppercase tracking-widest">Clients</p>
 				</div>
 				<div class="stat-item fade-up" style="animation-delay: 0.2s;">
-					<p class="text-5xl md:text-6xl font-extrabold text-ink mb-3 tracking-tight">+{count3}</p>
+					<p class="text-3xl md:text-4xl font-extrabold text-ink mb-3 tracking-tight">+{count3}</p>
 					<p class="text-sm text-muted font-bold uppercase tracking-widest">Leads générés</p>
 				</div>
 			</div>

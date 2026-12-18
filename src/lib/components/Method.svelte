@@ -10,7 +10,7 @@
 
 <section class="st" aria-labelledby="steps-title">
 	<div class="in two">
-		<div class="pic"><Pic name="equipe" sizes="(min-width: 1000px) 44vw, 92vw" /></div>
+		<div class="pic"><Pic name="3d-etapes" sizes="(min-width: 1000px) 44vw, 92vw" /></div>
 		<div>
 			<h2 id="steps-title">{t.steps.title}</h2>
 			<ol>
@@ -36,7 +36,7 @@
 
 <style>
 	.in { max-width: 84rem; margin: 0 auto; padding: 0 1.25rem; }
-	h2 { font-size: clamp(1.9rem, 3.8vw, 3.3rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+	h2 { font-size: clamp(1.4rem, 2vw, 1.85rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
 	.st { background: rgb(var(--night)); color: #f4f6f1; padding: 4.5rem 0; }
 	.fq { background: rgb(var(--bg)); color: rgb(var(--ink)); padding: 4.5rem 0; }
 	.two { display: grid; gap: 2.2rem; align-items: center; }
@@ -45,12 +45,12 @@
 	ol { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
 	li { display: flex; gap: 1.1rem; }
 	.n { flex-shrink: 0; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: rgb(var(--lime)); color: rgb(var(--night)); }
-	h3 { font-size: 1.15rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; margin: 0.15rem 0 0.35rem; }
+	h3 { font-size: 1rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; margin: 0.15rem 0 0.35rem; }
 	li p { margin: 0; line-height: 1.55; color: #c9cdc4; }
 	.fq .b { margin-top: 1.6rem; }
 	details { border-top: 1px solid rgb(var(--ink) / 0.2); }
 	details:last-child { border-bottom: 1px solid rgb(var(--ink) / 0.2); }
-	summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font-weight: 650; font-size: 1.08rem; line-height: 1.4; }
+	summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; font-weight: 650; font-size: 1rem; line-height: 1.4; }
 	summary::-webkit-details-marker { display: none; }
 	summary::after { content: '+'; font-size: 1.6rem; line-height: 1; font-weight: 500; transition: transform 0.25s; }
 	details[open] summary::after { transform: rotate(45deg); }

@@ -226,7 +226,7 @@
 	.back { margin-top: 1.25rem; display: inline-flex; align-items: center; gap: .35rem; background: none; border: 0; color: #6b7280; cursor: pointer; font-size: .9rem; }
 	.result { text-align: center; }
 	.kick { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; color: rgb(var(--accent-2)); margin: 0; }
-	.range { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 800; margin: .3rem 0; letter-spacing: -0.01em; }
+	.range { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin: .3rem 0; letter-spacing: -0.01em; }
 	.range span { color: #9ca3af; font-weight: 500; }
 	.note { color: #6b7280; font-size: .9rem; max-width: 520px; margin: 0 auto 1.5rem; }
 	.lead { text-align: left; display: grid; gap: .65rem; background: rgba(132,204,22,.07); border-radius: var(--r); padding: 1.25rem; }

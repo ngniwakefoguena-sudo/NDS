@@ -96,7 +96,7 @@
   }
 
   html {
-    font-size: 17px;
+    font-size: 15.5px;
     background-color: rgb(var(--bg));
     min-height: 100%;
   }
@@ -119,6 +119,9 @@
 
   * { box-sizing: border-box; }
 }
+
+/* iPhone zoome tout seul dans un champ dont le texte fait moins de 16 px */
+@media (pointer: coarse) { input, select, textarea { font-size: 16px !important; } }
 
 /* ── Couleurs de marque complémentaires ── */
 :root {

@@ -20,7 +20,7 @@ export const home = {
 			{
 				name: 'vendia', href: '/vendia', cta: 'Découvrir Vendia',
 				title: 'Vendia, l’agent commercial intelligent sur WhatsApp',
-				text: 'Il accueille vos clients, calcule un devis exact, encaisse par Mobile Money ou carte et envoie le contrat en PDF. Automatiquement, 24h/24, pour tous les secteurs : assurance, microfinance, santé, écoles, commerce…',
+				text: 'Il accueille vos clients, calcule un devis exact, encaisse par Mobile Money ou carte et envoie le contrat en PDF. Automatiquement, 24h/24, pour tous les secteurs : assurance, microfinance, santé, écoles et commerce.',
 				points: ['Réponse immédiate, jour et nuit', 'Prix issus de vos barèmes officiels', 'Tableau de bord en temps réel'],
 				video: '/videos/nds/vendia-presentation.mp4', poster: '/images/nds/vendia-video.webp', videoLabel: 'Présentation vidéo de Vendia'
 			},
@@ -74,7 +74,7 @@ export const home = {
 			{
 				name: 'vendia', href: '/en/vendia', cta: 'Discover Vendia',
 				title: 'Vendia, the AI sales agent on WhatsApp',
-				text: 'It welcomes your clients, calculates an exact quote, collects payment by card or mobile money and sends the contract as a PDF. Automatically, 24/7, for every industry: insurance, finance, healthcare, education, retail…',
+				text: 'It welcomes your clients, calculates an exact quote, collects payment by card or mobile money and sends the contract as a PDF. Automatically, 24/7, for every industry: insurance, finance, healthcare, education and retail.',
 				points: ['Instant replies, day and night', 'Prices taken from your own rate cards', 'Real-time dashboard'],
 				video: '/videos/nds/vendia-presentation.mp4', poster: '/images/nds/vendia-video.webp', videoLabel: 'Vendia video presentation'
 			},

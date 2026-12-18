@@ -74,8 +74,8 @@
 <style>
 	.sf { background: rgb(var(--bg)); color: rgb(var(--ink)); padding: 4.5rem 0; }
 	.in { max-width: 84rem; margin: 0 auto; padding: 0 1.25rem; }
-	.title { font-family: 'Sora', sans-serif; font-size: clamp(1.9rem, 3.8vw, 3.3rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
-	.lead { margin: 1rem 0 2rem; max-width: 38rem; font-size: 1.08rem; line-height: 1.6; color: rgb(var(--muted)); }
+	.title { font-family: 'Sora', sans-serif; font-size: clamp(1.4rem, 2vw, 1.85rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
+	.lead { margin: 1rem 0 2rem; max-width: 38rem; font-size: 1rem; line-height: 1.6; color: rgb(var(--muted)); }
 
 	.tabs, .jump { display: grid; gap: 0.6rem; }
 	.tabs button, .jump a {
@@ -88,7 +88,7 @@
 	.panel { display: none; }
 	.panel.show { display: block; animation: open 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 	@keyframes open { from { opacity: 0; transform: translateY(18px); } }
-	.why { margin: 1.8rem 0 1.2rem; color: rgb(var(--muted)); font-size: 1.05rem; }
+	.why { margin: 1.8rem 0 1.2rem; color: rgb(var(--muted)); font-size: 1rem; }
 
 	.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
 	.cards a { display: flex; flex-direction: column; height: 100%; border-radius: 26px; overflow: hidden; background: rgb(var(--surface)); }
@@ -102,11 +102,11 @@
 	.price { font-weight: 650; }
 	.see { font-weight: 650; padding: 0.45rem 1.05rem; border-radius: 999px; background: rgb(var(--lime)); color: rgb(var(--night)); }
 
-	.unsure { margin: 2.4rem 0 0; font-size: 1.05rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
+	.unsure { margin: 2.4rem 0 0; font-size: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
 	.unsure a { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 	.group { padding: 3.2rem 0 0; scroll-margin-top: 100px; }
 	.g-head { margin-bottom: 1.4rem; }
-	.g-head h3 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+	.g-head h3 { font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
 	.g-head p { margin: 0.5rem 0 0; color: rgb(var(--muted)); }
 
 	@media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } .tabs, .jump { display: flex; flex-wrap: wrap; } }

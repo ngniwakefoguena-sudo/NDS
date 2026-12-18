@@ -379,7 +379,7 @@
 		position: absolute;
 		top: -0.35rem;
 		right: -0.4rem;
-		font-size: 0.65rem;
+		font-size: 0.72rem;
 		font-weight: 700;
 		padding: 0.15rem 0.45rem;
 		border-radius: var(--r);
@@ -406,7 +406,7 @@
 		position: absolute;
 		top: 0.35rem;
 		right: 0.6rem;
-		font-size: 1.1rem;
+		font-size: 1rem;
 		color: rgb(var(--muted));
 		cursor: pointer;
 	}

@@ -141,8 +141,8 @@
 	.grid { display: grid; gap: 3rem; align-items: start; }
 	@media (min-width: 1024px) { .grid { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; } }
 	.kicker { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--accent-2)); margin-bottom: 0.9rem; }
-	.title { font-family: 'Sora', sans-serif; font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; color: rgb(var(--ink)); margin: 0 0 1.2rem; }
-	.lead { font-size: 1.08rem; line-height: 1.7; color: rgb(var(--muted)); margin: 0 0 1.6rem; }
+	.title { font-family: 'Sora', sans-serif; font-size: clamp(1.65rem, 2.5vw, 2.4rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; color: rgb(var(--ink)); margin: 0 0 1.2rem; }
+	.lead { font-size: 1rem; line-height: 1.7; color: rgb(var(--muted)); margin: 0 0 1.6rem; }
 	.points { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; gap: 0.7rem; color: rgb(var(--ink)); }
 	.points li { display: flex; align-items: center; gap: 0.6rem; }
 	.points :global(svg) { color: rgb(var(--accent-2)); }

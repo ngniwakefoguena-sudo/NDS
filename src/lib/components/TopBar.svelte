@@ -112,14 +112,11 @@
 		.topbar-inner {
 			padding: 0 0.75rem;
 		}
-		.topbar-left {
-			mask-image: linear-gradient(to right, black 85%, transparent 100%);
-			-webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
-		}
+		.topbar-left { flex: 1; justify-content: space-between; gap: 0.75rem; font-size: 12px; }
 	}
 
-	/* Tablette: simplifier */
-	@media (min-width: 768px) and (max-width: 1023px) {
+	/* Téléphone et tablette : seulement ce qui tient en entier à l'écran */
+	@media (max-width: 1023px) {
 		.topbar-item:last-child {
 			display: none;
 		}

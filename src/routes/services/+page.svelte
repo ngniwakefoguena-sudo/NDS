@@ -24,7 +24,7 @@
 	}}
 />
 
-<PageHead title="Nos services web, mobile et IA" text="Site internet, application mobile, agent IA, automatisation et référencement Google. Partez de votre objectif, voyez le prix de départ, demandez un devis gratuit." image="automatisation" />
+<PageHead title="Nos services web, mobile et IA" text="Site internet, application mobile, agent IA, automatisation et référencement Google. Partez de votre objectif, voyez le prix de départ, demandez un devis gratuit." image="3d-services" />
 
 <ServiceFinder lang="fr" full />
 
@@ -57,7 +57,7 @@
 	@media (max-width: 767px) { .head { padding-top: 7rem; } }
 	.title {
 		font-family: 'Sora', sans-serif;
-		font-size: clamp(2.6rem, 8vw, 5.5rem);
+		font-size: clamp(1.7rem, 2.6vw, 2.5rem);
 		font-weight: 700;
 		letter-spacing: -0.01em;
 		line-height: 0.95;
@@ -67,7 +67,7 @@
 	}
 	.lead {
 		max-width: 44rem;
-		font-size: 1.1rem;
+		font-size: 1rem;
 		line-height: 1.65;
 		color: rgb(var(--muted));
 		margin: 0;
@@ -80,7 +80,7 @@
 	.method { background: rgb(var(--mist)); padding: 5rem 0 9rem; }
 	.h2 {
 		font-family: 'Sora', sans-serif;
-		font-size: clamp(1.8rem, 4vw, 2.8rem);
+		font-size: clamp(1.4rem, 2vw, 1.85rem);
 		font-weight: 700;
 		letter-spacing: -0.01em;
 		color: rgb(var(--ink));
@@ -100,7 +100,7 @@
 		font-family: 'Sora', sans-serif;
 		font-weight: 700;
 	}
-	.steps h3 { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0.4rem 0 0.35rem; }
+	.steps h3 { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 600; color: rgb(var(--ink)); margin: 0.4rem 0 0.35rem; }
 	.steps p { font-size: 0.93rem; color: rgb(var(--muted)); line-height: 1.6; margin: 0; }
 	.end {
 		margin-top: 3.5rem;
@@ -112,7 +112,7 @@
 		justify-content: space-between;
 		gap: 1.25rem;
 	}
-	.end p { margin: 0; color: rgb(var(--ink)); font-size: 1.05rem; max-width: 36rem; }
+	.end p { margin: 0; color: rgb(var(--ink)); font-size: 1rem; max-width: 36rem; }
 	.btn {
 		display: inline-flex;
 		align-items: center;

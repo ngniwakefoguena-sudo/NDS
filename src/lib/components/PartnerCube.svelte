@@ -70,8 +70,8 @@
 <style>
 	.pc { background: rgb(var(--mist)); color: rgb(var(--ink)); padding: 4.5rem 0; overflow: hidden; }
 	.in { max-width: 84rem; margin: 0 auto; padding: 0 1.25rem; display: grid; gap: 3rem; align-items: center; }
-	h2 { font-size: clamp(1.9rem, 3.8vw, 3.3rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
-	p { margin: 1rem 0 1.5rem; max-width: 30rem; font-size: 1.05rem; line-height: 1.55; color: rgb(var(--muted)); }
+	h2 { font-size: clamp(1.4rem, 2vw, 1.85rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
+	p { margin: 1rem 0 1.5rem; max-width: 30rem; font-size: 1rem; line-height: 1.55; color: rgb(var(--muted)); }
 	ul { list-style: none; margin: 0; padding: 0; }
 	button {
 		display: flex; align-items: center; gap: 1.1rem; width: 100%; text-align: left; padding: 0.6rem 0; cursor: pointer;

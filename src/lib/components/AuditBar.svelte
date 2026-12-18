@@ -32,11 +32,11 @@
 <style>
 	.au { background: rgb(var(--lime)); color: rgb(var(--night)); }
 	.in { max-width: 84rem; margin: 0 auto; padding: 2.6rem 1.25rem; display: grid; gap: 1.6rem; align-items: center; }
-	h2 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 650; line-height: 1.12; letter-spacing: -0.03em; margin: 0; }
-	p { margin: 0.8rem 0 0; font-size: 1.05rem; line-height: 1.55; max-width: 36rem; }
+	h2 { font-size: clamp(1.35rem, 2vw, 1.8rem); font-weight: 650; line-height: 1.12; letter-spacing: -0.03em; margin: 0; }
+	p { margin: 0.8rem 0 0; font-size: 1rem; line-height: 1.55; max-width: 36rem; }
 	label { display: block; font-weight: 650; margin-bottom: 0.5rem; }
 	.row { display: grid; gap: 0.7rem; }
-	input { min-width: 0; font: inherit; font-size: 1.05rem; padding: 0.95rem 1.3rem; border-radius: 999px; border: 2px solid rgb(var(--night)); background: #fff; color: #0e0f0e; }
+	input { min-width: 0; font: inherit; font-size: 1rem; padding: 0.95rem 1.3rem; border-radius: 999px; border: 2px solid rgb(var(--night)); background: #fff; color: #0e0f0e; }
 	input:focus-visible { outline: 3px solid rgb(var(--night)); outline-offset: 2px; }
 	.b.dark { background: rgb(var(--night)) !important; color: #fff !important; }
 	small { display: block; margin-top: 0.9rem; font-size: 0.95rem; line-height: 1.5; }

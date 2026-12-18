@@ -4,8 +4,9 @@
  * dans ce cas le contenu s'affiche directement, sans mouvement.
  */
 
-const reduced = () =>
-	typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { anim } from '$lib/anim.svelte';
+
+const reduced = () => !anim.on;
 
 /**
  * Fait apparaître l'élément quand il entre à l'écran.

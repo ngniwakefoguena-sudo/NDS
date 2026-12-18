@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { finder, finderText } from '$lib/data/finder';
 	import { tilt } from '$lib/actions/motion';
-	import Pic from './Pic.svelte';
+	import Stage from './Stage.svelte';
 
 	/*
 	 * Choix du service par objectif. Tous les services restent dans la page (liens lus par Google) ;
@@ -26,7 +26,7 @@
 		{#each items as it (it.href)}
 			<li>
 				<a href={it.href} use:tilt={5}>
-					<span class="pic"><Pic name={it.image} sizes="(min-width: 1000px) 24vw, (min-width: 640px) 46vw, 92vw" /></span>
+					<span class="pic"><Stage name={it.image} touch={false} sizes="(min-width: 1000px) 24vw, (min-width: 640px) 46vw, 92vw" /></span>
 					<span class="body">
 						<span class="name">{it.name}</span>
 						<span class="desc">{it.text}</span>

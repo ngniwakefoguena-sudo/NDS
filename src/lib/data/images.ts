@@ -3,8 +3,7 @@ export interface Visual { w: number; h: number; sizes: number[] }
 const big = (): Visual => ({ w: 1400, h: 1120, sizes: [480, 900, 1400] });
 const photo = (): Visual => ({ w: 1200, h: 960, sizes: [480, 900, 1200] });
 export const visuals = {
-	site: big(), application: big(), ia: big(), automatisation: big(), seo: big(), leads: big(),
-	equipe: photo(),
+	accueil: photo(), equipe: photo(), application: photo(), ia: photo(), automatisation: photo(), seo: photo(), leads: photo(),
 	// Rendus 3D, un par page : ne jamais réutiliser la même image sur deux pages
 	'3d-services': photo(), '3d-agence': photo(), '3d-monde': photo(), '3d-afrique': photo(), '3d-cm': photo(), '3d-ci': photo(), '3d-sn': photo(), '3d-ga': photo(), '3d-projets': photo(), '3d-blog': photo(), '3d-contact': photo(), '3d-devis': photo(), '3d-securite': photo(), '3d-boutique': photo(), '3d-design': photo(), '3d-backend': photo(), '3d-data': photo(), '3d-formation': photo(), '3d-code': photo(), '3d-etapes': photo(),
 	vendia: { w: 900, h: 720, sizes: [480, 900] }, velume: { w: 900, h: 720, sizes: [480, 900] }

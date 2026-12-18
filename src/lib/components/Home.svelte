@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Hero from './Hero.svelte';
-	import Pic from './Pic.svelte';
+	import Stage from './Stage.svelte';
 	import AuditBar from './AuditBar.svelte';
 	import Offers from './Offers.svelte';
 	import Method from './Method.svelte';
@@ -100,7 +100,7 @@
 
 <section class="cta on-lime" aria-labelledby="cta-title">
 	<div class="in">
-		<div class="obj"><Pic name="3d-code" sizes="(min-width: 900px) 42vw, 92vw" /></div>
+		<div class="obj"><Stage name="3d-code" sizes="(min-width: 900px) 42vw, 92vw" /></div>
 		<div class="txt">
 			<h2 id="cta-title">{t.cta.title}</h2>
 			<p>{t.cta.text}</p>
@@ -163,7 +163,7 @@
 		.guides ul { grid-template-columns: 1fr 1fr; }
 		.cta { padding: 0 2rem; }
 		.cta .in { grid-template-columns: 1fr 1.1fr; gap: 2rem; }
-		.obj { height: 100%; aspect-ratio: auto; min-height: 30rem; }
+		.obj { align-self: center; width: 100%; }
 		.txt { padding: 4rem 2rem 4rem 1rem; }
 	}
 </style>

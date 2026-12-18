@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { vente } from '$lib/data/vente';
-	import Pic from './Pic.svelte';
+	import Stage from './Stage.svelte';
 	let { lang }: { lang: 'fr' | 'en' } = $props();
 	const t = $derived(vente[lang]);
 	const ld = $derived(JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c'));
@@ -10,7 +10,7 @@
 
 <section class="st" aria-labelledby="steps-title">
 	<div class="in two">
-		<div class="pic"><Pic name="3d-etapes" sizes="(min-width: 1000px) 44vw, 92vw" /></div>
+		<div class="pic"><Stage name="3d-etapes" sizes="(min-width: 1000px) 44vw, 92vw" /></div>
 		<div>
 			<h2 id="steps-title">{t.steps.title}</h2>
 			<ol>
@@ -55,5 +55,5 @@
 	summary::after { content: '+'; font-size: 1.6rem; line-height: 1; font-weight: 500; transition: transform 0.25s; }
 	details[open] summary::after { transform: rotate(45deg); }
 	details p { margin: 0 0 1.3rem; line-height: 1.6; color: rgb(var(--muted)); max-width: 40rem; }
-	@media (min-width: 1000px) { .in { padding: 0 2rem; } .st, .fq { padding: 7rem 0; } .two { grid-template-columns: 1fr 1.15fr; gap: 5rem; } .pic { height: 100%; aspect-ratio: auto; min-height: 32rem; } }
+	@media (min-width: 1000px) { .in { padding: 0 2rem; } .st, .fq { padding: 7rem 0; } .two { grid-template-columns: 1fr 1.15fr; gap: 5rem; } .pic { align-self: center; } }
 </style>

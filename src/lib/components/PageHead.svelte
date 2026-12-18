@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { VisualName } from '$lib/data/images';
-	import Pic from './Pic.svelte';
+	import Stage from './Stage.svelte';
 
 	/* En-tête commun des pages intérieures : texte à gauche, grande image à droite. */
 	let { title, text = '', image, children }: { title: string; text?: string; image: VisualName; children?: Snippet } = $props();
@@ -14,7 +14,7 @@
 			{#if text}<p>{text}</p>{/if}
 			{@render children?.()}
 		</div>
-		<div class="img"><Pic name={image} eager sizes="(min-width: 900px) 46vw, 92vw" /></div>
+		<div class="img"><Stage name={image} eager sizes="(min-width: 900px) 46vw, 92vw" /></div>
 	</div>
 </header>
 

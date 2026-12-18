@@ -1,5 +1,5 @@
 /** Scènes 3D animées (scene3d/scenes.js) et instant de départ, identique à celui de l'image fixe affichée avant. */
-export const ENGINE = '/3d/engine-4.js';
+export const ENGINE = '/3d/engine-5.js';
 export const scenes3d: Record<string, number> = {
 	"accueil": 2.4,
 	"3d-services": 2.6,
@@ -36,4 +36,35 @@ export const scenes3d: Record<string, number> = {
 	"3d-parcours-en-2": 4.4,
 	"3d-parcours-en-3": 3.4,
 	"3d-parcours-en-4": 2.8
+};
+/** Images de chaque scène, téléchargées en même temps que le moteur (liste tirée de scene3d/scenes.js). */
+export const textures: Record<string, string> = {
+	'accueil': 'helios mvelume salon headset appel',
+	'3d-services': 'duo vdash mimmo nuancier vente vcaisse stylet helios',
+	'3d-agence': 'headset helios bureau vdash salon gestloto',
+	'3d-projets': 'helios gestloto tepeai scraping fastapi vdash mimmo',
+	'3d-boutique': 'helios vente',
+	'application': 'mvelume mimmo mtepe',
+	'ia': 'headset',
+	'automatisation': 'suit vcaisse bureau vplan',
+	'seo': 'vente',
+	'leads': 'suit brick tel',
+	'3d-data': 'vdash vplan',
+	'3d-formation': 'stylet bureau',
+	'3d-design': 'nuancier helios',
+	'3d-backend': 'fastapi',
+	'3d-monde': 'vitre tel duo',
+	'3d-afrique': 'salon',
+	'3d-cm': 'stylet',
+	'3d-ci': 'suit',
+	'3d-sn': 'brick',
+	'3d-ga': 'appel',
+	'3d-blog': 'bureau dog nuancier vitre vente',
+	'3d-contact': 'tel mvelume',
+	'3d-devis': 'duo',
+	'3d-securite': 'vitre vcaisse',
+	'3d-etapes': 'tel nuancier bureau helios',
+	'3d-code': 'salon tepeai mtepe',
+	'equipe': 'equipe',
+	'3d-parcours': 'nuancier stylet helios gestloto'
 };

@@ -4,7 +4,7 @@ import { tex, M, LIME, mesh, group, slab, face, card, phone, laptop, ring, ball,
 const { sin, cos, PI, abs, floor, max, min } = Math;
 const pulse = (t, per, off = 0) => ((t + off) % per) / per;
 /** Change l'image d'un écran toutes les n secondes */
-const slideshow = (front, names, n = 3) => { const T = names.map(tex); return (t) => { const m = T[floor(t / n) % T.length]; if (front.material.map !== m) front.material.map = m; }; };
+const slideshow = (front, names, n = 3) => { const T = [tex(names[0])], L = names.length; return (t) => { const i = floor(t / n) % L, j = (i + 1) % L; T[j] ??= tex(names[j]); const m = T[i] ??= tex(names[i]); if (front.material.map !== m && m.image?.complete) front.material.map = m; }; }; // une seule image au départ, les suivantes arrivent pendant l'animation
 /** Anneau de cartes qui tourne */
 const carousel = (root, api, items, { r = 2.9, w = 2.1, h = 1.4, speed = 0.35, tilt = 0.16 } = {}) => {
 	const g = group(root); g.rotation.x = tilt; const C = items.map((n, i) => { const c = card(g, n, w, h, 0, 0, 0, items[(i + 1) % items.length]); return c; });

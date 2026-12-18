@@ -10,7 +10,9 @@ const live = new Set();
 const loader = new THREE.TextureLoader();
 const cache = new Map();
 
+let wanted = null; // images demandées par la scène en cours de création
 export const tex = (n) => {
+	wanted?.add(n);
 	if (!cache.has(n)) {
 		const t = loader.load(`/3d/t/${n}.webp`);
 		t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
@@ -55,7 +57,7 @@ export function mount(canvas, name, { auto = true, still = null, start = 0, touc
 	const l = new THREE.PointLight(0xb4e62e, 60, 30); l.position.set(-5, 2, 3); scene.add(l);
 	const l2 = new THREE.PointLight(0xb4e62e, 35, 30); l2.position.set(5, -2, -4); scene.add(l2);
 	const api = { cam: [0, 0.6, 9.5], look: [0, 0, 0], sway: 0.35, spin: 0, step, en };
-	const update = make(root, api);
+	wanted = new Set(); const update = make(root, api); const mine = [...wanted].map((n) => cache.get(n)); wanted = null;
 	const g = canvas.getContext('2d');
 	let t = still ?? start, yaw = 0, vy = 0, pitch = 0, drag = null, px = 0, py = 0, tx = 0, ty = 0, W = 0, H = 0, first = true;
 
@@ -85,7 +87,7 @@ export function mount(canvas, name, { auto = true, still = null, start = 0, touc
 			if (first && W) { first = false; inst.ready.then(onready); }
 		}
 	};
-	inst.ready = Promise.all([...cache.values()].map((x) => x.image?.complete ? 0 : new Promise((ok) => { const c = setInterval(() => x.image && (clearInterval(c), ok()), 40); setTimeout(() => { clearInterval(c); ok(); }, 6000); })));
+	inst.ready = Promise.all(mine.map((x) => x.image?.complete ? 0 : new Promise((ok) => { const c = setInterval(() => x.image && (clearInterval(c), ok()), 40); setTimeout(() => { clearInterval(c); ok(); }, 6000); })));
 
 	// Préparation de la scène en arrière-plan : la page reste fluide pendant ce temps
 	inst.ready.then(() => R.compileAsync ? R.compileAsync(scene, cam) : 0).catch(() => {}).then(() => { inst.go = true; });

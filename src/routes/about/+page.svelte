@@ -3,6 +3,7 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import { Lightbulb, Shield, Users } from 'lucide-svelte';
 	import { onMount } from 'svelte';
+	import { anim } from '$lib/anim.svelte';
 
 	const values = [
 		{ icon: Lightbulb, title: 'Innovation', description: 'Nous adoptons les technologies les plus récentes pour construire des solutions durables et différenciantes.', iconBg: 'linear-gradient(135deg, rgb(172, 222, 38), rgb(112,160,8))' },
@@ -12,9 +13,10 @@
 
 	let statsVisible = $state(false);
 	
-	let count1 = $state(0);
-	let count2 = $state(0);
-	let count3 = $state(0);
+	// Les vrais chiffres sont dans la page dès le départ (lus par Google) ; l'animation ne fait que les rejoindre
+	let count1 = $state(120);
+	let count2 = $state(30);
+	let count3 = $state(250);
 
 	function animateValue(target: number, setter: (v: number) => void, duration: number) {
 		let startTimestamp: number | null = null;
@@ -22,7 +24,7 @@
 			if (!startTimestamp) startTimestamp = timestamp;
 			const progress = Math.min((timestamp - startTimestamp) / duration, 1);
 			const easeProgress = 1 - Math.pow(1 - progress, 3);
-			setter(Math.floor(easeProgress * target));
+			setter(Math.round((0.7 + 0.3 * easeProgress) * target));
 			if (progress < 1) {
 				window.requestAnimationFrame(step);
 			}
@@ -31,10 +33,10 @@
 	}
 
 	$effect(() => {
-		if (statsVisible) {
-			animateValue(120, (v) => count1 = v, 2000);
-			animateValue(30, (v) => count2 = v, 1500);
-			animateValue(250, (v) => count3 = v, 2500);
+		if (statsVisible && anim.on) {
+			animateValue(120, (v) => count1 = v, 1200);
+			animateValue(30, (v) => count2 = v, 1000);
+			animateValue(250, (v) => count3 = v, 1400);
 		}
 	});
 

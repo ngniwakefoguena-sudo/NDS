@@ -1,5 +1,5 @@
 /** Scènes 3D animées (scene3d/scenes.js) et instant de départ, identique à celui de l'image fixe affichée avant. */
-export const ENGINE = '/3d/engine-2.js';
+export const ENGINE = '/3d/engine-3.js';
 export const scenes3d: Record<string, number> = {
 	"accueil": 2.4,
 	"3d-services": 2.6,
@@ -27,5 +27,13 @@ export const scenes3d: Record<string, number> = {
 	"3d-securite": 2.6,
 	"3d-etapes": 2.3,
 	"3d-code": 0.5,
-	"equipe": 4
+	"equipe": 4,
+	"3d-parcours-1": 3.1,
+	"3d-parcours-2": 4.4,
+	"3d-parcours-3": 3.4,
+	"3d-parcours-4": 2.8,
+	"3d-parcours-en-1": 3.1,
+	"3d-parcours-en-2": 4.4,
+	"3d-parcours-en-3": 3.4,
+	"3d-parcours-en-4": 2.8
 };

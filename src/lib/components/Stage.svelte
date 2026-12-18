@@ -6,12 +6,13 @@
 	import Pic from './Pic.svelte';
 
 	/* Scène 3D animée. L'image s'affiche tout de suite ; le moteur 3D se charge ensuite et prend le relais, sans saut.
+	   scene et step : une même scène 3D qui change d'état (accueil) ; name est alors l'image fixe de cet état.
 	   touch : on peut faire tourner la scène au doigt ou à la souris. */
-	let { name, sizes = '100vw', eager = false, touch = true, en = false }: { name: VisualName; sizes?: string; eager?: boolean; touch?: boolean; en?: boolean } = $props();
+	let { name, sizes = '100vw', eager = false, touch = true, en = false, scene: sceneName, step = 0 }: { name: VisualName; sizes?: string; eager?: boolean; touch?: boolean; en?: boolean; scene?: string; step?: number } = $props();
 	let canvas: HTMLCanvasElement | undefined = $state();
 	let ready = $state(false);
 	let failed = $state(false);
-	let scene: { setAuto(v: boolean): void; destroy(): void } | undefined;
+	let scene: { setAuto(v: boolean): void; setStep(n: number): void; destroy(): void } | undefined;
 	const has = $derived(name in scenes3d);
 
 	/** Vraie carte graphique disponible ? Sinon la 3D en direct bloquerait la page : on garde l'image, animée en CSS. */
@@ -36,7 +37,7 @@
 				const { mount } = await import(/* @vite-ignore */ new URL(ENGINE, location.origin).href);
 				await document.fonts?.load('650 20px Sora').catch(() => {});
 				if (gone || !canvas) return;
-				scene = mount(canvas, name, { start: scenes3d[name], auto: anim.on, touch, onready: () => (ready = true) });
+				scene = mount(canvas, sceneName ?? name, { step, en, start: scenes3d[name], auto: anim.on, touch, onready: () => (ready = true) });
 			} catch { failed = true; } // pas de 3D possible : l'image reste
 		};
 		const io = new IntersectionObserver(([e]) => {
@@ -49,6 +50,7 @@
 		return () => { gone = true; io.disconnect(); scene?.destroy(); };
 	});
 	$effect(() => { const on = anim.on; scene?.setAuto(on); });
+	$effect(() => { const n = step; scene?.setStep(n); });
 </script>
 
 <div class="stage" class:ready class:light={failed}>

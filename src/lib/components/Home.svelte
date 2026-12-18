@@ -4,7 +4,7 @@
 	import AuditBar from './AuditBar.svelte';
 	import Offers from './Offers.svelte';
 	import Method from './Method.svelte';
-	import ServiceFinder from './ServiceFinder.svelte';
+	import Parcours from './Parcours.svelte';
 	import PartnerCube from './PartnerCube.svelte';
 	import VideoShorts from './VideoShorts.svelte';
 	import FollowUs from './FollowUs.svelte';
@@ -31,7 +31,7 @@
 
 <AuditBar {lang} />
 
-<ServiceFinder {lang} />
+<Parcours {lang} />
 
 <PartnerCube title={t.partners.title} text={t.partners.text} />
 

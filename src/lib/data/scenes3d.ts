@@ -1,5 +1,5 @@
 /** Scènes 3D animées (scene3d/scenes.js) et instant de départ, identique à celui de l'image fixe affichée avant. */
-export const ENGINE = '/3d/engine-1.js';
+export const ENGINE = '/3d/engine-2.js';
 export const scenes3d: Record<string, number> = {
 	"accueil": 2.4,
 	"3d-services": 2.6,

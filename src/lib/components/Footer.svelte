@@ -69,7 +69,7 @@
 
 			<!-- LEFT COLUMN: Nos services -->
 			<div class="footer-col col-services">
-				<h3 class="col-heading">{en ? 'Our services' : 'Nos services'}</h3>
+				<h2 class="col-heading">{en ? 'Our services' : 'Nos services'}</h2>
 				<ul class="link-list">
 					{#each svc as [href, label]}<li><a {href} class="footer-link">{label}</a></li>{/each}
 				</ul>
@@ -176,7 +176,7 @@
 
 			<!-- RIGHT COLUMN: En savoir plus -->
 			<div class="footer-col col-about">
-				<h3 class="col-heading">{en ? 'Learn more' : 'En savoir plus'}</h3>
+				<h2 class="col-heading">{en ? 'Learn more' : 'En savoir plus'}</h2>
 				<ul class="link-list">
 					{#each more as [href, label]}<li><a {href} class="footer-link">{label}</a></li>{/each}
 				</ul>

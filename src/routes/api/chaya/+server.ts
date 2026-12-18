@@ -10,13 +10,23 @@ const WINDOW = 10 * 60 * 1000; // par 10 minutes
 
 function tooMany(ip: string) {
 	const now = Date.now();
+	// On oublie les visiteurs partis pour ne pas remplir la mémoire du serveur
+	if (hits.size > 500) for (const [k, v] of hits) if (now - (v[v.length - 1] ?? 0) > WINDOW) hits.delete(k);
 	const list = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW);
 	list.push(now);
 	hits.set(ip, list);
 	return list.length > LIMIT;
 }
 
+/* Seul notre site peut utiliser Chaya : sinon un autre site consommerait le crédit d'IA */
+const HOSTS = /^(norbertdigitalservice\.fr|www\.norbertdigitalservice\.fr|[a-z0-9-]+--darling-dasik-bbfae6\.netlify\.app|localhost)$/;
+function allowed(origin: string | null) {
+	try { return !!origin && HOSTS.test(new URL(origin).hostname); } catch { return false; }
+}
+
 export async function POST({ request, getClientAddress }) {
+	if (!allowed(request.headers.get('origin'))) return json({ error: 'forbidden' }, { status: 403 });
+	if (Number(request.headers.get('content-length') ?? 0) > 60_000) return json({ error: 'too_large' }, { status: 413 });
 	if (!isConfigured()) return json({ error: 'not_configured' }, { status: 503 });
 
 	let ip = 'unknown';
@@ -31,8 +41,8 @@ export async function POST({ request, getClientAddress }) {
 	}
 
 	// On garde les 16 derniers messages, textes raccourcis, rôles valides
-	const messages = (body.messages ?? [])
-		.filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+	const messages = (Array.isArray(body?.messages) ? body.messages : [])
+		.filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
 		.slice(-16)
 		.map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
 	while (messages.length && messages[0].role !== 'user') messages.shift();

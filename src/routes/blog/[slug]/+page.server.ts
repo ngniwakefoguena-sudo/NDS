@@ -2,6 +2,7 @@ import { getBlogPost, getBlogPosts, type BlogPost } from '$lib/server/content';
 import { error } from '@sveltejs/kit';
 import { servicePages } from '$lib/data/services';
 import { marked } from 'marked';
+import { thumb } from '$lib/server/thumb';
 import { insertFormCta } from '$lib/server/blogCta';
 import { extractFaq, faqJsonLd } from '$lib/server/faq';
 
@@ -39,7 +40,7 @@ function relatedPosts(post: BlogPost) {
 		.map((p) => ({ p, score: [...keywords(p)].filter((w) => mine.has(w)).length }))
 		.sort((a, b) => b.score - a.score || new Date(b.p.date).getTime() - new Date(a.p.date).getTime())
 		.slice(0, 3)
-		.map(({ p }) => ({ slug: p.slug, title: p.title, summary: p.summary, cover: p.cover, date: p.date }));
+		.map(({ p }) => ({ slug: p.slug, title: p.title, summary: p.summary, cover: thumb(p.cover), date: p.date }));
 }
 
 /** La page service dont cet article est un guide (pour renvoyer le lecteur vers l'offre). */
@@ -59,5 +60,7 @@ export async function load({ params }) {
 	// Le titre de l'article est déjà le seul <h1> de la page : les titres « # » du contenu deviennent des <h2>
 	const body = post.body.replace(/^# /gm, '## ');
 
-	return { post: { ...post, html: insertFormCta(await marked.parse(body), 'fr', post.title), readingTime }, related: relatedPosts(post), faqLd: faqJsonLd(extractFaq(post.body)), service: relatedService(post.slug) };
+	// Le texte brut n'est pas envoyé : il ferait doublon avec le HTML
+	const { body: _brut, ...infos } = post;
+	return { post: { ...infos, html: insertFormCta(await marked.parse(body), 'fr', post.title), readingTime }, related: relatedPosts(post), faqLd: faqJsonLd(extractFaq(post.body)), service: relatedService(post.slug) };
 }

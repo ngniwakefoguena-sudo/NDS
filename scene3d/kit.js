@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { tex } from './engine.js';
 import LAND from './land.js';
-export { THREE, tex };
+export { tex };
 export const LIME = 0xb4e62e;
 const std = (color, roughness, metalness, x = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...x });
 export const M = {

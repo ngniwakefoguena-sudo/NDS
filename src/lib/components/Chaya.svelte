@@ -256,7 +256,7 @@
 
 	/* Texte → HTML sûr : échappement, gras, listes, liens cliquables */
 	function render(text: string) {
-		const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+		const esc = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 		const withLinks = esc.replace(/https?:\/\/[^\s<)]+[^\s<).,;:!?]/g, (url) => {
 			const internal = url.startsWith('https://norbertdigitalservice.fr');
 			const href = internal ? url.replace('https://norbertdigitalservice.fr', '') || '/' : url;

@@ -316,6 +316,7 @@
 							</label>
 							<div class="flex gap-2">
 								<select
+									aria-label="Indicatif du pays"
 									bind:value={indicatif}
 									class="field rounded-2xl px-3 py-3 text-sm cursor-pointer shrink-0 indicatif-select"
 								>

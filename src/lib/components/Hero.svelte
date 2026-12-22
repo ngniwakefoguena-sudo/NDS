@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { anim } from '$lib/anim.svelte';
 	import Stage from './Stage.svelte';
+	import { GOOGLE_FICHE } from '$lib/data/avis';
 
 	/* Ouverture du site : grande image, texte par-dessus (ordinateur) ou au-dessus (téléphone). */
 	let { key, a, words, b, text, sr, primary, secondary, trust }: {
@@ -40,7 +41,7 @@
 			<a class="b" href={primary.href}>{primary.label}</a>
 			<a class="b line" href={secondary.href}>{secondary.label}</a>
 		</div>
-		<p class="trust">{trust}</p>
+		<p class="trust"><a href={GOOGLE_FICHE} target="_blank" rel="noopener">{trust}</a></p>
 	</div>
 	<div class="show"><Stage name="accueil" {sizes} eager {en} /></div>
 </section>
@@ -59,6 +60,7 @@
 	.lead { font-size: 1rem; line-height: 1.6; max-width: 32rem; margin: 1.4rem 0 1.8rem; color: #d3d7cd; }
 	.go { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 	.trust { margin: 1.5rem 0 0; font-weight: 600; font-size: 0.95rem; }
+	.trust a { color: inherit; text-decoration: underline; text-decoration-color: rgb(var(--lime)); text-underline-offset: 4px; }
 	.show { aspect-ratio: 5 / 4; width: 100%; max-width: 46rem; margin: 0.5rem auto 0; }
 	@media (max-width: 480px) { .go .b { flex: 1 1 100%; } }
 	@media (min-width: 640px) and (max-width: 1199px) { h1 { font-size: 2.3rem; } }

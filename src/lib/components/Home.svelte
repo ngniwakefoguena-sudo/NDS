@@ -5,6 +5,7 @@
 	import Offers from './Offers.svelte';
 	import Method from './Method.svelte';
 	import Parcours from './Parcours.svelte';
+	import Avis from './Avis.svelte';
 	import PartnerCube from './PartnerCube.svelte';
 	import VideoShorts from './VideoShorts.svelte';
 	import FollowUs from './FollowUs.svelte';
@@ -34,6 +35,8 @@
 <Parcours {lang} />
 
 <PartnerCube title={t.partners.title} text={t.partners.text} />
+
+<Avis {lang} />
 
 {#each t.products as p, i (p.name)}
 	<section class="prod" class:ink={i === 0} aria-labelledby="{p.name}-title">

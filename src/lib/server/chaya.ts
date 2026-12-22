@@ -110,16 +110,16 @@ ${articlesBlock()}`;
 
 /* ───────────── Fournisseur d'IA ───────────── */
 
-function provider(): 'gemini' | 'openai' | 'anthropic' | null {
-	const forced = env.CHAYA_PROVIDER?.toLowerCase();
-	if (forced === 'gemini' && env.GEMINI_API_KEY) return 'gemini';
-	if (forced === 'openai' && env.OPENAI_API_KEY) return 'openai';
-	if (forced === 'anthropic' && env.ANTHROPIC_API_KEY) return 'anthropic';
-	if (env.GEMINI_API_KEY) return 'gemini';
-	if (env.OPENAI_API_KEY) return 'openai';
-	if (env.ANTHROPIC_API_KEY) return 'anthropic';
-	return null;
+type P = 'gemini' | 'openai' | 'anthropic';
+/** Fournisseurs disponibles, dans l'ordre d'essai. Netlify AI Gateway fournit lui-même les clés OPENAI / ANTHROPIC
+ *  (et GEMINI si aucune clé n'a été saisie) : Chaya marche donc même quand une clé personnelle est expirée. */
+function providers(): P[] {
+	const has = { gemini: !!env.GEMINI_API_KEY, openai: !!env.OPENAI_API_KEY, anthropic: !!env.ANTHROPIC_API_KEY };
+	const forced = env.CHAYA_PROVIDER?.toLowerCase() as P | undefined;
+	const order: P[] = [...(forced ? [forced] : []), 'gemini', 'anthropic', 'openai'];
+	return [...new Set(order)].filter((p) => has[p]);
 }
+const provider = () => providers()[0] ?? null;
 
 export function isConfigured() {
 	return provider() !== null;
@@ -152,17 +152,33 @@ async function* sse(res: Response): AsyncGenerator<any> {
 
 /** Renvoie la réponse de Chaya morceau par morceau. */
 export async function* streamChaya(messages: ChatMessage[]): AsyncGenerator<string> {
-	const p = provider();
-	if (!p) throw new Error('not_configured');
+	const list = providers();
+	if (!list.length) throw new Error('not_configured');
+	let last: unknown;
+	for (const p of list) {
+		let sent = false;
+		try {
+			for await (const t of streamWith(p, messages)) { sent = true; yield t; }
+			return;
+		} catch (e) {
+			if (sent) throw e; // réponse déjà commencée : on ne mélange pas deux IA
+			console.error('Chaya', p, (e as Error).message);
+			last = e;
+		}
+	}
+	throw last;
+}
+
+async function* streamWith(p: P, messages: ChatMessage[]): AsyncGenerator<string> {
 	const system = systemPrompt();
 
 	if (p === 'gemini') {
 		// Google retire régulièrement d'anciens modèles : si le premier n'existe plus, on essaie le suivant
-		const models = [env.CHAYA_MODEL, 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'].filter((m): m is string => !!m);
+		const models = [env.CHAYA_PROVIDER === 'gemini' ? env.CHAYA_MODEL : '', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'].filter((m): m is string => !!m);
 		let res: Response | null = null;
 		for (const model of models) {
 		res = await fetch(
-			`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
+			`${(env.GOOGLE_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '')}/v1beta/models/${model}:streamGenerateContent?alt=sse`,
 			{
 				method: 'POST',
 				headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY! },
@@ -184,7 +200,7 @@ export async function* streamChaya(messages: ChatMessage[]): AsyncGenerator<stri
 	}
 
 	if (p === 'openai') {
-		const model = env.CHAYA_MODEL || 'gpt-4o-mini';
+		const model = (env.CHAYA_PROVIDER === 'openai' && env.CHAYA_MODEL) || 'gpt-5-mini';
 		// OPENAI_BASE_URL permet aussi d'utiliser un service compatible OpenAI (Mistral, Groq…)
 		const base = (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
 		const res = await fetch(`${base}/chat/completions`, {
@@ -192,8 +208,7 @@ export async function* streamChaya(messages: ChatMessage[]): AsyncGenerator<stri
 			headers: { 'content-type': 'application/json', authorization: `Bearer ${env.OPENAI_API_KEY}` },
 			body: JSON.stringify({
 				model,
-				temperature: 0.4,
-				max_tokens: 900,
+				max_completion_tokens: 1500,
 				stream: true,
 				messages: [{ role: 'system', content: system }, ...messages]
 			})
@@ -206,8 +221,8 @@ export async function* streamChaya(messages: ChatMessage[]): AsyncGenerator<stri
 		return;
 	}
 
-	const model = env.CHAYA_MODEL || 'claude-haiku-5-5';
-	const res = await fetch('https://api.anthropic.com/v1/messages', {
+	const model = (env.CHAYA_PROVIDER === 'anthropic' && env.CHAYA_MODEL) || 'claude-haiku-5-5';
+	const res = await fetch(`${(env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/$/, '')}/v1/messages`, {
 		method: 'POST',
 		headers: {
 			'content-type': 'application/json',

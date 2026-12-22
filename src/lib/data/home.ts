@@ -10,7 +10,7 @@ export const home = {
 			text: 'Norbert Digital Service est une agence web, mobile et IA qui travaille partout dans le monde. Un seul interlocuteur, une réponse sous 24h.',
 			primary: { href: '/contact', label: 'Démarrer un projet' },
 			secondary: { href: '/services', label: 'Voir nos services' },
-			trust: 'Noté 5,0 sur Google, plus de 30 clients accompagnés'
+			trust: 'Noté 5,0 sur Google (4 avis), plus de 30 clients accompagnés'
 		},
 		seeService: 'Voir ce service',
 		navLabel: 'Aller à un service',
@@ -64,7 +64,7 @@ export const home = {
 			text: 'Norbert Digital Service is a web, mobile and AI agency working with businesses all over the world. One point of contact, 100% remote, a reply within 24 hours.',
 			primary: { href: '/en/contact', label: 'Start a project' },
 			secondary: { href: '/en/services', label: 'See our services' },
-			trust: '30+ clients served, 15+ projects delivered'
+			trust: 'Rated 5.0 on Google (4 reviews), 30+ clients served'
 		},
 		seeService: 'See this service',
 		navLabel: 'Jump to a service',

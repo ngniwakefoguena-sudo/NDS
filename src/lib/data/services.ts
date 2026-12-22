@@ -250,6 +250,7 @@ export const services: Service[] = [
 			],
 			pricing: { from: '5 000 €', text: ['Un projet d\'automatisation démarre à 5 000 €. Il comprend l\'audit de vos tâches répétitives, la conception des workflows n8n, leur mise en place sur vos outils, les tests et une documentation pour que votre équipe sache ce qui tourne.', 'Le budget dépend du nombre de processus automatisés, des logiciels à connecter et de l\'hébergement choisi (n8n Cloud ou serveur dédié). On commence souvent par une ou deux automatisations à fort impact, comme la relance des prospects ou la facturation, puis on élargit.', 'L\'audit de départ chiffre le temps gagné avant de lancer le projet. Vous recevez un devis gratuit et détaillé sous 24 h.'] },
 			articles: [
+				'n8n-make-ou-zapier-lequel-choisir-en-2026-prix-et-comparatif',
 				'n8n-cest-quoi-et-comment-creer-votre-premier-workflow-tutoriel-debutant',
 				'automatisation-n8n-2026-comment-les-pme-francaises-gagnent-15h-par-semaine',
 				'automatiser-la-facturation-et-les-relances-clients-avec-n8n-le-guide-pratique-pour-les-pme',

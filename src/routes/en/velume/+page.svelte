@@ -162,7 +162,7 @@
 	</div>
 </section>
 
-<VideoDemo src="/videos/nds/velume-presentation.mp4" poster="/images/nds/velume-video.webp" kicker="Video" title="Vélume in 1 minute: features and benefits" text="Checkout, payments, invoices, stock, scheduling, AI assistant, industries… (Video in French.)" />
+<VideoDemo src="/videos/nds/velume-presentation-voix.mp4" poster="/images/nds/velume-video.webp" kicker="Video" title="Vélume in 1 minute: features and benefits" text="Checkout, payments, invoices, stock, scheduling, AI assistant, industries… (Video in French.)" />
 
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">

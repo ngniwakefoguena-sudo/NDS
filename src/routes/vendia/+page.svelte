@@ -153,7 +153,7 @@
 	</div>
 </section>
 
-<VideoDemo src="/videos/nds/vendia-presentation.mp4" poster="/images/nds/vendia-video.webp" kicker="En vidéo" title="Vendia en 1 minute : fonctionnalités et avantages" text="Accueil, devis exact, paiement, contrat en PDF, tableau de bord, secteurs…" />
+<VideoDemo src="/videos/nds/vendia-presentation-voix.mp4" poster="/images/nds/vendia-video.webp" kicker="En vidéo" title="Vendia en 1 minute : fonctionnalités et avantages" text="Accueil, devis exact, paiement, contrat en PDF, tableau de bord, secteurs…" />
 
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">

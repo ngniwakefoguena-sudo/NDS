@@ -157,7 +157,7 @@
 	</div>
 </section>
 
-<VideoDemo src="/videos/nds/velume-presentation.mp4" poster="/images/nds/velume-video.webp" kicker="En vidéo" title="Vélume en 1 minute : fonctionnalités et avantages" text="Caisse, paiements, factures, stock, planning, assistant IA, secteurs…" />
+<VideoDemo src="/videos/nds/velume-presentation-voix.mp4" poster="/images/nds/velume-video.webp" kicker="En vidéo" title="Vélume en 1 minute : fonctionnalités et avantages" text="Caisse, paiements, factures, stock, planning, assistant IA, secteurs…" />
 
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">

@@ -169,7 +169,7 @@
 	</div>
 </section>
 
-<VideoDemo src="/videos/nds/vendia-presentation.mp4" poster="/images/nds/vendia-video.webp" kicker="Video" title="Vendia in 1 minute: features and benefits" text="Welcome, exact quote, payment, PDF contract, dashboard, industries… (Video in French.)" />
+<VideoDemo src="/videos/nds/vendia-presentation-voix.mp4" poster="/images/nds/vendia-video.webp" kicker="Video" title="Vendia in 1 minute: features and benefits" text="Welcome, exact quote, payment, PDF contract, dashboard, industries… (Video in French.)" />
 
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">

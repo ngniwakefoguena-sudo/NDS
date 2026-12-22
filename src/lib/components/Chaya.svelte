@@ -2,7 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import { fly, fade, scale } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import { X, Send, Sparkles, MessageCircle, RotateCcw } from 'lucide-svelte';
+	import { X, Send, RotateCcw } from 'lucide-svelte';
 	import { servicePages } from '$lib/data/services';
 	import { track } from '$utils/track';
 	import { page } from '$app/state';
@@ -291,10 +291,10 @@
 			transition:fly={{ y: 24, duration: 320, easing: cubicOut }}
 		>
 			<header class="top">
-				<span class="avatar"><Sparkles class="w-4 h-4" /></span>
+				<img class="avatar" src="/images/chaya.webp" alt="" width="38" height="38" />
 				<div class="who">
 					<strong>Chaya</strong>
-					<span><i class="online"></i>{t('En ligne 24h/24', 'Online 24/7')}</span>
+					<span><i class="online"></i>{t('Assistante IA, en ligne 24h/24', 'AI assistant, online 24/7')}</span>
 				</div>
 				{#if messages.length > 1}
 					<button class="reset" onclick={reset} type="button" aria-label="Nouvelle discussion" title="Nouvelle discussion"><RotateCcw class="w-4 h-4" /></button>
@@ -353,7 +353,8 @@
 		{#if open}
 			<X class="w-6 h-6" />
 		{:else}
-			<MessageCircle class="w-6 h-6" />
+			<img class="face" src="/images/chaya.webp" alt="" width="60" height="60" />
+			<span class="dot" aria-hidden="true"></span>
 			<span class="badge">Chaya</span>
 		{/if}
 	</button>
@@ -375,6 +376,8 @@
 		margin-left: auto;
 	}
 	.launcher:hover { filter: brightness(1.08); }
+	.face { width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 50%; object-fit: cover; }
+	.dot { position: absolute; right: 0.15rem; bottom: 0.15rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 2px #fff; }
 	.badge {
 		position: absolute;
 		top: -0.35rem;
@@ -433,16 +436,7 @@
 		background: rgb(var(--night));
 		color: #fff;
 	}
-	.avatar {
-		width: 2.35rem;
-		height: 2.35rem;
-		border-radius: 50%;
-		display: grid;
-		place-items: center;
-		background: rgb(var(--accent));
-		color: rgb(var(--night));
-		flex-shrink: 0;
-	}
+	.avatar { width: 2.35rem; height: 2.35rem; border-radius: 50%; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 2px rgb(var(--accent)); }
 	.who { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 	.who strong { font-family: 'Sora', sans-serif; font-size: 1rem; }
 	.who span { font-size: 0.72rem; color: rgba(255, 255, 255, 0.65); display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

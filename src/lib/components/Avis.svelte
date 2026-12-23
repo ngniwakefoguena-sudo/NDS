@@ -7,7 +7,10 @@
 	   (si les animations sont actives), au clic sur les points ou en glissant du doigt. */
 	let { lang }: { lang: 'fr' | 'en' } = $props();
 	const en = $derived(lang === 'en');
-	const n = avis.length;
+	type Item = { name: string; date: string; dateEn: string; text: string; rating?: number };
+	let list = $state<Item[]>(avis);
+	let note = $state({ ...NOTE, url: GOOGLE_FICHE });
+	const n = $derived(list.length);
 	let cur = $state(0);
 	let pause = $state(false);
 	let seen = $state(false);
@@ -17,6 +20,18 @@
 	const pos = (i: number) => (i - cur + n) % n;
 	const go = (d: number) => (cur = (cur + d + n) % n);
 
+	/* Les avis affichés au chargement sont ceux recopiés dans le site ; dès que Google répond,
+	   on les remplace par les avis en direct de la fiche (nouveaux avis compris). */
+	const month = (t: string, l: string) => { try { return new Date(t).toLocaleDateString(l, { month: 'long', year: 'numeric' }); } catch { return ''; } };
+	$effect(() => {
+		fetch('/api/avis').then((r) => r.json()).then((d) => {
+			if (!d?.ok || !d.reviews?.length) return;
+			list = d.reviews.map((v: { name: string; text: string; time: string; rating: number }) => ({ name: v.name, text: v.text, rating: v.rating, date: month(v.time, 'fr-FR'), dateEn: month(v.time, 'en-GB') }));
+			const r = Number(d.rating ?? 5);
+			note = { value: r.toFixed(1).replace('.', ','), valueEn: r.toFixed(1), count: d.count ?? list.length, url: d.url ?? GOOGLE_FICHE };
+			cur = 0;
+		}).catch(() => {});
+	});
 	$effect(() => {
 		const io = new IntersectionObserver((es) => (seen = es.some((e) => e.isIntersecting)), { threshold: 0.3 });
 		io.observe(root);
@@ -33,10 +48,10 @@
 	<div class="in">
 		<div class="head">
 			<h2 id="avis-title">{en ? 'What our clients say' : 'Ce que disent nos clients'}</h2>
-			<a class="badge" href={GOOGLE_FICHE} target="_blank" rel="noopener">
+			<a class="badge" href={note.url} target="_blank" rel="noopener">
 				<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.2-8.5 2.2-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
-				<span class="score"><b>{en ? NOTE.valueEn : NOTE.value}</b><span class="stars" aria-hidden="true">★★★★★</span></span>
-				<span class="cnt">{en ? `${NOTE.count} Google reviews` : `${NOTE.count} avis Google`}</span>
+				<span class="score"><b>{en ? note.valueEn : note.value}</b><span class="stars" aria-hidden="true">★★★★★</span></span>
+				<span class="cnt">{en ? `${note.count} Google reviews` : `${note.count} avis Google`}</span>
 			</a>
 			{#if en}<p class="lang">Reviews are shown in their original language (French).</p>{/if}
 		</div>
@@ -46,22 +61,22 @@
 			ontouchend={(e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) go(d < 0 ? 1 : -1); pause = false; }}
 			role="region" aria-roledescription="carrousel" aria-label={en ? 'Client reviews' : 'Avis clients'}>
 			<div class="deck">
-				{#each avis as a, i (a.name)}
+				{#each list as a, i (a.name)}
 					{@const k = pos(i)}
 					<figure style="--k:{k}" class:front={k === 0} aria-hidden={k !== 0} inert={k !== 0}>
-						<span class="stars" role="img" aria-label={en ? '5 stars out of 5' : '5 étoiles sur 5'}>★★★★★</span>
+						<span class="stars" role="img" aria-label={en ? `${a.rating ?? 5} stars out of 5` : `${a.rating ?? 5} étoiles sur 5`}>{'★'.repeat(a.rating ?? 5)}<span class="off">{'★'.repeat(5 - (a.rating ?? 5))}</span></span>
 						<blockquote lang="fr"><p>{a.text}</p></blockquote>
 						<figcaption>
 							<span class="ini" aria-hidden="true">{a.name[0].toUpperCase()}</span>
 							<span><strong>{a.name}</strong>{en ? `Google review, ${a.dateEn}` : `Avis Google, ${a.date}`}</span>
-							{#if a.text.length > 220}<a href={GOOGLE_FICHE} target="_blank" rel="noopener">{en ? 'Read in full' : 'Lire en entier'}</a>{/if}
+							{#if a.text.length > 220}<a href={note.url} target="_blank" rel="noopener">{en ? 'Read in full' : 'Lire en entier'}</a>{/if}
 						</figcaption>
 					</figure>
 				{/each}
 			</div>
 			<div class="nav">
 				<button type="button" onclick={() => go(-1)} aria-label={en ? 'Previous review' : 'Avis précédent'}>‹</button>
-				{#each avis as a, i (a.name)}
+				{#each list as a, i (a.name)}
 					<button type="button" class="dot" class:on={i === cur} onclick={() => (cur = i)} aria-label={(en ? 'Review by ' : 'Avis de ') + a.name} aria-current={i === cur}></button>
 				{/each}
 				<button type="button" onclick={() => go(1)} aria-label={en ? 'Next review' : 'Avis suivant'}>›</button>
@@ -80,6 +95,7 @@
 	.score { display: flex; align-items: baseline; gap: 0.4rem; }
 	.score b { font-size: 1.5rem; letter-spacing: -0.03em; }
 	.stars { color: #e8a200; letter-spacing: 0.08em; }
+	.off { color: rgb(14 15 14 / 0.15); }
 	.cnt { font-size: 0.9rem; color: #4a5046; border-left: 1px solid rgb(14 15 14 / 0.15); padding-left: 0.75rem; }
 	.lang { margin: 0.7rem 0 0; font-size: 0.82rem; color: #5a6056; }
 

@@ -14,7 +14,7 @@ export const home = {
 		},
 		seeService: 'Voir ce service',
 		navLabel: 'Aller à un service',
-		partners: { title: 'Ils nous font confiance', text: 'Faites tourner le cube pour découvrir les entreprises qui travaillent avec nous.' },
+		partners: { title: 'Ils nous font confiance', text: 'Faites tourner les logos pour découvrir les entreprises qui travaillent avec nous.' },
 		demo: 'Demander une démo',
 		products: [
 			{
@@ -68,7 +68,7 @@ export const home = {
 		},
 		seeService: 'See this service',
 		navLabel: 'Jump to a service',
-		partners: { title: 'They trust us', text: 'Spin the cube to meet the companies that work with us.' },
+		partners: { title: 'They trust us', text: 'Spin the logos to meet the companies that work with us.' },
 		demo: 'Book a demo',
 		products: [
 			{

@@ -81,7 +81,7 @@
 				<li><CircleCheck class="w-5 h-5" /> Free, detailed quote, no commitment</li>
 				<li><CircleCheck class="w-5 h-5" /> Projects from €1,500 · <a href="/en/estimate" class="underline font-semibold">estimate my budget in 1 minute</a></li>
 				<li><CircleCheck class="w-5 h-5" /> Free 48-hour audit of your current website</li>
-				<li><CircleCheck class="w-5 h-5" /> Trusted by ICS Innovations, Afrilife Insurance, Puol · 5.0 ★ on Google</li>
+				<li><CircleCheck class="w-5 h-5" /> Trusted by ICS Innovations, Capital Investment, Hair by Nelly · 5.0 ★ on Google</li>
 			</ul>
 			<div class="direct">
 				<a href={wa} target="_blank" rel="noopener" class="wa-big" onclick={() => track('contact_click', { method: 'whatsapp', location: 'contact_page_en' })}><MessageCircle class="w-4 h-4" /> Faster: chat on WhatsApp (+33 6 59 17 37 74)</a>

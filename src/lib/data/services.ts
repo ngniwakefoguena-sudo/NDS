@@ -303,6 +303,7 @@ export const services: Service[] = [
 			],
 			pricing: { from: '5 000 €', text: ['Un accompagnement SEO et marketing digital démarre à 5 000 €. Il comprend un audit complet (technique, contenus, concurrence), le choix des mots-clés que vos clients tapent vraiment, les corrections sur le site, la rédaction de contenus et le suivi des résultats dans Google Search Console et Analytics.', 'Le budget dépend du nombre de pages, des marchés visés (France, Afrique, international, plusieurs langues) et des canaux ajoutés : publicité Google Ads et Meta Ads, réseaux sociaux, fiche Google Business. Le référencement naturel produit des résultats durables, généralement visibles après quelques mois de travail régulier.', 'Vous recevez un devis gratuit et détaillé sous 24 h, avec les priorités de départ.'] },
 			articles: [
+				'prix-referencement-naturel-seo-2026-combien-coute-une-agence-seo',
 				'ai-overviews-google-comment-continuer-a-recevoir-des-clients-sur-votre-site',
 				'tendances-marketing-digital-2027-les-10-qui-comptent-vraiment-pour-les-pme',
 				'referencement-google-12-actions-pour-apparaitre-en-premiere-page-en-2026',

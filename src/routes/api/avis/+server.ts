@@ -57,7 +57,7 @@ export async function GET() {
 	return json(memo.data, {
 		headers: {
 			'Cache-Control': 'public, max-age=600',
-			'Netlify-CDN-Cache-Control': 'public, s-maxage=21600, stale-while-revalidate=86400, durable'
+			'Netlify-CDN-Cache-Control': memo.data.ok ? 'public, s-maxage=21600, stale-while-revalidate=86400, durable' : 'public, s-maxage=300'
 		}
 	});
 }

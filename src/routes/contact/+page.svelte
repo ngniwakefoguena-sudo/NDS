@@ -218,7 +218,7 @@
 						<li>✓ Projets à partir de 1 500 € · <a href="/estimation" class="underline font-semibold">estimer mon budget en 1 minute</a></li>
 						<li>✓ Offert : l’audit de votre site actuel en 48 h</li>
 						<li>✓ Projets menés à distance, partout dans le monde</li>
-						<li>✓ Déjà réalisé pour ICS Innovations, Afrilife Insurance, Puol</li>
+						<li>✓ Déjà réalisé pour ICS Innovations, Capital Investment, Hair by Nelly</li>
 						<li>✓ Note 5,0 ★ sur Google</li>
 					</ul>
 					<a href="/projects" class="inline-block mt-3 text-xs font-semibold text-accent-2 underline">Voir nos réalisations</a>

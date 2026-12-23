@@ -10,7 +10,8 @@
 		{ name: 'Mahkong', logo: '/images/partenaires/mahkong.webp', bg: '#ffffff' },
 		{ name: 'Puol', logo: '/images/partenaires/puol.webp', bg: '#000000' },
 		{ name: 'Capital Investment Insurance', logo: '/images/partenaires/capital-investment.webp', bg: '#ffffff' },
-		{ name: 'Hair by Nelly', logo: '/images/partenaires/hair-by-nelly.webp', bg: '#0f201a' }
+		{ name: 'Hair by Nelly', logo: '/images/partenaires/hair-by-nelly.webp', bg: '#0f201a' },
+		{ name: 'Mainforte', logo: '/images/partenaires/mainforte.webp', bg: '#faf5ec' }
 	];
 
 	let turn = $state(0); // quarts de tour
@@ -86,7 +87,7 @@
 	button.on { color: rgb(var(--ink)); border-color: rgb(var(--ink)); padding-left: 0.8rem; }
 	.plate { border-radius: 14px !important; position: relative; flex: none; width: 7rem; height: 3.6rem; border-radius: var(--r); overflow: hidden; }
 	.plate img { position: absolute; inset: 12%; width: 76%; height: 76%; object-fit: contain; }
-	.scene { --s: min(11.5rem, 44vw); --h: calc(var(--s) * 0.866); height: calc(var(--s) * 1.55); perspective: 1100px; display: grid; place-items: center; cursor: grab; touch-action: pan-y; user-select: none; }
+	.scene { --s: min(10rem, 38vw); --h: calc(var(--s) * 1.038); height: calc(var(--s) * 1.55); perspective: 1100px; display: grid; place-items: center; cursor: grab; touch-action: pan-y; user-select: none; }
 	.scene:active { cursor: grabbing; }
 	.tiltx { position: relative; transform: rotateX(-18deg); transform-style: preserve-3d; animation: hover3d 6s ease-in-out infinite alternate; }
 	.cube { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(0.3, 1.2, 0.4, 1); }
@@ -98,6 +99,6 @@
 	@media (min-width: 900px) {
 		.pc { padding: 7rem 0; }
 		.in { grid-template-columns: 1fr 1fr; padding: 0 2rem; }
-		.scene { --s: 14.5rem; }
+		.scene { --s: 12.5rem; }
 	}
 </style>

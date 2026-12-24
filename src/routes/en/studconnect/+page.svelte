@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { studconnectEn as faq } from '$lib/data/faq';
 	import Scene3D from '$lib/components/Scene3D.svelte';
+	import VideoDemo from '$lib/components/VideoDemo.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { site } from '$lib/data/site';
 	import { reveal } from '$lib/actions/motion';
@@ -144,6 +145,8 @@
 		</div>
 	</div>
 </section>
+
+<VideoDemo src="/videos/nds/studconnect-presentation-voix.mp4" poster="/images/nds/studconnect-video.webp" kicker="Video" title="StudConnect in 1 minute: features and benefits" text="Timetables, attendance, report cards, school fees, AI generator… (Video in French.)" />
 
 <!-- ───────────── Chiffres clés ───────────── -->
 <section class="strip">
@@ -301,6 +304,8 @@
 		</div>
 	</div>
 </section>
+
+<VideoDemo vertical src="/videos/nds/presentation-studconnect.mp4" poster="/videos/nds/presentation-studconnect.webp" kicker="Video" title="StudConnect in 30 seconds" text="Play it with sound: timetables, attendance and the AI generator. (Video in French.)" cta={{ href: '#demo', label: 'Book a demo' }} />
 
 <!-- ───────────── Démo ───────────── -->
 <section id="demo" class="demo">

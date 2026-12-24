@@ -36,7 +36,7 @@ export const home = {
 				title: 'StudConnect, la plateforme de gestion scolaire',
 				text: 'Emplois du temps, présences, notes, bulletins PDF, scolarités et espace parents, plus un générateur IA qui prépare devoirs, examens et corrigés. Pensé pour les écoles, collèges, lycées et centres de formation en Afrique.',
 				points: ['Bulletins PDF en un clic', 'Parents prévenus des absences', 'Générateur IA d’épreuves'],
-				scene: 'studconnect-realiste', videoLabel: 'StudConnect sur un bureau d’école : emploi du temps, présences et bulletins'
+				video: '/videos/nds/studconnect-presentation-voix.mp4', poster: '/images/nds/studconnect-video.webp', videoLabel: 'Présentation vidéo de StudConnect'
 			}
 		],
 		videos: {
@@ -47,7 +47,8 @@ export const home = {
 				{ slug: 'google', label: 'Fiche Google', title: 'Être trouvé sur Google et Google Maps', href: '/services/marketing-digital-seo', cta: 'Voir l’offre' },
 				{ slug: 'auto', label: 'Automatisation', title: 'Gagnez des heures chaque semaine', href: '/services/automatisation-n8n', cta: 'Voir l’offre' },
 				{ slug: 'vendia', label: 'Vendia', title: 'Vos ventes sur WhatsApp, 24 h/24', href: '/vendia', cta: 'Découvrir Vendia' },
-				{ slug: 'velume', label: 'Vélume', title: 'Caisse, stock, réservations : une seule app', href: '/velume', cta: 'Découvrir Vélume' }
+				{ slug: 'velume', label: 'Vélume', title: 'Caisse, stock, réservations : une seule app', href: '/velume', cta: 'Découvrir Vélume' },
+				{ slug: 'studconnect', label: 'StudConnect', title: 'Toute votre école dans une plateforme', href: '/studconnect', cta: 'Découvrir StudConnect' }
 			]
 		},
 		work: { title: 'Quelques réalisations', all: 'Toutes les réalisations' },
@@ -97,7 +98,7 @@ export const home = {
 				title: 'StudConnect, the school management platform',
 				text: 'Timetables, attendance, grades, PDF report cards, school fees and a parent portal, plus an AI generator that prepares homework, exams and answer keys. Built for schools and training centres in Africa.',
 				points: ['PDF report cards in one click', 'Parents alerted of absences', 'AI exam generator'],
-				scene: 'studconnect-realiste', videoLabel: 'StudConnect on a school desk: timetable, attendance and report cards'
+				video: '/videos/nds/studconnect-presentation-voix.mp4', poster: '/images/nds/studconnect-video.webp', videoLabel: 'StudConnect video presentation'
 			}
 		],
 		videos: {
@@ -108,7 +109,8 @@ export const home = {
 				{ slug: 'google', label: 'Google profile', title: 'Get found on Google and Google Maps', href: '/en/services/digital-marketing-seo', cta: 'See the offer' },
 				{ slug: 'auto', label: 'Automation', title: 'Save hours every week', href: '/en/services/business-automation', cta: 'See the offer' },
 				{ slug: 'vendia', label: 'Vendia', title: 'Your sales on WhatsApp, 24/7', href: '/en/vendia', cta: 'Discover Vendia' },
-				{ slug: 'velume', label: 'Vélume', title: 'Checkout, stock, bookings: one app', href: '/en/velume', cta: 'Discover Vélume' }
+				{ slug: 'velume', label: 'Vélume', title: 'Checkout, stock, bookings: one app', href: '/en/velume', cta: 'Discover Vélume' },
+				{ slug: 'studconnect', label: 'StudConnect', title: 'Your whole school on one platform', href: '/en/studconnect', cta: 'Discover StudConnect' }
 			]
 		},
 		work: { title: 'Our work', all: 'All projects' },

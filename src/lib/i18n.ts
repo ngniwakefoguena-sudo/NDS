@@ -28,6 +28,7 @@ const pages: [string, string][] = [
 	['/services', '/en/services'],
 	['/vendia', '/en/vendia'],
 	['/velume', '/en/velume'],
+	['/studconnect', '/en/studconnect'],
 	['/about', '/en/about'],
 	['/contact', '/en/contact'],
 	['/blog', '/en/blog'],

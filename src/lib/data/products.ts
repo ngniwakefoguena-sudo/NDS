@@ -12,5 +12,6 @@ export interface Product {
 
 export const products: Product[] = [
 	{ slug: 'vendia', name: 'Vendia', fr: 'Démo Vendia (agent WhatsApp)', en: 'Vendia demo (WhatsApp agent)' },
-	{ slug: 'velume', name: 'Vélume', fr: 'Démo Vélume (logiciel de gestion)', en: 'Vélume demo (management software)' }
+	{ slug: 'velume', name: 'Vélume', fr: 'Démo Vélume (logiciel de gestion)', en: 'Vélume demo (management software)' },
+	{ slug: 'studconnect', name: 'StudConnect', fr: 'Démo StudConnect (gestion scolaire)', en: 'StudConnect demo (school management)' }
 ];

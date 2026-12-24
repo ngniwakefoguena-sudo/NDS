@@ -16,7 +16,8 @@
 		['/services/design-ui-ux', 'Design UI/UX'],
 		['/services/backend-api', 'Backend & API'],
 		['/vendia', 'Vendia · Agent WhatsApp'],
-		['/velume', 'Vélume · Logiciel de gestion']
+		['/velume', 'Vélume · Logiciel de gestion'],
+		['/studconnect', 'StudConnect · Gestion scolaire']
 	];
 	const servicesEn = [
 		['/en/services/website-development', 'Website development'],
@@ -30,7 +31,8 @@
 		['/en/services/ui-ux-design', 'UI/UX design'],
 		['/en/services/backend-api-development', 'Backend & API'],
 		['/en/vendia', 'Vendia · WhatsApp sales agent'],
-		['/en/velume', 'Vélume · Business management software']
+		['/en/velume', 'Vélume · Business management software'],
+		['/en/studconnect', 'StudConnect · School management']
 	];
 	const moreFr = [
 		['/agence-web', 'Agence web'],

@@ -30,6 +30,13 @@ export const home = {
 				text: 'Caisse et paiements, factures, stock, réservations, planning, CRM et WhatsApp dans une seule application. Pour les cafés, restaurants, studios et commerces du monde entier.',
 				points: ['Plus de 30 applications intégrées', 'Tous moyens de paiement, multi-devises', 'Assistant IA, en français et en anglais'],
 				video: '/videos/nds/velume-presentation-voix.mp4', poster: '/images/nds/velume-video.webp', videoLabel: 'Présentation vidéo de Vélume'
+			},
+			{
+				name: 'studconnect', href: '/studconnect', cta: 'Découvrir StudConnect',
+				title: 'StudConnect, la plateforme de gestion scolaire',
+				text: 'Emplois du temps, présences, notes, bulletins PDF, scolarités et espace parents, plus un générateur IA qui prépare devoirs, examens et corrigés. Pensé pour les écoles, collèges, lycées et centres de formation en Afrique.',
+				points: ['Bulletins PDF en un clic', 'Parents prévenus des absences', 'Générateur IA d’épreuves'],
+				scene: 'studconnect-realiste', videoLabel: 'StudConnect sur un bureau d’école : emploi du temps, présences et bulletins'
 			}
 		],
 		videos: {
@@ -84,6 +91,13 @@ export const home = {
 				text: 'Point of sale and payments, invoices, stock, bookings, staff scheduling, CRM and WhatsApp in a single app. For cafés, restaurants, studios and shops worldwide.',
 				points: ['30+ built-in apps', 'All payment methods, multi-currency', 'AI assistant, in English and French'],
 				video: '/videos/nds/velume-presentation-voix.mp4', poster: '/images/nds/velume-video.webp', videoLabel: 'Vélume video presentation'
+			},
+			{
+				name: 'studconnect', href: '/en/studconnect', cta: 'Discover StudConnect',
+				title: 'StudConnect, the school management platform',
+				text: 'Timetables, attendance, grades, PDF report cards, school fees and a parent portal, plus an AI generator that prepares homework, exams and answer keys. Built for schools and training centres in Africa.',
+				points: ['PDF report cards in one click', 'Parents alerted of absences', 'AI exam generator'],
+				scene: 'studconnect-realiste', videoLabel: 'StudConnect on a school desk: timetable, attendance and report cards'
 			}
 		],
 		videos: {

@@ -138,6 +138,12 @@
   force = true
 
 [[redirects]]
+  from = "/go/studconnect"
+  to = "/studconnect?utm_source=reseaux&utm_medium=social&utm_campaign=studconnect"
+  status = 302
+  force = true
+
+[[redirects]]
   from = "/go/chatbot"
   to = "/blog/chatbot-ia-sur-votre-site-web-comment-transformer-vos-visiteurs-en-clients-24h-sur-24?utm_source=reseaux&utm_medium=social&utm_campaign=chatbot"
   status = 302

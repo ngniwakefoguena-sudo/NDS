@@ -39,7 +39,6 @@
 					{ href: '/en/projects', label: 'Work' },
 					{ href: '/en/vendia', label: 'Vendia' },
 					{ href: '/en/velume', label: 'Vélume' },
-					{ href: '/en/studconnect', label: 'StudConnect' },
 					{ href: '/en/blog', label: 'Blog' },
 					{ href: '/en/about', label: 'About' },
 					{ href: '/en/contact', label: 'Contact' }
@@ -48,7 +47,6 @@
 					{ href: '/', label: 'Accueil' },
 					{ href: '/services', label: 'Services' },
 					{ href: '/projects', label: 'Réalisations' },
-					{ href: '/studconnect', label: 'StudConnect' },
 					{ href: '/blog', label: 'Blog' },
 					{ href: '/about', label: 'À Propos' },
 					{ href: '/contact', label: 'Contact' }

@@ -4,7 +4,7 @@
 
 	/* Animation 3D en boucle : l'image s'affiche d'abord, la vidéo se lance quand elle est visible.
 	   Si la personne a réduit les animations, seule l'image reste. */
-	let { name, alt, width, height }: { name: string; alt: string; width: number; height: number } = $props();
+	let { name, alt, width, height, lazy = false }: { name: string; alt: string; width: number; height: number; lazy?: boolean } = $props();
 	let motion = $state(false);
 
 	onMount(() => {
@@ -13,7 +13,7 @@
 </script>
 
 <div class="scene" style="aspect-ratio: {width} / {height}">
-	<img src="/videos/{name}.webp" {alt} {width} {height} fetchpriority="high" decoding="async" />
+	<img src="/videos/{name}.webp" {alt} {width} {height} fetchpriority={lazy ? "auto" : "high"} loading={lazy ? "lazy" : "eager"} decoding="async" />
 	{#if motion}
 		<video src="/videos/{name}.mp4" use:playInView muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
 	{/if}

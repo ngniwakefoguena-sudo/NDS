@@ -43,7 +43,7 @@
 	<section class="prod" class:ink={i % 2 === 0} aria-labelledby="{p.name}-title">
 		<div class="in duo" class:flip={i % 2 === 1}>
 			<div class="screen" class:sc={p.scene}>
-					{#if p.scene}<Scene3D name={p.scene} width={1200} height={1080} alt={p.videoLabel} />{:else}<VideoPlayer src={p.video ?? ''} poster={p.poster ?? ''} label={p.videoLabel} en={lang === 'en'} />{/if}
+					{#if p.scene}<Scene3D lazy name={p.scene} width={1200} height={1080} alt={p.videoLabel} />{:else}<VideoPlayer src={p.video ?? ''} poster={p.poster ?? ''} label={p.videoLabel} en={lang === 'en'} />{/if}
 			</div>
 			<div use:reveal>
 				<h2 id="{p.name}-title">{p.title}</h2>

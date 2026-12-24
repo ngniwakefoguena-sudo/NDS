@@ -29,6 +29,7 @@ const staticPages: { path: string; sources: string[] }[] = [
 	{ path: '/services', sources: ['src/routes/services/+page.svelte', data.fr] },
 	{ path: '/vendia', sources: ['src/routes/vendia/', data.faq] },
 	{ path: '/velume', sources: ['src/routes/velume/', data.faq] },
+	{ path: '/studconnect', sources: ['src/routes/studconnect/', data.faq] },
 	{ path: '/projects', sources: ['src/routes/projects/+page.svelte', 'content/projects/'] },
 	{ path: '/blog', sources: ['src/routes/blog/+page.svelte', 'content/blog/'] },
 	{ path: '/about', sources: ['src/routes/about/', 'content/about.json'] },
@@ -44,7 +45,7 @@ function sourcesEn(path: string): string[] {
 	if (path === '/en/projects') return ['src/routes/en/projects/+page.svelte', 'content/projects/'];
 	if (path.startsWith('/en/projects/')) return ['src/routes/en/projects/[slug]/', `content/projects/${path.split('/').pop()}.json`];
 	if (path === '/en/blog') return ['src/routes/en/blog/+page.svelte', 'content/blog-en/'];
-	if (path === '/en/vendia' || path === '/en/velume') return [`src/routes${path}/`, data.faq];
+	if (path === '/en/vendia' || path === '/en/velume' || path === '/en/studconnect') return [`src/routes${path}/`, data.faq];
 	return [`src/routes${path}/`];
 }
 

@@ -34,10 +34,11 @@ const fr: FinderGroup[] = [
 		]
 	},
 	{
-		id: 'logiciels', goal: 'Utiliser un logiciel prêt à l’emploi', text: 'Nos deux produits, à découvrir en démo gratuite.',
+		id: 'logiciels', goal: 'Utiliser un logiciel prêt à l’emploi', text: 'Nos produits, à découvrir en démo gratuite.',
 		items: [
 			{ href: '/vendia', image: 'vendia', name: 'Vendia', text: 'L’agent commercial qui vend pour vous sur WhatsApp, jour et nuit.', price: 'Démo gratuite' },
-			{ href: '/velume', image: 'velume', name: 'Vélume', text: 'Caisse, stock, factures et réservations dans une seule application.', price: 'Démo gratuite' }
+			{ href: '/velume', image: 'velume', name: 'Vélume', text: 'Caisse, stock, factures et réservations dans une seule application.', price: 'Démo gratuite' },
+			{ href: '/studconnect', image: 'studconnect', name: 'StudConnect', text: 'Emplois du temps, présences, bulletins et scolarités : toute l’école dans une plateforme.', price: 'Démo gratuite' }
 		]
 	}
 ];
@@ -69,10 +70,11 @@ const en: FinderGroup[] = [
 		]
 	},
 	{
-		id: 'software', goal: 'Use ready-made software', text: 'Our two products, available as a free demo.',
+		id: 'software', goal: 'Use ready-made software', text: 'Our products, available as a free demo.',
 		items: [
 			{ href: '/en/vendia', image: 'vendia', name: 'Vendia', text: 'The sales agent that sells for you on WhatsApp, day and night.', price: 'Free demo' },
-			{ href: '/en/velume', image: 'velume', name: 'Vélume', text: 'Point of sale, stock, invoices and bookings in a single app.', price: 'Free demo' }
+			{ href: '/en/velume', image: 'velume', name: 'Vélume', text: 'Point of sale, stock, invoices and bookings in a single app.', price: 'Free demo' },
+			{ href: '/en/studconnect', image: 'studconnect', name: 'StudConnect', text: 'Timetables, attendance, report cards and fees: the whole school on one platform.', price: 'Free demo' }
 		]
 	}
 ];

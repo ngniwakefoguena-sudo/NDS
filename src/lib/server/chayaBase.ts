@@ -22,17 +22,19 @@ function knowledge(lang: 'fr' | 'en'): Knowledge {
 		const it = items.find((x) => x.href === `${base}/services/${slug}`)!;
 		return { id: ids[key], name: it.name, url: it.href, price: it.price, text: it.text, intro: p.intro[p.intro.length - 1], includes: p.includes.map((i) => i.title), pricing };
 	});
-	const prod = (id: 'vendia' | 'velume', qa: { q: string; a: string }[]): Svc => {
+	const prod = (id: 'vendia' | 'velume' | 'studconnect', qa: { q: string; a: string }[]): Svc => {
 		const it = items.find((x) => x.href === `${base}/${id}`)!;
 		return { id, name: it.name, url: it.href, price: it.price, text: it.text, intro: qa[0].a, includes: [] };
 	};
 	const v = en ? faq.vendiaEn : faq.vendiaFr;
 	const l = en ? faq.velumeEn : faq.velumeFr;
-	services.push(prod('vendia', v), prod('velume', l));
+	const sc = en ? faq.studconnectEn : faq.studconnectFr;
+	services.push(prod('vendia', v), prod('velume', l), prod('studconnect', sc));
 	const qa = [
 		...pages.flatMap(({ key, p }) => p.faq.map((f) => ({ ...f, s: ids[key] }))),
 		...v.map((f) => ({ ...f, s: 'vendia' })),
 		...l.map((f) => ({ ...f, s: 'velume' })),
+		...sc.map((f) => ({ ...f, s: 'studconnect' })),
 		...(en ? [] : [...faq.agenceFr, ...faq.afriqueFr, ...faq.internationalFr])
 	];
 	const seen = new Set<string>();

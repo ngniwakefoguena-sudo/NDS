@@ -52,6 +52,7 @@ function near(a: string, b: string) {
 /* Comment reconnaître chaque service */
 const SERVICE: [string, RegExp][] = [
 	['vendia', /\bvendia\b/],
+	['studconnect', /\bstud ?connect\b|gestion scolaire|etablissements? scolaires?|logiciel (d.)?ecole|bulletins?|\bschool\b|report cards?/],
 	['velume', /\bvelume\b|\bcaisse\b|point de vente|logiciel de gestion|(gestion|gerer) (\w+ )?(stock|restaurant|cafe|salon|boutique)|\berp\b|point of sale|\bpos\b/],
 	['formation', /\bform(ation|er|ations|ez)\b|\bapprendre\b|\btraining\b|\blearn\b|\bcours\b/],
 	['auto', /automat|\bn8n\b|\bzapier\b|\bmake\b|\brelances?\b|taches repetitives|workflow|repetitive/],

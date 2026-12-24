@@ -37,6 +37,24 @@ export const velumeEn: ServiceFaq[] = [
 	{ q: 'How do I get Vélume for my business?', a: 'Request a demo with the form below or on WhatsApp. We show you the software on your own business, then set it up with your branding.' }
 ];
 
+export const studconnectFr: ServiceFaq[] = [
+	{ q: 'Qu’est-ce que StudConnect ?', a: 'StudConnect est une plateforme web tout-en-un de gestion scolaire. Elle réunit emplois du temps, présences, notes et moyennes, bulletins, scolarités et paiements, dossiers du personnel, cartes scolaires, espace parents, messagerie et un générateur IA d’épreuves pédagogiques.' },
+	{ q: 'Pour quels établissements ?', a: 'Écoles maternelles et primaires, collèges, lycées, universités, centres de formation et groupes scolaires, publics comme privés. Plusieurs écoles ou campus peuvent être gérés depuis un seul compte.' },
+	{ q: 'Que fait le générateur IA ?', a: 'Il aide les enseignants à créer en quelques secondes des devoirs, des examens et leurs feuilles de correction, adaptés à la matière et au niveau. L’enseignant relit et ajuste avant d’imprimer.' },
+	{ q: 'Les parents peuvent-ils suivre leurs enfants ?', a: 'Oui. Un espace dédié leur permet de suivre les présences, les retards, les bulletins et les progrès de leurs enfants sans se déplacer, et ils sont prévenus en cas d’absence.' },
+	{ q: 'Sur quels appareils fonctionne StudConnect ?', a: 'C’est une plateforme web : elle s’utilise dans le navigateur, sur ordinateur, tablette ou téléphone, sans installation.' },
+	{ q: 'Comment obtenir StudConnect pour mon école ?', a: 'Demandez une démonstration avec le formulaire ou sur WhatsApp. Nous vous présentons la plateforme avec votre établissement, puis nous la configurons et formons vos équipes.' }
+];
+
+export const studconnectEn: ServiceFaq[] = [
+	{ q: 'What is StudConnect?', a: 'StudConnect is an all-in-one web platform for school management. It brings together timetables, attendance, grades and averages, report cards, school fees and payments, staff files, ID cards, a parent portal, messaging and an AI exam generator.' },
+	{ q: 'Which schools is it for?', a: 'Nursery and primary schools, secondary and high schools, universities, training centres and school groups, public or private. Several schools or campuses can be run from one account.' },
+	{ q: 'What does the AI generator do?', a: 'It helps teachers create homework, exams and answer sheets in seconds, matched to the subject and level. The teacher reviews and adjusts before printing.' },
+	{ q: 'Can parents follow their children?', a: 'Yes. A dedicated portal lets them follow attendance, lateness, report cards and progress without coming to school, and they are alerted when their child is absent.' },
+	{ q: 'Which devices does StudConnect run on?', a: 'It is a web platform: it runs in the browser on a computer, tablet or phone, with nothing to install.' },
+	{ q: 'How do I get StudConnect for my school?', a: 'Request a demo with the form or on WhatsApp. We show you the platform with your school, then set it up and train your teams.' }
+];
+
 export const agenceFr: ServiceFaq[] = [
 	{ q: 'Qu’est-ce qu’une agence web ?', a: 'Une agence web conçoit et développe la présence en ligne d’une entreprise : création de site internet, application mobile, référencement sur Google, marketing digital et, de plus en plus, intégration de l’intelligence artificielle. Norbert Digital Service réunit tous ces métiers dans une même agence digitale.' },
 	{ q: 'Agence web pas chère : est-ce possible sans sacrifier la qualité ?', a: 'Oui. Nous proposons une création de site internet pas chère pour les indépendants et les petites entreprises, avec un site professionnel, rapide et bien référencé. Le prix est fixé à l’avance dans un devis gratuit.' },

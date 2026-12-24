@@ -8,7 +8,7 @@ export const visuals = {
 	'3d-services': photo(), '3d-agence': photo(), '3d-monde': photo(), '3d-afrique': photo(), '3d-cm': photo(), '3d-ci': photo(), '3d-sn': photo(), '3d-ga': photo(), '3d-projets': photo(), '3d-blog': photo(), '3d-contact': photo(), '3d-devis': photo(), '3d-securite': photo(), '3d-boutique': photo(), '3d-design': photo(), '3d-backend': photo(), '3d-data': photo(), '3d-formation': photo(), '3d-code': photo(), '3d-etapes': photo(),
 	// Accueil : les quatre moments de la même scène
 	'3d-parcours-1': photo(), '3d-parcours-2': photo(), '3d-parcours-3': photo(), '3d-parcours-4': photo(), '3d-parcours-en-1': photo(), '3d-parcours-en-2': photo(), '3d-parcours-en-3': photo(), '3d-parcours-en-4': photo(),
-	vendia: { w: 900, h: 720, sizes: [480, 900] }, velume: { w: 900, h: 720, sizes: [480, 900] }
+	vendia: { w: 900, h: 720, sizes: [480, 900] }, velume: { w: 900, h: 720, sizes: [480, 900] }, studconnect: { w: 900, h: 720, sizes: [480, 900] }
 } satisfies Record<string, Visual>;
 export type VisualName = keyof typeof visuals;
 

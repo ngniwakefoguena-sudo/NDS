@@ -48,6 +48,7 @@
 					{ href: '/', label: 'Accueil' },
 					{ href: '/services', label: 'Services' },
 					{ href: '/projects', label: 'Réalisations' },
+					{ href: '/studconnect', label: 'StudConnect' },
 					{ href: '/blog', label: 'Blog' },
 					{ href: '/about', label: 'À Propos' },
 					{ href: '/contact', label: 'Contact' }

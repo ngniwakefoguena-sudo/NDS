@@ -11,6 +11,7 @@
 	import FollowUs from './FollowUs.svelte';
 	import { reveal, tilt } from '$lib/actions/motion';
 	import VideoPlayer from './VideoPlayer.svelte';
+	import Scene3D from './Scene3D.svelte';
 	import { home } from '$lib/data/home';
 
 	/* Page d'accueil, commune au français et à l'anglais (textes : src/lib/data/home.ts) */
@@ -39,10 +40,10 @@
 <Avis {lang} />
 
 {#each t.products as p, i (p.name)}
-	<section class="prod" class:ink={i === 0} aria-labelledby="{p.name}-title">
-		<div class="in duo" class:flip={i === 1}>
-			<div class="screen">
-					<VideoPlayer src={p.video} poster={p.poster} label={p.videoLabel} en={lang === 'en'} />
+	<section class="prod" class:ink={i % 2 === 0} aria-labelledby="{p.name}-title">
+		<div class="in duo" class:flip={i % 2 === 1}>
+			<div class="screen" class:sc={p.scene}>
+					{#if p.scene}<Scene3D name={p.scene} width={1200} height={1080} alt={p.videoLabel} />{:else}<VideoPlayer src={p.video ?? ''} poster={p.poster ?? ''} label={p.videoLabel} en={lang === 'en'} />{/if}
 			</div>
 			<div use:reveal>
 				<h2 id="{p.name}-title">{p.title}</h2>
@@ -132,6 +133,7 @@
 	.prod li { padding: 0.8rem 0; border-top: 1px solid rgb(var(--ink) / 0.2); }
 	.prod li:last-child { border-bottom: 1px solid rgb(var(--ink) / 0.2); }
 	.screen { aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; }
+	.screen.sc { aspect-ratio: 1200 / 1080; }
 
 	header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2.2rem; }
 	.more { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }

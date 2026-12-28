@@ -199,6 +199,7 @@ export const services: Service[] = [
 			],
 			pricing: { from: '5 000 €', text: ['Un projet de chatbot IA ou d\'agent IA démarre à 5 000 €. Ce budget couvre l\'analyse de vos besoins, la préparation de vos contenus (offres, tarifs, procédures), la configuration de l\'assistant, son intégration sur votre site ou WhatsApp et une phase de tests avec vos vraies questions clients.', 'Le prix dépend du nombre de canaux, des connexions à vos outils (CRM, agenda, paiement), du volume de conversations et du niveau de contrôle souhaité. Les coûts d\'utilisation des modèles d\'IA sont estimés avec vous avant le lancement.', 'Vous recevez un devis gratuit et détaillé sous 24 h, avec le planning de mise en place.'] },
 			articles: [
+				'agent-vocal-ia-repondre-au-telephone-automatiquement-prix-et-mise-en-place-2026',
 				'combien-coute-un-chatbot-ia-en-2026-prix-couts-mensuels-et-budget-a-prevoir',
 				'agent-ia-definition-exemples-et-comment-creer-un-agent-ia-pour-votre-entreprise',
 				'chatbot-ia-sur-votre-site-web-comment-transformer-vos-visiteurs-en-clients-24h-sur-24',

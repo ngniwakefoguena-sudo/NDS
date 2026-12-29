@@ -151,8 +151,7 @@
 				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data Engineering", "description": "Pipelines de données, PostgreSQL, MongoDB, traitement et visualisation" } },
 				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marketing Digital & Génération de Leads B2B B2C", "description": "Stratégies de génération de leads, SEO, campagnes digitales" } },
 				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Design UI/UX", "description": "Conception d'interfaces modernes et expériences utilisateur optimisées" } },
-				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vendia : agent commercial WhatsApp", "url": `${site.url}/vendia`, "description": "Chatbot WhatsApp Business qui répond aux clients 24h/24, établit des devis et encaisse les paiements" } },
-				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Carte de fidélité digitale", "description": "Création de cartes de fidélité dématérialisées Apple Wallet et Google Wallet pour fidéliser vos clients" } }
+				{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Vendia : agent commercial WhatsApp", "url": `${site.url}/vendia`, "description": "Chatbot WhatsApp Business qui répond aux clients 24h/24, établit des devis et encaisse les paiements" } }
 			]
 		},
 		"contactPoint": {

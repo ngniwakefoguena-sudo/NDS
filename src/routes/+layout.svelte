@@ -174,7 +174,7 @@
 			"Automatisation n8n", "Make", "Automatisation des processus",
 			"Référencement naturel SEO", "SEO local", "Google Business Profile", "GEO (ChatGPT, Gemini)",
 			"Google Ads", "Meta Ads", "Marketing digital multicanal", "Génération de leads B2B et B2C",
-			"Data engineering", "Web scraping", "Design UI/UX", "Carte de fidélité digitale"
+			"Data engineering", "Web scraping", "Design UI/UX"
 		],
 		"hasMap": "https://www.google.com/maps/search/?api=1&query=Norbert+Digital+Service",
 		"sameAs": [site.socials.linkedin, site.socials.instagram, site.socials.facebook, site.socials.tiktok]

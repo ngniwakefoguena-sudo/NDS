@@ -143,7 +143,7 @@ export const services: Service[] = [
 			],
 			examples: [
 				{ title: 'Application avec assistant IA', text: 'Une application Flutter reliée à un serveur FastAPI et à un assistant qui répond à partir de documents, comme l\'application Tepe AI.' },
-				{ title: 'Application de fidélité', text: 'Carte de fidélité digitale, points, offres et notifications pour faire revenir les clients d\'un commerce.' },
+				{ title: 'Application de fidélité', text: 'Points, offres et notifications pour faire revenir les clients d\'un commerce.' },
 				{ title: 'Application terrain', text: 'Un outil mobile pour vos équipes : missions du jour, photos, signatures et synchronisation avec le bureau.' },
 				{ title: 'Application de réservation', text: 'Prise de rendez-vous, paiement à l\'avance et rappels automatiques pour un salon, une clinique ou un service à domicile.' },
 			],
